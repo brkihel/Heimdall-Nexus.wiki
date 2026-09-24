@@ -1,0 +1,28 @@
+<p align="center"><img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/banner.webp" alt="Heimdall Nexus" width="100%"></p>
+
+<p align="center"><b>Your Valheim server, its admin panel and its website — installed from the browser.</b><br>
+<a href="Inicio">Leia em português</a> · <a href="https://github.com/brkihel/Heimdall-Nexus">Repository</a></p>
+
+---
+
+## Start here
+
+| | Guide | What you will find |
+|:-:|---|---|
+| **1** | [**Installation**](Installation) | Prepare an Ubuntu/Debian machine, open the visual installer and fill in five screens. |
+| **2** | [**Configuration**](Configuration) | Where settings live, modpacks, live data and HTTPS. |
+| **3** | [**Operations**](Operations) | Server Config, Mod Config, Tarefas (schedules), Backups, updating and resetting a test VM. |
+| **4** | [**Visual Editor**](Visual-Editor) | Edit site text, set name, logo, favicon and colors in **Aparência**, create pages. |
+
+## A tour in three pictures
+
+| Visual installer | Admin panel | Your website |
+|:-:|:-:|:-:|
+| <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/installer.webp" alt="Installer" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/panel.webp" alt="Panel" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/site.webp" alt="Site" width="100%"> |
+
+> [!TIP]
+> Testing on a VM in your own network? Run `sudo ./deploy/install.sh --direct` and open the link it prints — no tunnel or SSH needed.
+
+## Need help?
+
+Open an [issue](https://github.com/brkihel/Heimdall-Nexus/issues) with the installer step and the error it showed. Never paste passwords or setup links.
