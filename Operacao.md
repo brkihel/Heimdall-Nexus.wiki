@@ -20,11 +20,20 @@ Na aba **Tarefas**, crie uma rotina com nome e cinco campos cron. Depois use **A
 
 ## Atualizar o Heimdall Nexus
 
-Para trazer uma versão nova do GitHub para um servidor já instalado:
+O caminho normal no 0.2.0 é **Jarl → Sobre e atualizações**: confira a versão
+instalada, selecione **Estável (main)**, clique em **Procurar atualizações** e
+revise as mudanças antes de clicar em **Atualizar**. A barra mostra as etapas e
+o tempo decorrido. O aviso de sucesso some sozinho; uma falha permanece com
+um código `HN-…`, orientação e registro técnico para copiar. O Valheim não é
+reiniciado automaticamente. Se a ponte Sagas mudou, reinicie o jogo depois.
+
+Se a aba ainda não estiver disponível, atualize uma vez pelo terminal:
 
 ```bash
 cd ~/Heimdall-Nexus
-git pull --ff-only
+git fetch origin
+git switch main
+git pull --ff-only origin main
 sudo ./deploy/update.sh
 ```
 

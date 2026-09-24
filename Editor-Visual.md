@@ -16,6 +16,11 @@ Abra **Aparência** no menu do painel para definir a identidade do site inteiro:
 
 ## Páginas
 
+Em **Site → Editor → Menu**, renomeie, reordene, mostre ou esconda os links
+internos. O menu compartilhado inclui as páginas Sagas quando disponíveis e
+aceita cores do tema ou cores escolhidas por você. A publicação preserva o
+conteúdo editado das páginas existentes.
+
 Em **Aparência → Páginas**, crie uma página a partir de um modelo:
 
 - **Formato wiki:** índice lateral, seções, caixas de destaque e tabelas.

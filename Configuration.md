@@ -1,5 +1,20 @@
 # Configuration
 
+## World modifiers and access lists
+
+During installation, expand **World modifiers** to choose combat difficulty,
+death penalty, resources, raids and portal rules. After installation, use
+**Jarl → Server Config**. On an existing world, **Gerenciar modificadores pelo
+Jarl** starts off so saved settings are preserved. When enabled, save and
+restart Valheim to apply the choices. Rules such as no map and fire hazard
+have separate switches.
+
+The same page manages admins, the allowlist and bans by **platform ID**
+(Steam or Xbox), one ID per line. Display names are reminders only; the game
+authorizes by ID. Turning on the allowlist restricts entry to permitted IDs;
+admins are included automatically. Valheim rereads these lists after a few
+seconds without a restart. Verify an ID before giving it admin powers.
+
 ## Game and panel
 
 The installer writes launch settings to /srv/valheim/server.env and creates heimdall-valheim.service. The panel uses that service to start/stop Valheim. The world is stored under /srv/valheim/saves, separately from SteamCMD updates. The host settings for website, panel and collectors are in /etc/heimdall-nexus/heimdall.env. Panel credentials live separately in /etc/heimdall-panel/config.json.

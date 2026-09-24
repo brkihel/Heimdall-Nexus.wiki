@@ -3,6 +3,8 @@
 <p align="center"><b>Your Valheim server, its admin panel and its website — installed from the browser.</b><br>
 <a href="Inicio">Leia em português</a> · <a href="https://github.com/brkihel/Heimdall-Nexus">Repository</a></p>
 
+<p align="center"><b>Current release: 0.2.0</b> · <a href="https://github.com/brkihel/Heimdall-Nexus/releases/tag/v0.2.0">Release notes</a></p>
+
 ---
 
 ## Start here
@@ -13,6 +15,7 @@
 | **2** | [**Configuration**](Configuration) | Where settings live, modpacks, live data and HTTPS. |
 | **3** | [**Operations**](Operations) | Server Config, Mod Config, Tarefas (schedules), Backups, updating and resetting a test VM. |
 | **4** | [**Visual Editor**](Visual-Editor) | Edit site text, set name, logo, favicon and colors in **Aparência**, create pages. |
+| **5** | [**Sagas**](Sagas) | Optional map, stories, armory and recent rankings; install the bridge and set player consent. |
 
 ## A tour in three pictures
 

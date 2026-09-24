@@ -1,0 +1,84 @@
+# Sagas no Heimdall Nexus 0.2.0
+
+Sagas é uma extensão **opcional em prévia**. Ela acrescenta páginas de mapa
+(`/mapa/`), histórias (`/historias/`), armaria (`/armaria/`) e rankings
+(`/rankings/`) ao site da instalação. A página inicial mostra os momentos e feitos
+recentes. O menu dessas páginas pode ser alterado em **Jarl → Site → Editor →
+Menu**.
+
+## Para funcionar
+
+1. Instale primeiro o Heimdall Nexus e o **BepInEx** no servidor Valheim.
+2. No checkout do Nexus, instale a ponte que acompanha esta versão:
+
+   ~~~bash
+   cd ~/Heimdall-Nexus
+   git switch main
+   git pull --ff-only origin main
+   sudo ./deploy/update.sh
+   sudo ./deploy/install-sagas-extension.sh "$PWD/dist/sagas/HeimdallSagas.Bridge.dll"
+   ~~~
+
+3. Reinicie o Valheim em **Jarl → Console** para carregar a ponte. O instalador
+   da ponte não reinicia o jogo por conta própria.
+4. Em cada computador que participará, baixe o
+   [ZIP do cliente da versão 0.2.0](https://github.com/brkihel/Heimdall-Nexus/blob/v0.2.0/dist/sagas/HeimdallSagas.Client-0.1.4.zip)
+   e extraia seu conteúdo na pasta do jogo. O resultado deve ser
+   `BepInEx/plugins/HeimdallSagas/HeimdallSagas.Client.dll`. A DLL da ponte
+   fica só no servidor; a DLL cliente fica só no jogo do jogador.
+5. Em **Jarl → Sagas**, siga os cartões **Para funcionar**. Ligue apenas os
+   recursos desejados. A coleta e as histórias usam opções separadas.
+6. Cada jogador escolhe o que compartilhar no arquivo de configuração do
+   cliente, seção `Privacy`. Todas começam desligadas:
+
+   | Opção | O que autoriza |
+   |---|---|
+   | `ShareProfile` | Nome, presença e equipamento públicos. |
+   | `ShareMap` | Bioma e locais dos momentos; exige `ShareProfile` para exibição pública. |
+   | `SharePosition` | Posição atual, se o mapa público do próprio Valheim também estiver ligado. |
+   | `ShareStories` | Fatos compartilhados para gerar capítulos; exige `ShareProfile`. |
+
+Retirar `ShareProfile` apaga os eventos retidos desse Viking. Retirar
+`ShareMap` apaga coordenadas e biomas armazenados. Retirar `ShareStories`
+apaga capítulos que citam esse Viking. A página pública também confere o
+consentimento atual em cada leitura.
+
+## Mapa e páginas
+
+O mapa Birds Eye usa camadas calculadas pela ponte e tiles locais. **Terras
+conhecidas** revela o terreno num raio de 700 m dos locais compartilhados;
+**Mundo inteiro** mostra o terreno todo e pode estragar a exploração. A névoa
+individual do mapa do jogo ainda não é capturada. Sem dados compartilhados,
+uma página pode mostrar um estado vazio explicado, mesmo depois da instalação.
+
+Armaria mostra o último equipamento compartilhado. Ícones e raridade de mods
+ainda estão planejados. Rankings mostra um recorte dos últimos 100 momentos
+públicos, com regras explícitas na página; rankings completos por período e
+troféus ainda estão planejados.
+
+## Histórias
+
+Em **Jarl → Sagas → Histórias**, ligue o recurso, escolha **OpenRouter**,
+**OpenAI**, **Anthropic** ou **Gemini**, guarde a chave da API correspondente e
+defina o limite diário. O botão **Gerar história** testa a geração com fatos
+disponíveis. A opção de escrever automaticamente usa novos grandes feitos
+(chefes e descobertas) após ser ligada. Uma assinatura do site ou aplicativo
+do provedor não equivale necessariamente a crédito de API; confira custos e
+limites na conta do provedor. O Nexus envia apenas os fatos selecionados e
+consentidos. A chave fica no servidor, fora do navegador e dos logs.
+
+Cada capítulo público é identificado como ficção criada por IA e mostra os
+registros reais que o inspiraram. Se não houver fatos ou consentimento, o
+painel mostra o próximo passo no cartão **Para funcionar**.
+
+## Atualizações e limites desta prévia
+
+Use **Jarl → Sobre e atualizações** para escolher o canal **Estável (main)**,
+procurar e instalar a versão revisada. A atualização pode trocar a ponte;
+nesse caso, reinicie o Valheim depois. O cliente não é atualizado
+automaticamente no computador dos jogadores.
+
+Login individual, névoa real de exploração, replay da jornada, troféus e
+integrações avançadas com mods ainda fazem parte da
+[devroad](https://github.com/brkihel/Heimdall-Nexus/blob/main/docs/SAGAS-EXTENSION.md).
+O 0.2.0 é a versão do **Nexus**; as DLLs Sagas têm versões independentes.

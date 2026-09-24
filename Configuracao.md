@@ -1,5 +1,20 @@
 # Configuração
 
+## Modificadores de mundo e acesso
+
+Na instalação, expanda **Modificadores de mundo** para escolher dificuldade de
+combate, penalidade de morte, recursos, invasões e portais. Depois da instalação,
+use **Jarl → Server Config**. Em um mundo já existente, o switch **Gerenciar
+modificadores pelo Jarl** começa desligado para preservar os ajustes atuais.
+Quando ligado, salve as opções e reinicie o Valheim para aplicá-las. Regras como
+sem mapa e risco de incêndio usam switches separados.
+
+No mesmo lugar, cadastre admins, whitelist e banidos com a **ID da plataforma**
+(Steam ou Xbox), uma por linha. O nome é apenas um lembrete para você; o jogo
+autoriza pela ID. Ativar a whitelist restringe a entrada às IDs permitidas;
+admins entram nela automaticamente. As listas são relidas pelo Valheim após
+alguns segundos, sem reinício. Confirme a ID antes de conceder poderes de admin.
+
 ## Jogo e painel
 
 O instalador escreve as opções de partida em /srv/valheim/server.env e cria heimdall-valheim.service. O painel usa esse serviço para ligar e parar o Valheim. Os mundos ficam em /srv/valheim/saves, separados das atualizações do SteamCMD. As opções de site, painel e coletores ficam em /etc/heimdall-nexus/heimdall.env. A conta do painel fica em /etc/heimdall-panel/config.json.

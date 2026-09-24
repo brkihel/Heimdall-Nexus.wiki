@@ -16,6 +16,10 @@ Open **Aparência** in the panel menu to set the identity of the whole site:
 
 ## Pages
 
+In **Site → Editor → Menu**, rename, reorder, show or hide internal links.
+The shared menu includes the Sagas pages when available and can inherit the
+site theme or use your selected colors. Publishing keeps existing page edits.
+
 In **Aparência → Páginas**, create a page from a template:
 
 - **Wiki format:** side index, sections, highlight boxes and tables.

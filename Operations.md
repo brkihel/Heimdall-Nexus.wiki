@@ -20,11 +20,20 @@ In the **Tarefas** tab, a routine has a name and five cron fields. Use **Adicion
 
 ## Update Heimdall Nexus
 
-To bring a new version from GitHub to an installed server:
+In 0.2.0, the usual route is **Jarl → Sobre e atualizações**: check the
+installed version, select **Estável (main)**, run **Procurar atualizações**
+and review the change list before approving **Atualizar**. The progress bar
+shows stages and elapsed time. Success fades out; failures remain visible
+with an `HN-…` code, guidance and a copyable technical log. Valheim is not
+restarted automatically. If the Sagas bridge changed, restart the game later.
+
+If that tab is not available yet, update once from a terminal:
 
 ```bash
 cd ~/Heimdall-Nexus
-git pull --ff-only
+git fetch origin
+git switch main
+git pull --ff-only origin main
 sudo ./deploy/update.sh
 ```
 

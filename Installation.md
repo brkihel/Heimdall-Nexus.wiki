@@ -61,7 +61,7 @@ Every link carries a one-time token; keep it private. Open the printed URL, incl
 ## 4. Fill in the five screens
 
 1. **Site:** DNS name or IP and the address players use. Turn on HTTPS only when using a public DNS name and give a certificate email.
-2. **Server:** server name, world name, UDP port, optional game password, public listing and crossplay.
+2. **Server:** server name, world name, UDP port, optional game password, public listing and crossplay. Expand **World modifiers** to choose combat, death, resource, raid and portal rules, or leave the game defaults. The same settings are available later in Jarl → Server Config.
 3. **Features:** choose BepInEx for a modded server or leave it off for vanilla. A Hexium modpack fills the site list. The separate server-install checkbox downloads its pinned dependencies in one batch and skips packages labeled client-only. Enable only live data groups this server supports.
 4. **Administrator:** choose two separate names: the Linux account that runs the panel (default `heimdall`) and the browser login (default `jarl`). Then set the panel password, which is stored as a hash. The game continues to use a separate `valheim` Linux account.
 5. **Review:** decide whether Valheim should start automatically when installation finishes and at boot. This option is off by default.
@@ -71,6 +71,8 @@ The progress screen shows package installation, SteamCMD download, Valheim App 8
 ## 5. Use the result
 
 Open the site and panel links shown at the end. Log in to the panel and use **Site → Full screen editor** for layout and content. If game startup was left off, start it from the panel when ready.
+
+The optional Sagas client and server bridge are separate from the base installation. Follow the [Sagas guide](Sagas) only if you want the map, shared Viking facts or AI stories.
 
 Paths: /opt/heimdall-nexus for installed service code; /srv/valheim/current for game files; /srv/valheim/saves for worlds; /var/lib/heimdall-nexus/site for editable pages; /etc/heimdall-nexus/heimdall.env for host settings; /etc/heimdall-panel/config.json for panel credentials. Do not delete the saves directory during a game update.
 

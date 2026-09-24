@@ -61,7 +61,7 @@ Todo link leva um token de uso único; não o compartilhe. Abra no navegador do 
 ## 4. Preencha as cinco telas
 
 1. **Site:** domínio ou IP e endereço usado pelos jogadores. Ligue HTTPS apenas com domínio DNS público e informe o e-mail do certificado.
-2. **Servidor:** nome, mundo, porta UDP, senha opcional do jogo, aparição na lista e crossplay.
+2. **Servidor:** nome, mundo, porta UDP, senha opcional do jogo, aparição na lista e crossplay. Abra **Modificadores de mundo** para escolher combate, morte, recursos, invasões e portais, ou mantenha os padrões do jogo. Os mesmos ajustes ficam depois no Jarl → Server Config.
 3. **Recursos:** marque BepInEx para servidor com mods ou deixe desmarcado para vanilla. O modpack Hexium preenche a lista do site. A opção separada de instalação no servidor baixa as dependências nas versões fixadas e pula pacotes marcados apenas para cliente. Escolha os dados ao vivo disponíveis nesse servidor.
 4. **Administrador:** escolha dois nomes separados: a conta Linux que executa o painel (padrão `heimdall`) e o login usado no navegador (padrão `jarl`). Depois defina a senha do painel, guardada como hash. O jogo continua numa conta Linux separada chamada `valheim`.
 5. **Revisão:** escolha se Valheim deve iniciar no fim e em cada boot. Vem desmarcado.
@@ -71,6 +71,8 @@ A tela de progresso mostra pacotes do sistema, SteamCMD, Valheim App 896660, Bep
 ## 5. Comece a usar
 
 Abra os links para site e painel exibidos ao final. Entre no painel e use **Site → Editor em tela cheia** para mudar layout e textos. Se deixou o jogo parado, ligue-o pelo painel quando estiver pronto.
+
+O cliente e a ponte Sagas são opcionais e separados da instalação básica. Siga o [guia Sagas](Sagas-PT) se quiser mapa, fatos compartilhados ou histórias com IA.
 
 Pastas: /opt/heimdall-nexus para o código instalado dos serviços; /srv/valheim/current para o jogo; /srv/valheim/saves para mundos; /var/lib/heimdall-nexus/site para páginas editáveis; /etc/heimdall-nexus/heimdall.env para dados do host; /etc/heimdall-panel/config.json para a conta do painel. Não apague a pasta de saves ao atualizar o jogo.
 
