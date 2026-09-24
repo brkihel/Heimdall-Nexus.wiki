@@ -6,6 +6,10 @@ Sagas é uma extensão **opcional em prévia**. Ela acrescenta páginas de mapa
 recentes. O menu dessas páginas pode ser alterado em **Jarl → Site → Editor →
 Menu**.
 
+<img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/stories.webp?v=0.2.0" alt="História ilustrativa de um Viking, com a fogueira e a arte de um chefe" width="100%">
+
+A captura usa dados ilustrativos.
+
 ## Para funcionar
 
 1. Instale primeiro o Heimdall Nexus e o **BepInEx** no servidor Valheim.

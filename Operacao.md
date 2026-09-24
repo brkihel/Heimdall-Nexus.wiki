@@ -27,6 +27,10 @@ o tempo decorrido. O aviso de sucesso some sozinho; uma falha permanece com
 um código `HN-…`, orientação e registro técnico para copiar. O Valheim não é
 reiniciado automaticamente. Se a ponte Sagas mudou, reinicie o jogo depois.
 
+<img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/updates.webp?v=0.2.0" alt="Jarl mostrando Heimdall Nexus 0.2.0 e o canal estável de atualização" width="100%">
+
+A captura usa dados ilustrativos.
+
 Se a aba ainda não estiver disponível, atualize uma vez pelo terminal:
 
 ```bash

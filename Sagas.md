@@ -6,6 +6,10 @@ recent shared moments and feats. You can arrange their links in **Jarl → Site
 → Editor → Menu**. The pages are part of your site; installing the game client
 and server bridge is a separate choice.
 
+<img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/stories.webp?v=0.2.0" alt="Sample Viking story with campfire and boss battle art" width="100%">
+
+The screenshot uses illustrative data.
+
 ## Set it up
 
 1. Install Heimdall Nexus and **BepInEx** on the Valheim server first.

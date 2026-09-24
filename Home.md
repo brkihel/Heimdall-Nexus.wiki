@@ -21,7 +21,9 @@
 
 | Visual installer | Admin panel | Your website |
 |:-:|:-:|:-:|
-| <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/installer.webp" alt="Installer" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/panel.webp" alt="Panel" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/site.webp" alt="Site" width="100%"> |
+| <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/installer.webp?v=0.2.0" alt="Installer" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/panel.webp?v=0.2.0" alt="Panel" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/site.webp?v=0.2.0" alt="Site" width="100%"> |
+
+Screenshots show illustrative data, not a real server.
 
 > [!TIP]
 > Testing on a VM in your own network? Run `sudo ./deploy/install.sh --direct` and open the link it prints — no tunnel or SSH needed.

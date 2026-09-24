@@ -27,6 +27,10 @@ shows stages and elapsed time. Success fades out; failures remain visible
 with an `HN-…` code, guidance and a copyable technical log. Valheim is not
 restarted automatically. If the Sagas bridge changed, restart the game later.
 
+<img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/updates.webp?v=0.2.0" alt="Jarl showing Heimdall Nexus 0.2.0 and stable update channel" width="100%">
+
+The screenshot uses illustrative data.
+
 If that tab is not available yet, update once from a terminal:
 
 ```bash
