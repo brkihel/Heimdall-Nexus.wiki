@@ -3,7 +3,7 @@
 <p align="center"><b>Your Valheim server, its admin panel and its website — installed from the browser.</b><br>
 <a href="Inicio">Leia em português</a> · <a href="https://github.com/brkihel/Heimdall-Nexus">Repository</a></p>
 
-<p align="center"><b>Current release: 0.2.0</b> · <a href="https://github.com/brkihel/Heimdall-Nexus/releases/tag/v0.2.0">Release notes</a></p>
+<p align="center"><b>Current release: 1.0.0</b> · <a href="https://github.com/brkihel/Heimdall-Nexus/releases/tag/v1.0.0">Release notes</a></p>
 
 ---
 
@@ -13,15 +13,15 @@
 |:-:|---|---|
 | **1** | [**Installation**](Installation) | Prepare an Ubuntu/Debian machine, open the visual installer and fill in five screens. |
 | **2** | [**Configuration**](Configuration) | Where settings live, modpacks, live data and HTTPS. |
-| **3** | [**Operations**](Operations) | Server Config, Mod Config, Tarefas (schedules), Backups, updating and resetting a test VM. |
-| **4** | [**Visual Editor**](Visual-Editor) | Edit site text, set name, logo, favicon and colors in **Aparência**, create pages. |
-| **5** | [**Sagas**](Sagas) | Optional map, stories, armory and recent rankings; install the bridge and set player consent. |
+| **3** | [**Operations**](Operations) | Console, Server Config, Mod Manager, world wipe, Logs, Tarefas (schedules), Backups, updates and update channels. |
+| **4** | [**Layout Editor**](Visual-Editor) | Edit pages with the Layout Editor sidebar, the site menu, name, logo, colors and pages in **Aparência**. |
+| **5** | [**Sagas**](Sagas) | Optional map, stories, the Armory with a 3D portrait of each viking, and recent rankings; install the bridge and set player consent. |
 
 ## A tour in three pictures
 
 | Visual installer | Admin panel | Your website |
 |:-:|:-:|:-:|
-| <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/installer.webp?v=0.2.0" alt="Installer" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/panel.webp?v=0.2.0" alt="Panel" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/site.webp?v=0.2.0" alt="Site" width="100%"> |
+| <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/installer.webp?v=1.0.0" alt="Installer" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/panel.webp?v=1.0.0" alt="Panel" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/site.webp?v=1.0.0" alt="Site" width="100%"> |
 
 Screenshots show illustrative data, not a real server.
 

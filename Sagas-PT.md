@@ -1,12 +1,12 @@
-# Sagas no Heimdall Nexus 0.2.0
+# Sagas
 
-Sagas é uma extensão **opcional em prévia**. Ela acrescenta páginas de mapa
+Sagas é uma extensão **opcional**. Ela acrescenta páginas de mapa
 (`/mapa/`), histórias (`/historias/`), armaria (`/armaria/`) e rankings
 (`/rankings/`) ao site da instalação. A página inicial mostra os momentos e feitos
-recentes. O menu dessas páginas pode ser alterado em **Jarl → Site → Editor →
-Menu**.
+recentes. Os links dessas páginas ficam no menu do site
+(**Layout Editor → Menu**).
 
-<img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/stories.webp?v=0.2.0" alt="História ilustrativa de um Viking, com a fogueira e a arte de um chefe" width="100%">
+<img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/stories.webp?v=1.0.0" alt="História ilustrativa de um Viking, com a fogueira e a arte de um chefe" width="100%">
 
 A captura usa dados ilustrativos.
 
@@ -26,7 +26,7 @@ A captura usa dados ilustrativos.
 3. Reinicie o Valheim em **Jarl → Console** para carregar a ponte. O instalador
    da ponte não reinicia o jogo por conta própria.
 4. Em cada computador que participará, baixe o
-   [ZIP do cliente da versão 0.2.0](https://github.com/brkihel/Heimdall-Nexus/blob/v0.2.0/dist/sagas/HeimdallSagas.Client-0.1.4.zip)
+   [ZIP do cliente 0.2.1](https://github.com/brkihel/Heimdall-Nexus/raw/v1.0.0/dist/sagas/HeimdallSagas.Client-0.2.1.zip)
    e extraia seu conteúdo na pasta do jogo. O resultado deve ser
    `BepInEx/plugins/HeimdallSagas/HeimdallSagas.Client.dll`. A DLL da ponte
    fica só no servidor; a DLL cliente fica só no jogo do jogador.
@@ -55,8 +55,36 @@ conhecidas** revela o terreno num raio de 700 m dos locais compartilhados;
 individual do mapa do jogo ainda não é capturada. Sem dados compartilhados,
 uma página pode mostrar um estado vazio explicado, mesmo depois da instalação.
 
-Armaria mostra o último equipamento compartilhado. Ícones e raridade de mods
-ainda estão planejados. Rankings mostra um recorte dos últimos 100 momentos
+## Armaria
+
+A Armaria é o perfil de cada viking, como uma ficha de personagem: retrato 3D,
+o equipamento vestido com os ícones do próprio jogo (itens de mods
+incluídos), qualidade, durabilidade, atributos, efeitos e engastes de gemas,
+a barra de atalhos e os atributos vitais. O cliente tira o retrato quando o viking
+está de pé no mundo, de novo quando a aparência ou o equipamento mudam, e
+sempre que você aperta **F9**; exige `ShareProfile`. A seção
+`[Portrait]` da configuração do cliente ajusta o retrato:
+
+| Opção | Padrão | Efeito |
+|---|---|---|
+| `Enabled` | ligado | Enviar retrato. |
+| `RefreshKey` | F9 | Tirar o retrato de novo agora. |
+| `Ambient`, `KeyLight`, `FillLight` | .62, .8, .35 | Luz suave, principal e de preenchimento. |
+| `Reflection` | .65 | Brilho nas armaduras de metal. |
+| `FieldOfView` | 12 | Lente da câmera; menor fica mais achatado. |
+| `CameraAngle` | .2 | Giro da câmera em volta do viking; 0 é de frente. |
+
+As imagens são conferidas e limpas no servidor e só aparecem enquanto o
+jogador compartilha o perfil; o administrador pode esconder o equipamento em
+**Jarl → Sagas**. O fundo da página é `/assets/armaria-bg.webp`. Acrescente
+`/assets/armaria-<bioma>.webp` (`prados`, `floresta-negra`, `pantano`,
+`montanha`, `planicies`, `terras-nebulosas`, `terras-de-cinzas`,
+`extremo-norte`, `oceano`) para trocá-lo pelo bioma do último momento
+compartilhado do viking; isso exige `ShareMap`.
+
+## Rankings
+
+Rankings mostra um recorte dos últimos 100 momentos
 públicos, com regras explícitas na página; rankings completos por período e
 troféus ainda estão planejados.
 
@@ -75,14 +103,14 @@ Cada capítulo público é identificado como ficção criada por IA e mostra os
 registros reais que o inspiraram. Se não houver fatos ou consentimento, o
 painel mostra o próximo passo no cartão **Para funcionar**.
 
-## Atualizações e limites desta prévia
+## Atualizações e limites
 
-Use **Jarl → Sobre e atualizações** para escolher o canal **Estável (main)**,
-procurar e instalar a versão revisada. A atualização pode trocar a ponte;
-nesse caso, reinicie o Valheim depois. O cliente não é atualizado
+Use **Jarl → Sobre e atualizações** para procurar e instalar a versão
+revisada do canal estável. A atualização troca sozinha uma ponte já
+instalada; reinicie o Valheim depois para carregá-la. O cliente não é atualizado
 automaticamente no computador dos jogadores.
 
 Login individual, névoa real de exploração, replay da jornada, troféus e
 integrações avançadas com mods ainda fazem parte da
 [devroad](https://github.com/brkihel/Heimdall-Nexus/blob/main/docs/SAGAS-EXTENSION.md).
-O 0.2.0 é a versão do **Nexus**; as DLLs Sagas têm versões independentes.
+O 1.0.0 é a versão do **Nexus**; as DLLs Sagas têm versões independentes (ponte e cliente 0.2.1).

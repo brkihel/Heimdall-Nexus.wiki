@@ -70,7 +70,7 @@ A tela de progresso mostra pacotes do sistema, SteamCMD, Valheim App 896660, Bep
 
 ## 5. Comece a usar
 
-Abra os links para site e painel exibidos ao final. Entre no painel e use **Site → Editor em tela cheia** para mudar layout e textos. Se deixou o jogo parado, ligue-o pelo painel quando estiver pronto.
+Abra os links para site e painel exibidos ao final. Entre no painel e use **Aparência → Layout Editor** para mudar layout e textos. Se deixou o jogo parado, ligue-o pelo painel quando estiver pronto.
 
 O cliente e a ponte Sagas são opcionais e separados da instalação básica. Siga o [guia Sagas](Sagas-PT) se quiser mapa, fatos compartilhados ou histórias com IA.
 

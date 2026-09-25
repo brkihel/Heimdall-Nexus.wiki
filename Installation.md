@@ -70,7 +70,7 @@ The progress screen shows package installation, SteamCMD download, Valheim App 8
 
 ## 5. Use the result
 
-Open the site and panel links shown at the end. Log in to the panel and use **Site → Full screen editor** for layout and content. If game startup was left off, start it from the panel when ready.
+Open the site and panel links shown at the end. Log in to the panel and use **Aparência → Layout Editor** for layout and content. If game startup was left off, start it from the panel when ready.
 
 The optional Sagas client and server bridge are separate from the base installation. Follow the [Sagas guide](Sagas) only if you want the map, shared Viking facts or AI stories.
 

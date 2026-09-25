@@ -5,7 +5,7 @@
 - [Installation](Installation)
 - [Configuration](Configuration)
 - [Operations](Operations)
-- [Visual Editor](Visual-Editor)
+- [Layout Editor](Visual-Editor)
 - [Sagas](Sagas)
 
 **Português**
@@ -13,7 +13,7 @@
 - [Instalação](Instalacao)
 - [Configuração](Configuracao)
 - [Operação](Operacao)
-- [Editor visual](Editor-Visual)
+- [Layout Editor](Editor-Visual)
 - [Sagas](Sagas-PT)
 
 ---

@@ -25,18 +25,20 @@ Use o painel no dia a dia. Se alterar uma configuração de sistema manualmente,
 
 ## Dados ao vivo
 
-O editor oferece valores arrastáveis. Estado do servidor, jogadores e mundo podem ser usados em servidor vanilla. Estações e saga exigem o mod ou a fonte correspondente. Quando falta uma fonte, aparece um marcador; escolha os grupos apropriados. Os grupos escolhidos são registrados em /api/features.json.
+O Layout Editor oferece valores arrastáveis (**Adicionar → Dados ao vivo**). Estado do servidor, jogadores e mundo podem ser usados em servidor vanilla. Estações e saga exigem o mod ou a fonte correspondente. Quando falta uma fonte, aparece um marcador; escolha os grupos apropriados. Os grupos escolhidos são registrados em /api/features.json.
 
 ## Lista do modpack
 
-A página inicial lê mods.json. Ao selecionar um pacote Hexium, o instalador importa sua lista para o site. A escolha separada de instalar no servidor baixa o pacote e suas dependências fixadas para o BepInEx, pulando pacotes explicitamente marcados só para cliente. O painel lê o mods.lock.json resultante. Alguns mods exigem configuração adicional. Para revisar uma atualização posterior **da lista do site** antes de aplicá-la:
+A página inicial lê mods.json. Ao selecionar um pacote Hexium, o instalador importa sua lista para o site. A escolha separada de instalar no servidor baixa o pacote e suas dependências fixadas para o BepInEx, pulando pacotes explicitamente marcados só para cliente. O painel lê o mods.lock.json resultante. Alguns mods exigem configuração adicional.
 
-~~~bash
-sudo python3 /var/lib/heimdall-nexus/site/sync_modpack.py --config /etc/heimdall-nexus/modpack.json
-~~~
-
-Depois de ver as diferenças, use --apply e publique os dados de mods pelo painel. Descrições manuais são preservadas no arquivo de substituições configurado. Você também pode manter a lista manualmente.
+Quando o pacote ganhar versão nova, abra **Jarl → Aparência → Modpack**. A
+página consulta o Hexium sozinha e compara a lista publicada com a nova: mods
+novos, que saíram e que mudaram de versão. Mods sem descrição revisada ganham
+um campo para o texto em português; em branco, o site usa o texto original do
+Hexium, e o que você escrever fica guardado para as próximas atualizações.
+Nada muda no site até **Aplicar e publicar**. Isso atualiza só a lista do
+site; os mods do servidor são geridos no **Mod Manager**.
 
 ## Conteúdo
 
-Um site novo começa com textos de exemplo, o favicon do Heimdall e uma paleta neutra. Defina a identidade em **Aparência** e os textos no [editor visual](Editor-Visual). Publicar páginas não executa geradores.
+Um site novo começa com textos de exemplo, o favicon do Heimdall e uma paleta neutra. Defina a identidade em **Aparência** e os textos no [Layout Editor](Editor-Visual). Publicar páginas não executa geradores.

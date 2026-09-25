@@ -1,14 +1,49 @@
 # Server operations
 
+The Jarl menu groups the server tabs (**Console**, **Arquivos**, **Mundo**,
+**Server Config**, **Mod Config**, **Mod Manager**), the site under
+**Aparência** (see [Layout Editor](Visual-Editor)), and **Logs**, **Sagas**,
+**Tarefas**, **Backups**, **Auditoria** and **Sobre e atualizações**. Actions
+that stop the game, delete or restore ask for confirmation in a dialog inside
+the panel, so a browser that blocks pop-ups does not skip it.
+
 ## Server Config
 
-Open **Server Config** to review startup arguments and edit the server name, world, port, public listing, crossplay, description and game password. The current password is never displayed. Leave the field empty to keep it. A password is required: it can be removed only when a passwordless-server mod (for example `serverblankpassword`) is installed, which shows the **Servidor sem senha** option. Valheim also rejects a password contained in the server name. The description goes into the site's status feed; Valheim has no dedicated description startup flag.
+Open **Server Config** to edit the server name, world, port, public listing, crossplay, description and game password. The current password is never displayed. Leave the field empty to keep it. A password is required: it can be removed only when a passwordless-server mod (for example `serverblankpassword`) is installed, which shows the **Servidor sem senha** option. Valheim also rejects a password contained in the server name. The description goes into the site's status feed; Valheim has no dedicated description startup flag. **Opções de
+inicialização** shows the resulting startup arguments, one per line and
+read-only, with the password hidden.
 
 Changes to game arguments require a game restart. The panel offers **Restart to apply** when the game is running. Changing the world name can create a new world at next startup. **Reinstall server** requires the panel administrator password, stops the game if it is running, then verifies official files through SteamCMD. Saves, configurations and mods live separately. Make a backup first. The game remains stopped after reinstalling.
 
+## World and wipe
+
+**Mundo** replaces the world. **Wipe** can reset the world, the characters or
+both: choose the new world name, a seed (**Sortear** draws one) and the
+modifiers (combat, death penalty, resources, raids, portals), type the current
+world name to confirm and press **Fazer wipe**. A backup is made first. **Usar
+um mundo gerado no jogo** installs a world uploaded as a `.zip` of its `.db`
+and `.fwl`. **Wipes anteriores** lists past wipes. In both cases the server
+stays stopped: start it from **Console** when ready. The site map follows the
+new world after its first save.
+
 ## Mod Config
 
-**Mod Config** is the former mod settings editor. Files remain under `BepInEx/config`. Many mods read their settings only at startup, so restart the game after saving when appropriate.
+**Mod Config** is the mod settings editor. Files remain under `BepInEx/config`. Many mods read their settings only at startup, so restart the game after saving when appropriate.
+
+## Mod Manager
+
+**Mod Manager** installs, updates and removes mods from Hexium or
+Thunderstore; a package found in both stores appears once, from the store
+with the newer version. Every change stops the game if it is running, keeps a
+copy of what it replaces and leaves the game stopped, so you can finish
+several changes before starting it again from **Console**.
+
+## Logs
+
+**Logs** shows the in-game chat and administration actions recorded by the
+server, one session per restart, with filters for everything or chat only.
+Spawn, god and fly run on the client and never reach the server, so they do
+not appear here.
 
 ## Tasks (Tarefas)
 
@@ -16,18 +51,19 @@ In the **Tarefas** tab, a routine has a name and five cron fields. Use **Adicion
 
 ## Backups
 
-**Create backup now** archives saves, configuration and launch settings. If the game is running, it stops for a consistent copy and starts again afterward. You can download, restore, lock and delete backups. Locked archives cannot be deleted by the panel. A restore first makes a safety backup of the current state. Mod maintenance archives are available for download, but only world archives can be restored from this page.
+**Create backup now** archives saves, configuration and launch settings. If the game is running, it stops for a consistent copy and **stays stopped**: start it again from **Console**. You can download, restore, lock and delete backups. Locked archives cannot be deleted by the panel. A restore first makes a safety backup of the current state. Mod maintenance archives are available for download, but only world archives can be restored from this page.
 
 ## Update Heimdall Nexus
 
-In 0.2.0, the usual route is **Jarl → Sobre e atualizações**: check the
-installed version, select **Estável (main)**, run **Procurar atualizações**
-and review the change list before approving **Atualizar**. The progress bar
+Use **Jarl → Sobre e atualizações**: check the installed version, choose the
+**update channel** (the stable `main` branch, or a `dev/…` branch to try
+changes before they are released), run **Procurar atualizações** and review
+the change list before approving **Atualizar**. The progress bar
 shows stages and elapsed time. Success fades out; failures remain visible
 with an `HN-…` code, guidance and a copyable technical log. Valheim is not
 restarted automatically. If the Sagas bridge changed, restart the game later.
 
-<img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/updates.webp?v=0.2.0" alt="Jarl showing Heimdall Nexus 0.2.0 and stable update channel" width="100%">
+<img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/updates.webp?v=1.0.0" alt="Jarl showing Heimdall Nexus 1.0.0 and the stable update channel" width="100%">
 
 The screenshot uses illustrative data.
 

@@ -25,18 +25,20 @@ Use the panel for normal operation. If you change a system setting by hand, rest
 
 ## Live data
 
-The browser editor offers draggable live values. Basic server, player and world data can be enabled on a vanilla server. Seasons and saga need the matching mod or source. An unavailable value displays a placeholder; select only groups that make sense for your host. The selected groups are recorded in the public /api/features.json.
+The Layout Editor offers draggable live values (**Adicionar → Dados ao vivo**). Basic server, player and world data can be enabled on a vanilla server. Seasons and saga need the matching mod or source. An unavailable value displays a placeholder; select only groups that make sense for your host. The selected groups are recorded in the public /api/features.json.
 
 ## Modpack list
 
-The home page reads mods.json. When a Hexium pack is selected, the installer imports its site list. The separate server-install choice downloads the package and its pinned dependencies into BepInEx, skipping packages explicitly labeled client-only. The panel reads the resulting mods.lock.json. Some mods need additional server configuration. To review a later **site list** update before applying it:
+The home page reads mods.json. When a Hexium pack is selected, the installer imports its site list. The separate server-install choice downloads the package and its pinned dependencies into BepInEx, skipping packages explicitly labeled client-only. The panel reads the resulting mods.lock.json. Some mods need additional server configuration.
 
-~~~bash
-sudo python3 /var/lib/heimdall-nexus/site/sync_modpack.py --config /etc/heimdall-nexus/modpack.json
-~~~
-
-After reviewing the diff, add --apply and publish the mods data from the panel. Manual descriptions are preserved through the configured overrides file. You may also maintain the list manually.
+When the pack gets a new version, open **Jarl → Aparência → Modpack**. The page
+checks Hexium on its own and compares the published list with the new one:
+mods that are new, that left and that changed version. Mods without a
+reviewed description get a field for a Portuguese text; left empty, the site
+uses the original Hexium text, and what you write is kept for later updates.
+Nothing changes on the site until **Aplicar e publicar**. This updates the
+site list only; mods on the server are managed in **Mod Manager**.
 
 ## Content
 
-A new site starts with placeholder text, the Heimdall favicon and a neutral palette. Set its identity in **Aparência** and its text in the [visual editor](Visual-Editor). Page publishing does not run page generators.
+A new site starts with placeholder text, the Heimdall favicon and a neutral palette. Set its identity in **Aparência** and its text in the [Layout Editor](Visual-Editor). Page publishing does not run page generators.
