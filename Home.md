@@ -11,7 +11,7 @@
 
 | | Guide | What you will find |
 |:-:|---|---|
-| **1** | [**Installation**](Installation) | Prepare an Ubuntu/Debian machine, open the visual installer and fill in five screens. |
+| **1** | [**Installation**](Installation) | Choose [Linux](Installation-Linux) (Ubuntu/Debian) or [Windows](Installation-Windows), open the visual installer and fill in five screens. |
 | **2** | [**Configuration**](Configuration) | Where settings live, modpacks, live data and HTTPS. |
 | **3** | [**Operations**](Operations) | Console, Server Config, Mod Manager, world wipe, Logs, Tarefas (schedules), Backups, updates and update channels. |
 | **4** | [**Layout Editor**](Visual-Editor) | Edit pages with the Layout Editor sidebar, the site menu, name, logo, colors and pages in **Aparência**. |
@@ -27,7 +27,7 @@
 Screenshots show illustrative data, not a real server.
 
 > [!TIP]
-> Testing on a VM in your own network? Run `sudo ./deploy/install.sh --direct` and open the link it prints — no tunnel or SSH needed.
+> Testing on a Linux VM in your own network? Run `sudo ./deploy/install.sh --direct` and open the link it prints — no tunnel or SSH needed. On Windows, the wizard opens by itself in the PC's own browser.
 
 ## Need help?
 

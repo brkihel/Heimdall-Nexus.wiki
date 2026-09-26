@@ -36,6 +36,13 @@ extensão inteira.
    sudo ./deploy/install-sagas-extension.sh "$PWD/dist/sagas/HeimdallSagas.Bridge.dll"
    ~~~
 
+   **No Windows**, use o PowerShell como administrador e o Valheim desligado:
+
+   ~~~powershell
+   cd C:\HeimdallNexus-src
+   & "$env:ProgramFiles\HeimdallNexus\venv\Scripts\python.exe" deploy\windows\install-sagas.py dist\sagas\HeimdallSagas.Bridge.dll
+   ~~~
+
 3. Reinicie o Valheim em **Jarl → Console** para carregar a ponte. O
    instalador não reinicia o jogo por conta própria.
 4. Cada jogador que quiser participar baixa o

@@ -23,6 +23,13 @@ The screenshot uses illustrative data.
    sudo ./deploy/install-sagas-extension.sh "$PWD/dist/sagas/HeimdallSagas.Bridge.dll"
    ~~~
 
+   **On Windows**, use an administrator PowerShell with Valheim stopped:
+
+   ~~~powershell
+   cd C:\HeimdallNexus-src
+   & "$env:ProgramFiles\HeimdallNexus\venv\Scripts\python.exe" deploy\windows\install-sagas.py dist\sagas\HeimdallSagas.Bridge.dll
+   ~~~
+
 3. Restart Valheim from **Jarl → Console** to load the bridge. Bridge
    installation does not restart the game automatically.
 4. On each participating computer, download the

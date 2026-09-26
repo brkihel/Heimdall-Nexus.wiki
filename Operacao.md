@@ -26,7 +26,8 @@ jogo (com a opção de seguir o fim) e o estado dos serviços do Heimdall.
 Um gerenciador de arquivos do servidor, direto no navegador. Arraste arquivos
 do seu computador para enviar; clique com o botão direito num item para
 baixar, copiar, recortar, colar ou descompactar. Toda gravação e toda remoção
-guardam uma cópia antes, em `/var/backups/heimdall-panel`. Ainda assim, trate
+guardam uma cópia antes, em `/var/backups/heimdall-panel` (no Windows,
+`C:\ProgramData\HeimdallNexus\backups\panel`). Ainda assim, trate
 a cópia como um consolo, não como um "desfazer": é daqui que se apaga um mundo
 sem querer.
 
@@ -67,7 +68,8 @@ mundo novo, uma seed (ou clica em **Sortear**) e os modificadores (combate,
 morte, recursos, invasões, portais). Para confirmar, digita o nome do mundo
 atual e clica em **Fazer wipe**. Antes de mexer em qualquer coisa, o painel faz
 o backup completo de sempre. Nada é apagado de verdade: o que sai vai para
-`/srv/valheim/wipes/`, com data, e pode ser recuperado pela aba Arquivos.
+`/srv/valheim/wipes/` (no Windows, `C:\ProgramData\HeimdallNexus\valheim\wipes`),
+com data, e pode ser recuperado pela aba Arquivos.
 
 Se você gerou um mundo no próprio jogo, use **Usar um mundo gerado no jogo**:
 compacte a pasta dele em `.zip`, envie, digite o nome e clique em **Enviar e
@@ -172,7 +174,20 @@ O `update.sh` troca o código do painel e das ferramentas em
 reinicia o painel. Mundos, mods, configurações do jogo, páginas e a identidade
 do site continuam como estavam, e o servidor de Valheim não é reiniciado.
 
-## Repetir a instalação numa VM de teste
+**No Windows**, o equivalente roda no PowerShell como administrador, na pasta
+de onde você instalou:
+
+```powershell
+cd C:\HeimdallNexus-src
+git pull --ff-only
+& "$env:ProgramFiles\HeimdallNexus\venv\Scripts\python.exe" deploy\windows\update.py
+```
+
+Ele faz os mesmos passos. A única diferença: por alguns segundos, o painel, o
+executor e os jobs pausam, porque o Windows não deixa trocar uma biblioteca que
+um serviço está usando. O Valheim continua ligado.
+
+## Repetir a instalação do zero
 
 > [!CAUTION]
 > Estes comandos **apagam os mundos, os backups, o site e as configurações**
@@ -189,6 +204,19 @@ O reset funciona tanto numa instalação completa quanto numa que parou no
 meio, e pede que você digite `RESET HEIMDALL VM` para confirmar. O repositório
 Git e os pacotes do APT ficam. A conta Linux do painel é removida (assim você
 pode escolher o mesmo nome de novo), e a conta `valheim` é mantida.
+
+**No Windows**, no PowerShell como administrador:
+
+```powershell
+cd C:\HeimdallNexus-src
+powershell -ExecutionPolicy Bypass -File .\deploy\windows\uninstall.ps1 -RemoveData
+git pull --ff-only
+powershell -ExecutionPolicy Bypass -File .\deploy\windows\install.ps1
+```
+
+O desinstalador pede que você digite `REMOVE`. O Python privado do Heimdall
+fica, o que deixa a reinstalação mais rápida; acrescente `-RemovePython` para
+tirá-lo também. Veja as outras opções em [Instalação no Windows](Instalacao-Windows#desinstalar).
 
 ## Modpack próprio (.zip)
 
@@ -211,6 +239,13 @@ O jeito mais fácil é gerar o pacote a partir de um servidor já montado:
 ```bash
 sudo python3 ferramentas/criar-modpack.py /var/lib/heimdall-nexus/modpacks/MeuServidor-1.0.0.zip \
   --author MeuTime --name MeuServidor --version 1.0.0
+```
+
+No Windows, no PowerShell como administrador, na pasta do Heimdall:
+
+```powershell
+& "$env:ProgramFiles\HeimdallNexus\venv\Scripts\python.exe" ferramentas\criar-modpack.py `
+  C:\ProgramData\HeimdallNexus\state\modpacks\MeuServidor-1.0.0.zip --author MeuTime --name MeuServidor --version 1.0.0
 ```
 
 O gerador compara cada mod instalado com o pacote oficial da mesma versão. Se

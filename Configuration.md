@@ -17,9 +17,18 @@ seconds without a restart. Verify an ID before giving it admin powers.
 
 ## Game and panel
 
-The installer writes launch settings to /srv/valheim/server.env and creates heimdall-valheim.service. The panel uses that service to start/stop Valheim. The world is stored under /srv/valheim/saves, separately from SteamCMD updates. The host settings for website, panel and collectors are in /etc/heimdall-nexus/heimdall.env. Panel credentials live separately in /etc/heimdall-panel/config.json.
+The installer writes launch settings to `server.env` and creates the `heimdall-valheim` service, which the panel starts and stops. Worlds live apart from the game files, so SteamCMD updates never touch them. The host settings for website, panel and collectors are in `heimdall.env`, and panel credentials live in a separate file.
 
-If the server accepts players but does not answer the local UDP status query (A2S), the panel uses `Game server connected` from the current service invocation to mark it ready. The player count then remains unavailable (`—`), and the world clock shows the last save without claiming that nobody is playing. You can view the game password locally with `sudo grep '^VH_PASSWORD=' /srv/valheim/server.env`; do not share its output.
+| What | Linux | Windows |
+|---|---|---|
+| Launch settings | `/srv/valheim/server.env` | `C:\ProgramData\HeimdallNexus\valheim\server.env` |
+| Worlds | `/srv/valheim/saves` | `C:\ProgramData\HeimdallNexus\valheim\saves` |
+| Installation settings | `/etc/heimdall-nexus/heimdall.env` | `C:\ProgramData\HeimdallNexus\etc\heimdall.env` |
+| Panel account | `/etc/heimdall-panel/config.json` | `C:\ProgramData\HeimdallNexus\etc\panel\config.json` |
+| Game service | `heimdall-valheim.service` (systemd) | `heimdall-valheim` Windows service |
+| Logs | `journalctl -u <service>` | `C:\ProgramData\HeimdallNexus\logs\<service>` |
+
+If the server accepts players but does not answer the local UDP status query (A2S), the panel uses `Game server connected` from the current service invocation to mark it ready. The player count then remains unavailable (`—`), and the world clock shows the last save without claiming that nobody is playing. You can view the game password locally with `sudo grep '^VH_PASSWORD=' /srv/valheim/server.env` on Linux, or `Select-String VH_PASSWORD C:\ProgramData\HeimdallNexus\valheim\server.env` in an administrator PowerShell on Windows; do not share its output.
 
 Use the panel for normal operation. If you change a system setting by hand, restart only the affected web service or collector. A future upgrade must preserve the instance data paths.
 

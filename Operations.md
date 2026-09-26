@@ -79,7 +79,17 @@ sudo ./deploy/update.sh
 
 `update.sh` replaces the panel and tool code in `/opt/heimdall-nexus`, refreshes the site's helper scripts, republishes the site and restarts the panel. Worlds, mods, game settings, site pages and identity stay as they are, and the Valheim server is not restarted.
 
-## Repeat installation on a test VM
+**On Windows**, the equivalent runs in PowerShell as administrator, from the folder you installed from:
+
+```powershell
+cd C:\HeimdallNexus-src
+git pull --ff-only
+& "$env:ProgramFiles\HeimdallNexus\venv\Scripts\python.exe" deploy\windows\update.py
+```
+
+It runs the same steps. The one difference: for a few seconds the panel, executor and job services pause, because Windows cannot replace a library a running service uses. Valheim keeps running.
+
+## Reinstall from scratch
 
 These commands **erase that installation's worlds, backups, site and settings**. Run them only on your test VM. The Git checkout and APT packages remain:
 
@@ -91,6 +101,17 @@ sudo ./deploy/install.sh
 ```
 
 The reset works on a complete installation or on one that stopped midway, and asks you to type `RESET HEIMDALL VM`. It removes the dedicated panel Linux account so you can choose the same name again, while keeping the `valheim` account.
+
+**On Windows**, in PowerShell as administrator:
+
+```powershell
+cd C:\HeimdallNexus-src
+powershell -ExecutionPolicy Bypass -File .\deploy\windows\uninstall.ps1 -RemoveData
+git pull --ff-only
+powershell -ExecutionPolicy Bypass -File .\deploy\windows\install.ps1
+```
+
+The uninstaller asks you to type `REMOVE`. Heimdall's private Python stays, which makes reinstalling faster; add `-RemovePython` to remove it too. See the other options in [Installation on Windows](Installation-Windows#uninstalling).
 
 ## Custom modpack (.zip)
 
@@ -110,6 +131,13 @@ To build one from an existing server:
 ```bash
 sudo python3 ferramentas/criar-modpack.py /var/lib/heimdall-nexus/modpacks/MyServer-1.0.0.zip \
   --author MyTeam --name MyServer --version 1.0.0
+```
+
+On Windows, in PowerShell as administrator, from the Heimdall folder:
+
+```powershell
+& "$env:ProgramFiles\HeimdallNexus\venv\Scripts\python.exe" ferramentas\criar-modpack.py `
+  C:\ProgramData\HeimdallNexus\state\modpacks\MyServer-1.0.0.zip --author MyTeam --name MyServer --version 1.0.0
 ```
 
 The generator compares each installed mod with the official package of the same version. When every DLL is identical, the mod becomes a dependency; unpublished or modified mods are bundled. Configuration is included only with `--with-config`, and the AzuAntiCheat folder and files named like webhook, token or password are always left out.

@@ -18,7 +18,7 @@ Os guias estão na ordem em que você provavelmente vai precisar deles:
 
 | | Guia | O que você vai aprender |
 |:-:|---|---|
-| **1** | [**Instalação**](Instalacao) | Preparar uma máquina Ubuntu ou Debian, abrir o instalador visual e passar pelas cinco telas. |
+| **1** | [**Instalação**](Instalacao) | Escolher entre [Linux](Instalacao-Linux) (Ubuntu ou Debian) e [Windows](Instalacao-Windows), abrir o instalador visual e passar pelas cinco telas. |
 | **2** | [**Configuração**](Configuracao) | Onde cada configuração mora, como funcionam o modpack, os dados ao vivo e o acesso ao servidor. |
 | **3** | [**Operação**](Operacao) | O dia a dia no Jarl: Console, Server Config, Mod Manager, wipe, Logs, Tarefas, Backups e atualizações. |
 | **4** | [**Layout Editor**](Editor-Visual) | Como editar as páginas do site, montar o menu e definir nome, logo e cores. |
@@ -35,8 +35,9 @@ As capturas usam dados de exemplo, não um servidor de verdade. Quer ver mais?
 A página [Capturas de tela](Capturas-de-Tela) mostra cada parte com calma.
 
 > [!TIP]
-> Vai testar numa VM da sua própria rede? Rode `sudo ./deploy/install.sh --direct`
-> e abra o link que aparecer. Não precisa de túnel nem de SSH.
+> Vai testar numa VM Linux da sua rede? Rode `sudo ./deploy/install.sh --direct`
+> e abra o link que aparecer, sem túnel nem SSH. No Windows, o assistente já
+> abre sozinho no navegador do próprio PC.
 
 ## Precisa de ajuda?
 

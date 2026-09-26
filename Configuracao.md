@@ -26,14 +26,20 @@ reinício. Antes de dar poderes de admin a alguém, confira a ID duas vezes.
 
 ## Jogo e painel
 
-O instalador grava as opções de partida do jogo em `/srv/valheim/server.env` e
-cria o serviço `heimdall-valheim.service`, que é o que o painel liga e desliga.
-Os mundos ficam em `/srv/valheim/saves`, separados do jogo, para que uma
-atualização do SteamCMD nunca encoste neles.
+O instalador grava as opções de partida do jogo no `server.env` e cria o
+serviço `heimdall-valheim`, que é o que o painel liga e desliga. Os mundos
+ficam numa pasta separada do jogo, para que uma atualização do SteamCMD nunca
+encoste neles. As opções do site, do painel e dos coletores de dados ficam no
+`heimdall.env`, e a conta do painel num arquivo à parte.
 
-As opções do site, do painel e dos coletores de dados ficam em
-`/etc/heimdall-nexus/heimdall.env`. A conta do painel fica à parte, em
-`/etc/heimdall-panel/config.json`.
+| O quê | Linux | Windows |
+|---|---|---|
+| Opções de partida | `/srv/valheim/server.env` | `C:\ProgramData\HeimdallNexus\valheim\server.env` |
+| Mundos | `/srv/valheim/saves` | `C:\ProgramData\HeimdallNexus\valheim\saves` |
+| Configurações da instalação | `/etc/heimdall-nexus/heimdall.env` | `C:\ProgramData\HeimdallNexus\etc\heimdall.env` |
+| Conta do painel | `/etc/heimdall-panel/config.json` | `C:\ProgramData\HeimdallNexus\etc\panel\config.json` |
+| Serviço do jogo | `heimdall-valheim.service` (systemd) | serviço `heimdall-valheim` (Windows) |
+| Logs | `journalctl -u <serviço>` | `C:\ProgramData\HeimdallNexus\logs\<serviço>` |
 
 Alguns servidores aceitam jogadores mas não respondem à consulta local de
 status (A2S, via UDP). Quando isso acontece, o painel usa a linha `Game server
@@ -42,8 +48,9 @@ jogadores aparece como `—`, e o relógio do mundo mostra o último save, sem
 afirmar que ninguém está jogando.
 
 Se precisar ver a senha do jogo, ela está na própria máquina:
-`sudo grep '^VH_PASSWORD=' /srv/valheim/server.env`. Não compartilhe essa
-saída.
+`sudo grep '^VH_PASSWORD=' /srv/valheim/server.env` no Linux, ou
+`Select-String VH_PASSWORD C:\ProgramData\HeimdallNexus\valheim\server.env`
+no PowerShell como administrador, no Windows. Não compartilhe essa saída.
 
 Use o painel sempre que puder. Se mudar alguma configuração de sistema à mão,
 reinicie só o serviço afetado (o site ou o coletor), não a máquina inteira.

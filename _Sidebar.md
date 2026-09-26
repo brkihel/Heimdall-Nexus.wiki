@@ -3,6 +3,8 @@
 **English**
 - [Home](Home)
 - [Installation](Installation)
+  - [Linux](Installation-Linux)
+  - [Windows](Installation-Windows)
 - [Configuration](Configuration)
 - [Operations](Operations)
 - [Layout Editor](Visual-Editor)
@@ -12,6 +14,8 @@
 **Português**
 - [Início](Inicio)
 - [Instalação](Instalacao)
+  - [Linux](Instalacao-Linux)
+  - [Windows](Instalacao-Windows)
 - [Configuração](Configuracao)
 - [Operação](Operacao)
 - [Layout Editor](Editor-Visual)
