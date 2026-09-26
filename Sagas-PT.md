@@ -1,19 +1,32 @@
 # Sagas
 
-Sagas é uma extensão **opcional**. Ela acrescenta páginas de mapa
-(`/mapa/`), histórias (`/historias/`), armaria (`/armaria/`) e rankings
-(`/rankings/`) ao site da instalação. A página inicial mostra os momentos e feitos
-recentes. Os links dessas páginas ficam no menu do site
-(**Layout Editor → Menu**).
+As Sagas são uma extensão **opcional** que dá vida ao site com o que acontece
+dentro do jogo. Ela acrescenta quatro páginas: o **mapa** (`/mapa/`), as
+**histórias** (`/historias/`), a **Armaria** (`/armaria/`) e os **rankings**
+(`/rankings/`). A página inicial também passa a mostrar os momentos e feitos
+mais recentes. Os links dessas páginas ficam no menu do site, que você
+organiza em **Layout Editor → Menu**.
 
-<img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/stories.webp?v=1.0.0" alt="História ilustrativa de um Viking, com a fogueira e a arte de um chefe" width="100%">
+<img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/stories.webp?v=1.0.0" alt="História de exemplo de um viking, com a fogueira e a arte de um chefe" width="100%">
 
-A captura usa dados ilustrativos.
+A captura usa dados de exemplo.
 
-## Para funcionar
+## Como funciona
 
-1. Instale primeiro o Heimdall Nexus e o **BepInEx** no servidor Valheim.
-2. No checkout do Nexus, instale a ponte que acompanha esta versão:
+São duas peças que conversam:
+
+- A **ponte** (`HeimdallSagas.Bridge.dll`) roda no servidor. Ela recebe o que
+  os jogadores compartilham e calcula o mapa do mundo.
+- O **cliente** (`HeimdallSagas.Client.dll`) roda no jogo de cada jogador. Ele
+  envia só o que o próprio jogador autorizou.
+
+Ninguém aparece no site sem ter escolhido aparecer. Esse é o princípio da
+extensão inteira.
+
+## Instalação
+
+1. Instale primeiro o Heimdall Nexus e o **BepInEx** no servidor.
+2. Na pasta do repositório, instale a ponte que vem com esta versão:
 
    ~~~bash
    cd ~/Heimdall-Nexus
@@ -23,94 +36,116 @@ A captura usa dados ilustrativos.
    sudo ./deploy/install-sagas-extension.sh "$PWD/dist/sagas/HeimdallSagas.Bridge.dll"
    ~~~
 
-3. Reinicie o Valheim em **Jarl → Console** para carregar a ponte. O instalador
-   da ponte não reinicia o jogo por conta própria.
-4. Em cada computador que participará, baixe o
-   [ZIP do cliente 0.2.1](https://github.com/brkihel/Heimdall-Nexus/raw/v1.0.0/dist/sagas/HeimdallSagas.Client-0.2.1.zip)
-   e extraia seu conteúdo na pasta do jogo. O resultado deve ser
-   `BepInEx/plugins/HeimdallSagas/HeimdallSagas.Client.dll`. A DLL da ponte
-   fica só no servidor; a DLL cliente fica só no jogo do jogador.
-5. Em **Jarl → Sagas**, siga os cartões **Para funcionar**. Ligue apenas os
-   recursos desejados. A coleta e as histórias usam opções separadas.
-6. Cada jogador escolhe o que compartilhar no arquivo de configuração do
-   cliente, seção `Privacy`. Todas começam desligadas:
+3. Reinicie o Valheim em **Jarl → Console** para carregar a ponte. O
+   instalador não reinicia o jogo por conta própria.
+4. Cada jogador que quiser participar baixa o
+   [cliente 0.2.1](https://github.com/brkihel/Heimdall-Nexus/raw/v1.0.0/dist/sagas/HeimdallSagas.Client-0.2.1.zip)
+   e extrai o `.zip` na pasta do jogo. O arquivo deve ficar em
+   `BepInEx/plugins/HeimdallSagas/HeimdallSagas.Client.dll`. Não misture: a
+   ponte fica só no servidor, e o cliente, só no jogo do jogador.
+5. Abra **Jarl → Sagas** e siga os cartões **Para funcionar**. Eles dizem o que
+   falta em cada recurso. Ligue só o que você quiser; a coleta e as histórias
+   têm opções separadas.
 
-   | Opção | O que autoriza |
-   |---|---|
-   | `ShareProfile` | Nome, presença e equipamento públicos. |
-   | `ShareMap` | Bioma e locais dos momentos; exige `ShareProfile` para exibição pública. |
-   | `SharePosition` | Posição atual, se o mapa público do próprio Valheim também estiver ligado. |
-   | `ShareStories` | Fatos compartilhados para gerar capítulos; exige `ShareProfile`. |
+## Privacidade dos jogadores
 
-Retirar `ShareProfile` apaga os eventos retidos desse Viking. Retirar
-`ShareMap` apaga coordenadas e biomas armazenados. Retirar `ShareStories`
-apaga capítulos que citam esse Viking. A página pública também confere o
-consentimento atual em cada leitura.
+Cada jogador decide o que compartilhar na configuração do cliente, na seção
+`Privacy`. **Tudo começa desligado.**
 
-## Mapa e páginas
+| Opção | O que o jogador autoriza |
+|---|---|
+| `ShareProfile` | Nome, presença e equipamento aparecendo no site. É a base das outras. |
+| `ShareMap` | O bioma e o local dos momentos. Só aparece no site junto com `ShareProfile`. |
+| `SharePosition` | A posição ao vivo no mapa, desde que o mapa público do próprio Valheim também esteja ligado. |
+| `ShareStories` | Usar os fatos compartilhados para escrever capítulos. Exige `ShareProfile`. |
 
-O mapa Birds Eye usa camadas calculadas pela ponte e tiles locais. **Terras
-conhecidas** revela o terreno num raio de 700 m dos locais compartilhados;
-**Mundo inteiro** mostra o terreno todo e pode estragar a exploração. A névoa
-individual do mapa do jogo ainda não é capturada. Sem dados compartilhados,
-uma página pode mostrar um estado vazio explicado, mesmo depois da instalação.
+Voltar atrás apaga de verdade. Desligar `ShareProfile` apaga os eventos
+guardados daquele viking; desligar `ShareMap` apaga as coordenadas e os
+biomas; desligar `ShareStories` apaga os capítulos que citam o viking. E a
+página pública confere o consentimento atual a cada leitura, então nada fica
+"preso" no site depois que o jogador muda de ideia.
+
+## Mapa
+
+O mapa usa o estilo Birds Eye, desenhado a partir de camadas que a ponte
+calcula do mundo, com os tiles servidos pelo seu próprio servidor. Você escolhe
+quanto revelar:
+
+- **Terras conhecidas:** mostra o terreno num raio de 700 m dos lugares que os
+  jogadores compartilharam. O mapa vai se abrindo conforme eles exploram.
+- **Mundo inteiro:** mostra tudo de uma vez. É bonito, mas estraga a surpresa
+  da exploração.
+
+A névoa individual do mapa de cada jogador ainda não é capturada. Enquanto
+ninguém tiver compartilhado nada, as páginas mostram um aviso explicando por
+que estão vazias, mesmo com tudo instalado.
 
 ## Armaria
 
-A Armaria é o perfil de cada viking, como uma ficha de personagem: retrato 3D,
-o equipamento vestido com os ícones do próprio jogo (itens de mods
-incluídos), qualidade, durabilidade, atributos, efeitos e engastes de gemas,
-a barra de atalhos e os atributos vitais. O cliente tira o retrato quando o viking
-está de pé no mundo, de novo quando a aparência ou o equipamento mudam, e
-sempre que você aperta **F9**; exige `ShareProfile`. A seção
-`[Portrait]` da configuração do cliente ajusta o retrato:
+A Armaria é o perfil de cada viking, como uma ficha de personagem: um
+**retrato 3D**, o equipamento vestido com os ícones do próprio jogo (itens de
+mods incluídos), qualidade, durabilidade, atributos, efeitos e engastes de
+gemas, a barra de atalhos e os atributos vitais.
 
-| Opção | Padrão | Efeito |
+O cliente tira o retrato quando o viking está de pé no mundo, de novo quando a
+aparência ou o equipamento mudam, e sempre que o jogador aperta **F9**. Como
+tudo na Armaria, o retrato exige `ShareProfile`. Quem quiser ajustar a foto
+mexe na seção `[Portrait]` da configuração do cliente:
+
+| Opção | Padrão | O que faz |
 |---|---|---|
-| `Enabled` | ligado | Enviar retrato. |
-| `RefreshKey` | F9 | Tirar o retrato de novo agora. |
-| `Ambient`, `KeyLight`, `FillLight` | .62, .8, .35 | Luz suave, principal e de preenchimento. |
+| `Enabled` | ligado | Envia ou não o retrato. |
+| `RefreshKey` | F9 | Tira o retrato de novo na hora. |
+| `Ambient`, `KeyLight`, `FillLight` | .62, .8, .35 | Luz suave geral, luz principal e luz de preenchimento. |
 | `Reflection` | .65 | Brilho nas armaduras de metal. |
-| `FieldOfView` | 12 | Lente da câmera; menor fica mais achatado. |
-| `CameraAngle` | .2 | Giro da câmera em volta do viking; 0 é de frente. |
+| `FieldOfView` | 12 | A lente da câmera; quanto menor, mais achatado. |
+| `CameraAngle` | .2 | O giro da câmera em volta do viking; 0 é de frente. |
 
-As imagens são conferidas e limpas no servidor e só aparecem enquanto o
-jogador compartilha o perfil; o administrador pode esconder o equipamento em
-**Jarl → Sagas**. O fundo da página é `/assets/armaria-bg.webp`. Acrescente
-`/assets/armaria-<bioma>.webp` (`prados`, `floresta-negra`, `pantano`,
-`montanha`, `planicies`, `terras-nebulosas`, `terras-de-cinzas`,
-`extremo-norte`, `oceano`) para trocá-lo pelo bioma do último momento
-compartilhado do viking; isso exige `ShareMap`.
+As imagens são conferidas e limpas no servidor antes de aparecer, e só ficam
+visíveis enquanto o jogador compartilha o perfil. Se preferir, você pode
+esconder o equipamento de todo mundo em **Jarl → Sagas**.
+
+O fundo da página é a imagem `/assets/armaria-bg.webp`. Quer um fundo para
+cada bioma? Coloque imagens com os nomes `/assets/armaria-<bioma>.webp`, usando
+`prados`, `floresta-negra`, `pantano`, `montanha`, `planicies`,
+`terras-nebulosas`, `terras-de-cinzas`, `extremo-norte` ou `oceano`. A página
+usa o bioma do último momento que o viking compartilhou (isso depende do
+`ShareMap`); sem imagem para aquele bioma, fica o fundo padrão.
 
 ## Rankings
 
-Rankings mostra um recorte dos últimos 100 momentos
-públicos, com regras explícitas na página; rankings completos por período e
-troféus ainda estão planejados.
+Por enquanto, os rankings são um recorte dos **últimos 100 momentos
+públicos**: chefes derrotados, descobertas e abates. As regras da pontuação
+estão escritas na própria página. Rankings completos por período e troféus
+ainda estão nos planos.
 
-## Histórias
+## Histórias com IA
 
-Em **Jarl → Sagas → Histórias**, ligue o recurso, escolha **OpenRouter**,
-**OpenAI**, **Anthropic** ou **Gemini**, guarde a chave da API correspondente e
-defina o limite diário. O botão **Gerar história** testa a geração com fatos
-disponíveis. A opção de escrever automaticamente usa novos grandes feitos
-(chefes e descobertas) após ser ligada. Uma assinatura do site ou aplicativo
-do provedor não equivale necessariamente a crédito de API; confira custos e
-limites na conta do provedor. O Nexus envia apenas os fatos selecionados e
-consentidos. A chave fica no servidor, fora do navegador e dos logs.
+Em **Jarl → Sagas → Histórias**, ligue o recurso, escolha o provedor
+(**OpenRouter**, **OpenAI**, **Anthropic** ou **Gemini**), guarde a chave da
+API e defina um limite diário. O botão **Gerar história** faz um teste com os
+fatos que já existem. Se você ligar a escrita automática, cada grande feito
+novo (um chefe derrotado, uma descoberta) pode virar um capítulo.
 
-Cada capítulo público é identificado como ficção criada por IA e mostra os
-registros reais que o inspiraram. Se não houver fatos ou consentimento, o
-painel mostra o próximo passo no cartão **Para funcionar**.
+Um detalhe que confunde muita gente: a assinatura do site ou do app de um
+provedor normalmente não inclui crédito de API. A API tem cobrança e limites
+próprios, então confira na conta do provedor.
+
+O Nexus envia ao provedor só os fatos selecionados e autorizados. A chave fica
+no servidor, nunca vai para o navegador nem para os logs. Todo capítulo
+público vem marcado como ficção criada por IA e mostra os registros reais que
+o inspiraram. Se faltar fato ou consentimento, o cartão **Para funcionar** diz
+qual é o próximo passo.
 
 ## Atualizações e limites
 
-Use **Jarl → Sobre e atualizações** para procurar e instalar a versão
-revisada do canal estável. A atualização troca sozinha uma ponte já
-instalada; reinicie o Valheim depois para carregá-la. O cliente não é atualizado
-automaticamente no computador dos jogadores.
+As atualizações do Nexus, em **Jarl → Sobre e atualizações**, trocam sozinhas
+uma ponte já instalada; reinicie o Valheim depois para ela valer. O cliente,
+por outro lado, não se atualiza sozinho no computador dos jogadores: quando
+sair uma versão nova, cada um precisa baixar de novo.
 
-Login individual, névoa real de exploração, replay da jornada, troféus e
-integrações avançadas com mods ainda fazem parte da
-[devroad](https://github.com/brkihel/Heimdall-Nexus/blob/main/docs/SAGAS-EXTENSION.md).
-O 1.0.0 é a versão do **Nexus**; as DLLs Sagas têm versões independentes (ponte e cliente 0.2.1).
+Ainda estão na
+[devroad](https://github.com/brkihel/Heimdall-Nexus/blob/main/docs/SAGAS-EXTENSION.md):
+login individual, a névoa real de exploração, o replay da jornada, troféus e
+integrações mais profundas com mods. O número 1.0.0 é a versão do **Nexus**;
+as DLLs das Sagas têm versões próprias (ponte e cliente estão na 0.2.1).

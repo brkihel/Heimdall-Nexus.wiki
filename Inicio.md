@@ -7,15 +7,23 @@
 
 ---
 
+O Heimdall Nexus junta três coisas que costumam dar trabalho separadas: o
+servidor dedicado de Valheim, um painel web para cuidar dele (o **Jarl**) e um
+site público para a sua comunidade. Você instala tudo por um assistente no
+navegador e, depois disso, quase nada exige terminal.
+
 ## Comece por aqui
 
-| | Guia | O que você encontra |
+Os guias estão na ordem em que você provavelmente vai precisar deles:
+
+| | Guia | O que você vai aprender |
 |:-:|---|---|
-| **1** | [**Instalação**](Instalacao) | Prepare uma máquina Ubuntu/Debian, abra o instalador visual e preencha cinco telas. |
-| **2** | [**Configuração**](Configuracao) | Onde ficam as configurações, modpacks, dados ao vivo e HTTPS. |
-| **3** | [**Operação**](Operacao) | Console, Server Config, Mod Manager, wipe do mundo, Logs, Tarefas, Backups, atualizações e canais de atualização. |
-| **4** | [**Layout Editor**](Editor-Visual) | Edite as páginas na barra lateral do Layout Editor, o menu do site, nome, logo, cores e páginas em **Aparência**. |
-| **5** | [**Sagas**](Sagas-PT) | Mapa, histórias, a Armaria com retrato 3D de cada viking e rankings recentes opcionais; instale a ponte e configure o consentimento. |
+| **1** | [**Instalação**](Instalacao) | Preparar uma máquina Ubuntu ou Debian, abrir o instalador visual e passar pelas cinco telas. |
+| **2** | [**Configuração**](Configuracao) | Onde cada configuração mora, como funcionam o modpack, os dados ao vivo e o acesso ao servidor. |
+| **3** | [**Operação**](Operacao) | O dia a dia no Jarl: Console, Server Config, Mod Manager, wipe, Logs, Tarefas, Backups e atualizações. |
+| **4** | [**Layout Editor**](Editor-Visual) | Como editar as páginas do site, montar o menu e definir nome, logo e cores. |
+| **5** | [**Sagas**](Sagas-PT) | A extensão opcional com mapa, histórias, Armaria com retrato 3D e rankings. |
+| **6** | [**Capturas de tela**](Capturas-de-Tela) | Um passeio visual pelo site e pelo painel, bom para ver antes de instalar. |
 
 ## Um tour em três imagens
 
@@ -23,11 +31,15 @@
 |:-:|:-:|:-:|
 | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/installer.webp?v=1.0.0" alt="Instalador" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/panel.webp?v=1.0.0" alt="Painel" width="100%"> | <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/site.webp?v=1.0.0" alt="Site" width="100%"> |
 
-As capturas usam dados ilustrativos, sem mostrar um servidor real.
+As capturas usam dados de exemplo, não um servidor de verdade. Quer ver mais?
+A página [Capturas de tela](Capturas-de-Tela) mostra cada parte com calma.
 
 > [!TIP]
-> Testando numa VM da sua rede? Rode `sudo ./deploy/install.sh --direct` e abra o link mostrado — sem túnel nem SSH.
+> Vai testar numa VM da sua própria rede? Rode `sudo ./deploy/install.sh --direct`
+> e abra o link que aparecer. Não precisa de túnel nem de SSH.
 
 ## Precisa de ajuda?
 
-Abra uma [issue](https://github.com/brkihel/Heimdall-Nexus/issues) com a etapa do instalador e o erro que apareceu. Nunca cole senhas nem links de instalação.
+Abra uma [issue](https://github.com/brkihel/Heimdall-Nexus/issues) contando em
+que etapa você estava e qual erro apareceu. Só não cole senhas nem links de
+instalação: eles dão acesso à sua máquina.

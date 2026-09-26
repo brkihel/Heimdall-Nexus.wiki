@@ -1,74 +1,163 @@
 # Operação do servidor
 
-O menu do Jarl reúne as abas do servidor (**Console**, **Arquivos**,
-**Mundo**, **Server Config**, **Mod Config**, **Mod Manager**), o site em
-**Aparência** (veja o [Layout Editor](Editor-Visual)) e **Logs**, **Sagas**,
-**Tarefas**, **Backups**, **Auditoria** e **Sobre e atualizações**. Ações que
-desligam o jogo, apagam ou restauram pedem confirmação numa janela dentro do
-próprio painel, então um navegador que bloqueia pop-ups não pula essa etapa.
+Tudo o que você faz no dia a dia passa pelo **Jarl**, o painel em `/jarl/`.
+O menu da esquerda se divide em duas partes:
+
+- **Controle:** o servidor em si. **Console**, **Arquivos**, **Mundo**,
+  **Server Config**, **Mod Config** e **Mod Manager**.
+- **Administração:** o resto. **Aparência** (o site; veja o
+  [Layout Editor](Editor-Visual)), **Logs**, **Sagas**, **Tarefas**,
+  **Backups**, **Auditoria** e **Sobre e atualizações**.
+
+Uma regra vale para o painel inteiro: toda ação que desliga o jogo, apaga ou
+restaura alguma coisa pede confirmação numa janela **dentro do próprio
+painel**. Isso importa porque, se fosse um pop-up do navegador, um navegador
+configurado para bloquear pop-ups pularia a pergunta sem você perceber.
+
+## Console
+
+É a tela inicial do Jarl. Nela você liga, reinicia e desliga o servidor,
+vê o endereço, a memória em uso, há quanto tempo ele está no ar, quantos
+vikings estão online e o dia no mundo. Logo abaixo fica o **log ao vivo** do
+jogo (com a opção de seguir o fim) e o estado dos serviços do Heimdall.
+
+## Arquivos
+
+Um gerenciador de arquivos do servidor, direto no navegador. Arraste arquivos
+do seu computador para enviar; clique com o botão direito num item para
+baixar, copiar, recortar, colar ou descompactar. Toda gravação e toda remoção
+guardam uma cópia antes, em `/var/backups/heimdall-panel`. Ainda assim, trate
+a cópia como um consolo, não como um "desfazer": é daqui que se apaga um mundo
+sem querer.
 
 ## Server Config
 
-Abra **Server Config** no painel para alterar nome, mundo, porta, visibilidade, crossplay, descrição e senha do jogo. A senha atual nunca é mostrada. Deixe o campo vazio para conservá-la. A senha é obrigatória: só dá para removê-la com um mod de servidor sem senha instalado (por exemplo `serverblankpassword`), e aí aparece a opção **Servidor sem senha**. O Valheim também não aceita a senha dentro do nome do servidor. A descrição é publicada no feed de status do site; o Valheim não oferece uma opção de descrição no comando de partida.
-**Opções de inicialização** mostra os argumentos resultantes, um por linha e
-só para leitura, com a senha oculta.
+Aqui ficam o nome do servidor, o mundo, a porta, se ele aparece na lista
+pública, o crossplay, a descrição e a senha do jogo.
 
-Mudanças dos argumentos entram em vigor após reiniciar o jogo. Quando ele estiver ligado, o painel mostra **Reiniciar para aplicar**. Trocar o nome do mundo pode criar um mundo novo no próximo início; confira o campo antes de salvar. **Reinstalar servidor** exige a senha do administrador do painel, desliga o jogo se estiver ligado e executa a verificação dos arquivos oficiais com SteamCMD. Salvos, configurações e mods permanecem separados. Faça um backup antes. O jogo permanece desligado após a reinstalação.
+Sobre a senha: a atual nunca é mostrada, e deixar o campo vazio mantém a que
+já existe. Ela é obrigatória, porque o Valheim exige. Só dá para tirar a senha
+com um mod de servidor sem senha instalado (como o `serverblankpassword`), e
+aí aparece a opção **Servidor sem senha**. O jogo também recusa uma senha que
+esteja contida no nome do servidor. A descrição vai para o status do site, já
+que o Valheim não tem uma opção de descrição própria.
+
+Mais abaixo, **Opções de inicialização** mostra o comando com que o servidor
+vai ser iniciado, uma opção por linha, montado a partir do que você escolheu.
+É só para leitura, e a senha aparece oculta. Serve para conferir o resultado
+antes de reiniciar.
+
+Mudanças nessas opções só valem depois que o jogo reinicia. Se ele estiver
+ligado, o painel oferece **Reiniciar para aplicar**. Cuidado com o nome do
+mundo: trocar esse campo faz o servidor criar (ou abrir) outro mundo no
+próximo início.
+
+**Reinstalar servidor** pede a senha do painel, desliga o jogo se estiver
+ligado e verifica os arquivos oficiais pelo SteamCMD. Mundos, configurações e
+mods ficam em pastas separadas e não são tocados, mas faça um backup antes
+mesmo assim. O jogo continua desligado depois da reinstalação.
 
 ## Mundo e wipe
 
-**Mundo** troca o mundo. **Wipe** zera o mundo, os personagens ou os dois:
-escolha o nome do mundo novo, uma seed (**Sortear** gera uma) e os
-modificadores (combate, morte, recursos, invasões, portais), digite o nome do
-mundo atual para confirmar e clique em **Fazer wipe**. Antes, o painel faz o
-backup completo de sempre. **Usar um mundo gerado no jogo** instala um mundo
-enviado como `.zip` da pasta dele. **Wipes anteriores** lista os wipes já
-feitos. Nos dois casos o servidor fica desligado: ligue-o pelo **Console**
-quando estiver pronto. O mapa do site acompanha o mundo novo depois do
-primeiro save.
+A aba **Mundo** mostra o mundo atual (nome, seed, tamanho, último save e os
+personagens que já entraram) e é onde você troca de mundo.
+
+O **wipe** recomeça o mundo, os personagens ou os dois. Você escolhe o nome do
+mundo novo, uma seed (ou clica em **Sortear**) e os modificadores (combate,
+morte, recursos, invasões, portais). Para confirmar, digita o nome do mundo
+atual e clica em **Fazer wipe**. Antes de mexer em qualquer coisa, o painel faz
+o backup completo de sempre. Nada é apagado de verdade: o que sai vai para
+`/srv/valheim/wipes/`, com data, e pode ser recuperado pela aba Arquivos.
+
+Se você gerou um mundo no próprio jogo, use **Usar um mundo gerado no jogo**:
+compacte a pasta dele em `.zip`, envie, digite o nome e clique em **Enviar e
+instalar**. **Wipes anteriores** lista o que já foi feito.
+
+Nos dois casos, o servidor fica desligado no fim, para você conferir tudo
+antes de abrir as portas. Ligue pelo **Console**. O mapa do site passa a
+mostrar o mundo novo depois do primeiro save.
 
 ## Mod Config
 
-**Mod Config** é o editor de configurações dos mods. Os arquivos continuam sob `BepInEx/config`. Muitos mods só leem as opções na partida do jogo; use **Reiniciar servidor** após gravar quando necessário.
+O editor das configurações dos mods, que continuam em `BepInEx/config`.
+Procure o mod pelo nome, edite e grave. A maioria dos mods só lê o arquivo ao
+ligar, então, na dúvida, reinicie o servidor depois de gravar. Os itens
+marcados como `[Synced with Server]` valem para todos os jogadores: o servidor
+manda o valor dele para quem entra.
 
 ## Mod Manager
 
-**Mod Manager** instala, atualiza e remove mods do Hexium ou da Thunderstore;
-um pacote que existe nas duas lojas aparece uma vez, pela loja com a versão
-mais nova. Toda mudança desliga o jogo se estiver ligado, guarda uma cópia do
-que substitui e deixa o jogo desligado, para você terminar várias mudanças
-antes de ligá-lo de novo pelo **Console**.
+Instala, atualiza e remove mods do **Hexium** ou da **Thunderstore**. Se um
+pacote existe nas duas lojas, ele aparece uma vez só, pela loja com a versão
+mais nova (no empate, vale o Hexium). A aba **Instalados** mostra o que está no
+servidor e avisa quando há versão nova; a aba **Catálogo** é a loja.
+
+Toda mudança desliga o jogo (se estiver ligado), guarda uma cópia do que vai
+ser substituído e **deixa o jogo desligado** no fim. Assim você faz várias
+mudanças seguidas sem o servidor ficar subindo e caindo, e liga uma vez só, no
+**Console**, quando terminar.
 
 ## Logs
 
-**Logs** mostra o chat de dentro do jogo e as ações de administração gravadas
-pelo servidor, uma sessão por reinício, com filtro para tudo ou só chat.
-Spawn, god e fly rodam no cliente e nunca chegam ao servidor, por isso não
-aparecem aqui.
+O chat de dentro do jogo e as ações de administração que chegam ao servidor
+(como kick e save), numa sessão por reinício. Dá para filtrar entre tudo e só
+o chat, e buscar por texto. Comandos como spawn, god e fly não aparecem: eles
+rodam no computador do jogador e nunca viram um pedido ao servidor.
 
 ## Tarefas
 
-Na aba **Tarefas**, crie uma rotina com nome e cinco campos cron. Depois use **Adicionar tarefa** para incluir, em ordem, o que ela executa; cada tarefa pode esperar alguns segundos antes de rodar. As ações disponíveis são iniciar, desligar, reiniciar e criar backup. Não há execução de comandos arbitrários. O horário segue o fuso configurado no sistema operacional. `0 4 * * *` significa todos os dias às 04:00. **Apenas quando o servidor estiver online** ignora a ocorrência se o jogo estiver desligado; **Rotina ativada** permite pausar sem apagar. O timer `heimdall-schedule.timer` verifica as rotinas uma vez por minuto.
+Rotinas que rodam sozinhas em horários marcados, como o reinício da
+madrugada. Cada rotina tem um nome e um horário no formato cron, com cinco
+campos. Por exemplo, `0 4 * * *` quer dizer "todo dia às 04:00", e
+`0 */6 * * *`, "a cada seis horas". O horário segue o fuso da máquina.
+
+Com **Adicionar tarefa** você monta, em ordem, o que a rotina faz: ligar,
+desligar, reiniciar ou criar backup, cada passo podendo esperar alguns
+segundos antes. Não existe execução de comando arbitrário, de propósito.
+**Apenas quando o servidor estiver online** pula a rotina se o jogo estiver
+desligado, e **Rotina ativada** pausa sem apagar. Quem confere as rotinas é o
+`heimdall-schedule.timer`, uma vez por minuto.
 
 ## Backups
 
-**Criar backup agora** faz uma cópia dos salvos, configurações e opções de partida. Se o jogo estiver ligado, ele é desligado para uma cópia consistente e **permanece desligado**: ligue-o de novo pelo **Console**. A tela permite baixar, restaurar, travar e apagar. Um backup travado não pode ser excluído pelo painel. Antes de restaurar, o sistema cria outro backup do estado atual. Arquivos de manutenção de mods aparecem para download, mas só arquivos de mundo permitem restauração pela tela.
+**Criar backup agora** guarda os mundos, as configurações e as opções de
+partida. Para a cópia sair consistente, o jogo é desligado durante o backup e
+**continua desligado** depois; ligue de novo pelo **Console**.
+
+Na lista, cada backup pode ser baixado, restaurado, travado ou apagado. Um
+backup travado não pode ser apagado pelo painel, o que é útil para guardar
+aquele mundo antes de um wipe. Antes de restaurar, o painel faz mais um backup
+do estado atual, então dá para voltar atrás. Os pacotes de manutenção de mods
+também aparecem aqui, mas só para baixar: pela tela, só se restauram backups
+de mundo.
+
+## Auditoria
+
+O histórico de tudo o que o painel fez, e também do que ele recusou: quando,
+quem, qual ação e o resultado. É o primeiro lugar para olhar quando alguém
+pergunta "quem desligou o servidor?".
 
 ## Atualizar o Heimdall Nexus
 
-Use **Jarl → Sobre e atualizações**: confira a versão instalada, escolha o
-**canal de atualização** (o ramo estável `main`, ou um ramo `dev/…` para
-experimentar mudanças antes do lançamento), clique em **Procurar
-atualizações** e revise as mudanças antes de clicar em **Atualizar**. A barra mostra as etapas e
-o tempo decorrido. O aviso de sucesso some sozinho; uma falha permanece com
-um código `HN-…`, orientação e registro técnico para copiar. O Valheim não é
-reiniciado automaticamente. Se a ponte Sagas mudou, reinicie o jogo depois.
+Vá em **Jarl → Sobre e atualizações**. Ali você vê a versão instalada e
+escolhe o **canal de atualização**: o `main`, que é o estável e o recomendado,
+ou um ramo `dev/…`, que traz novidades antes, mas pode ter erros. Use os
+canais de desenvolvimento só num servidor de teste.
+
+Clique em **Procurar atualizações**, leia a lista de mudanças e, se estiver
+tudo certo, clique em **Atualizar**. A barra mostra cada etapa e o tempo
+passado. Se der certo, o aviso some sozinho; se falhar, ele fica na tela com
+um código `HN-…`, uma orientação e o registro técnico para copiar.
+
+A atualização não reinicia o Valheim. Se ela trouxer uma ponte Sagas nova, a
+ponte é trocada, mas só passa a valer quando você reiniciar o jogo.
 
 <img src="https://raw.githubusercontent.com/brkihel/Heimdall-Nexus/main/.github/assets/updates.webp?v=1.0.0" alt="Jarl mostrando Heimdall Nexus 1.0.0 e o canal estável de atualização" width="100%">
 
-A captura usa dados ilustrativos.
+A captura usa dados de exemplo.
 
-Se a aba ainda não estiver disponível, atualize uma vez pelo terminal:
+Instalações antigas, que ainda não têm essa aba, precisam ser atualizadas uma
+vez pelo terminal:
 
 ```bash
 cd ~/Heimdall-Nexus
@@ -78,11 +167,16 @@ git pull --ff-only origin main
 sudo ./deploy/update.sh
 ```
 
-O `update.sh` troca o código do painel e das ferramentas em `/opt/heimdall-nexus`, atualiza os scripts do site, republica o site e reinicia o painel. Mundos, mods, configurações do jogo, páginas e identidade do site ficam como estão, e o servidor de Valheim não é reiniciado.
+O `update.sh` troca o código do painel e das ferramentas em
+`/opt/heimdall-nexus`, atualiza os scripts do site, republica o site e
+reinicia o painel. Mundos, mods, configurações do jogo, páginas e a identidade
+do site continuam como estavam, e o servidor de Valheim não é reiniciado.
 
 ## Repetir a instalação numa VM de teste
 
-O comando abaixo **apaga mundos, backups, site e configurações dessa instalação**. Execute apenas na VM de teste. O repositório Git e os pacotes APT são preservados:
+> [!CAUTION]
+> Estes comandos **apagam os mundos, os backups, o site e as configurações**
+> da instalação. Use só numa VM de teste.
 
 ```bash
 cd ~/Heimdall-Nexus
@@ -91,11 +185,15 @@ sudo ./deploy/reset-vm.sh --purge
 sudo ./deploy/install.sh
 ```
 
-O reset funciona numa instalação completa ou numa que parou no meio, e pede a frase `RESET HEIMDALL VM`. Ele remove a conta Linux exclusiva do painel para permitir escolher o mesmo nome novamente; mantém a conta `valheim`.
+O reset funciona tanto numa instalação completa quanto numa que parou no
+meio, e pede que você digite `RESET HEIMDALL VM` para confirmar. O repositório
+Git e os pacotes do APT ficam. A conta Linux do painel é removida (assim você
+pode escolher o mesmo nome de novo), e a conta `valheim` é mantida.
 
 ## Modpack próprio (.zip)
 
-Um servidor com mods que não estão publicados pode usar um modpack em `.zip`, no mesmo formato de pacote do Hexium/Thunderstore:
+Se o seu servidor usa mods que não estão publicados, você pode montar um
+modpack em `.zip`, no mesmo formato de pacote do Hexium e da Thunderstore:
 
 ```
 manifest.json          author, name, version_number, description, dependencies
@@ -104,15 +202,26 @@ patchers/<Mod>/...     patchers do BepInEx, se houver
 config/...             configurações (opcional)
 ```
 
-`dependencies` lista os mods públicos no formato `Autor-Nome-Versão`; eles são baixados do Hexium ou da Thunderstore na instalação. Cada mod incluso fica na própria pasta dentro de `BepInEx/plugins`.
+Em `dependencies` entram os mods públicos, no formato `Autor-Nome-Versão`; a
+instalação baixa esses do Hexium ou da Thunderstore. Os mods que vão dentro do
+`.zip` ficam cada um na sua pasta em `BepInEx/plugins`.
 
-Para gerar o pacote a partir de um servidor já montado:
+O jeito mais fácil é gerar o pacote a partir de um servidor já montado:
 
 ```bash
 sudo python3 ferramentas/criar-modpack.py /var/lib/heimdall-nexus/modpacks/MeuServidor-1.0.0.zip \
   --author MeuTime --name MeuServidor --version 1.0.0
 ```
 
-O gerador compara cada mod instalado com o pacote oficial da mesma versão. Se todas as DLLs forem idênticas, o mod vira dependência; se não for publicado ou tiver sido modificado, ele vai dentro do `.zip`. Configurações só entram com `--with-config`, e mesmo assim a pasta do AzuAntiCheat e arquivos com nomes como webhook, token ou senha ficam de fora.
+O gerador compara cada mod instalado com o pacote oficial da mesma versão. Se
+todas as DLLs forem idênticas, o mod entra como dependência; se ele não for
+publicado ou tiver sido modificado, vai dentro do `.zip`. As configurações só
+entram com `--with-config`, e mesmo assim a pasta do AzuAntiCheat e arquivos
+com nomes como webhook, token ou senha ficam de fora.
 
-Para instalar, envie o `.zip` à VPS e informe o caminho completo (por exemplo `/root/MeuServidor-1.0.0.zip`) no campo Modpack do assistente. O progresso lista o SHA-256 de cada DLL inclusa. Um `.zip` executa código no servidor: use apenas pacotes de origem confiável. Mods que também precisam estar no cliente continuam precisando chegar aos jogadores por outro meio.
+Para instalar, envie o `.zip` para a máquina e informe o caminho completo
+(por exemplo `/root/MeuServidor-1.0.0.zip`) no campo Modpack do assistente. O
+progresso mostra o SHA-256 de cada DLL incluída. Lembre que um `.zip` executa
+código no servidor, então use só pacotes de origem confiável. E os mods que
+também precisam estar no computador dos jogadores continuam precisando chegar
+até eles por outro caminho.

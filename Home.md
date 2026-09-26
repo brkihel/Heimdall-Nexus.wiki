@@ -16,6 +16,7 @@
 | **3** | [**Operations**](Operations) | Console, Server Config, Mod Manager, world wipe, Logs, Tarefas (schedules), Backups, updates and update channels. |
 | **4** | [**Layout Editor**](Visual-Editor) | Edit pages with the Layout Editor sidebar, the site menu, name, logo, colors and pages in **Aparência**. |
 | **5** | [**Sagas**](Sagas) | Optional map, stories, the Armory with a 3D portrait of each viking, and recent rankings; install the bridge and set player consent. |
+| **6** | [**Screenshots**](Screenshots) | A visual tour of the website and the panel, handy before installing. |
 
 ## A tour in three pictures
 

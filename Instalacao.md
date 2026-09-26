@@ -1,8 +1,15 @@
 # Instalação
 
+A instalação tem duas partes. Na primeira, você prepara a máquina pelo
+terminal, com poucos comandos. Na segunda, um assistente no navegador faz o
+trabalho pesado (baixa o Valheim, monta o site, cria o painel) enquanto você
+acompanha.
+
 ## 1. Prepare a máquina
 
-Use Ubuntu ou Debian x86-64 numa máquina nova, com systemd, sudo, internet e espaço para Valheim, mundos, mods e backups. Confira arquitetura, sistema e espaço livre antes de começar:
+Você vai precisar de uma máquina **Ubuntu ou Debian x86-64**, de preferência
+nova, com systemd, sudo, acesso à internet e espaço para o jogo, os mundos, os
+mods e os backups. Antes de tudo, confira se ela atende:
 
 ~~~bash
 uname -m
@@ -10,7 +17,11 @@ uname -m
 df -h /
 ~~~
 
-`uname -m` precisa mostrar `x86_64`. O instalador aceita Ubuntu e Debian e precisa de Python 3.10 ou mais recente; se a VM tiver só a conta root, execute os comandos como root sem `sudo`. Na VM, instale **todos os pacotes de sistema usados pela instalação básica** antes de abrir o assistente:
+O `uname -m` precisa responder `x86_64`. O instalador também pede Python 3.10
+ou mais novo. Se a sua VM só tem a conta root, rode os comandos como root e
+tire o `sudo`.
+
+Agora instale os pacotes de sistema que a instalação usa:
 
 ~~~bash
 sudo apt update
@@ -19,16 +30,36 @@ sudo apt install -y git ca-certificates curl tar unzip libc6-i386 lib32gcc-s1 \
 python3 --version
 ~~~
 
-Se for marcar HTTPS automático no assistente, instale também `sudo apt install -y certbot python3-certbot-nginx`. São os mesmos pacotes usados pelo instalador. Ele instala os que faltarem, então repetir não prejudica. Fazer isso antes permite resolver erros do APT sem perder tempo preenchendo o formulário. O [guia oficial do Valheim](https://valheim.com/support/a-guide-to-dedicated-servers/) cita `libatomic1`, `libpulse-dev` e `libpulse0` como dependências de Linux.
+Vai querer HTTPS automático? Instale também
+`sudo apt install -y certbot python3-certbot-nginx`.
 
-**SteamCMD, servidor Valheim, BepInEx opcional e arquivos do modpack são baixados pelo assistente visual.** As bibliotecas do painel são instaladas em um ambiente Python próprio, a partir de `deploy/requirements-panel.txt`. Não precisa instalar Steam, Node.js, Docker nem pacotes Python globalmente.
+O assistente instalaria esses pacotes sozinho, então repetir não faz mal. A
+vantagem de fazer antes é simples: se o APT der erro, você resolve agora, sem
+ter preenchido formulário nenhum. As bibliotecas `libatomic1`, `libpulse-dev`
+e `libpulse0` são as que o [guia oficial do Valheim](https://valheim.com/support/a-guide-to-dedicated-servers/)
+pede no Linux.
 
-Mantenha disponíveis DNS, HTTPS de saída, repositórios APT e downloads da Steam. O link temporário do navegador também exige saída para a Cloudflare; o assistente não abre porta de instalação para entrada. Para um site público, aponte um domínio para o IP da VM e libere TCP 80 e 443. HTTPS automático exige DNS público e TCP 80 acessível para emitir o certificado.
+**O resto vem pelo assistente:** SteamCMD, o servidor de Valheim, o BepInEx
+(se você quiser mods) e os arquivos do modpack. O painel roda num ambiente
+Python próprio, montado a partir de `deploy/requirements-panel.txt`. Você não
+precisa instalar Steam, Node.js, Docker nem pacotes Python globais.
 
-Para o jogo, escolha uma porta UDP (padrão 2456). No backend Steam, libere essa porta e a seguinte no firewall e no roteador. O [guia oficial do Valheim](https://valheim.com/support/a-guide-to-dedicated-servers/) explica a rede e o crossplay.
+### Rede
+
+A máquina precisa de DNS, HTTPS de saída, dos repositórios do APT e dos
+downloads da Steam. O link temporário do assistente passa pela Cloudflare,
+então a saída para ela também precisa estar liberada. Nenhuma porta de entrada
+é aberta para a instalação.
+
+- **Site público:** aponte um domínio para o IP da máquina e libere TCP 80 e
+  443. O HTTPS automático só consegue emitir o certificado com DNS público e a
+  porta 80 acessível.
+- **Jogo:** escolha uma porta UDP (a padrão é 2456). Com o backend Steam,
+  libere essa porta **e a seguinte** no firewall e no roteador. O
+  [guia oficial](https://valheim.com/support/a-guide-to-dedicated-servers/)
+  explica a rede e o crossplay em detalhe.
 
 ## 2. Baixe o repositório
-
 
 ~~~bash
 git clone https://github.com/brkihel/Heimdall-Nexus.git
@@ -36,54 +67,119 @@ cd Heimdall-Nexus
 ./deploy/install.sh --check
 ~~~
 
-`--check` verifica sistema, arquitetura e conflito com instalação/serviço existente sem alterar a VM. Ele não verifica rede nem executa a instalação completa. Você pode clonar na sua pasta pessoal: durante a instalação, o assistente copia o código usado pelos serviços para `/opt/heimdall-nexus`. A conta do serviço não precisa acessar a sua pasta pessoal. Não inclua senhas, mundos, saves ou arquivos de configuração local no Git.
+O `--check` é um ensaio: confere o sistema, a arquitetura e se já existe uma
+instalação ou um serviço que entraria em conflito, sem mudar nada na máquina.
+Ele não testa a rede nem instala coisa alguma.
 
-## 3. Abra o assistente visual
+Pode clonar na sua pasta pessoal sem medo. Durante a instalação, o assistente
+copia o código que os serviços usam para `/opt/heimdall-nexus`, e a conta do
+serviço nunca precisa entrar na sua pasta. Só não coloque senhas, mundos,
+saves ou configurações locais no Git.
+
+## 3. Abra o assistente
 
 ~~~bash
 sudo ./deploy/install.sh
 ~~~
 
-O terminal mostra como abrir o assistente no navegador. São três jeitos:
+O terminal vai mostrar como abrir o assistente no navegador. Há três jeitos, e
+o certo depende de onde está a sua máquina:
 
-- **Link HTTPS temporário (padrão).** O instalador cria o link com o Cloudflare Quick Tunnel e só o mostra depois de confirmar que ele abre. Se o link parar de funcionar, ele cria outro e mostra o novo. O assistente continua escutando só em 127.0.0.1:8765.
-- **Link direto, `--direct`.** Para uma máquina numa rede de confiança, como uma VM na sua rede local. O assistente escuta no IP da máquina e mostra `http://IP:8765/claim?token=…`. Usa HTTP sem criptografia, então evite em redes públicas. Libere a porta TCP 8765 se o firewall bloquear.
-- **Túnel SSH, `--local-only`.** Sem serviço externo e sem porta aberta.
+- **Link HTTPS temporário (o padrão).** O instalador cria um link pela
+  Cloudflare Quick Tunnel e só o mostra quando já confirmou que ele abre. Se o
+  link cair, ele cria outro e mostra o novo. O assistente continua escutando
+  apenas em 127.0.0.1:8765, então nada fica exposto.
+- **Link direto (`--direct`).** Bom para uma máquina numa rede de confiança,
+  como uma VM na sua casa. O assistente escuta no IP da máquina e mostra
+  `http://IP:8765/claim?token=…`. Como é HTTP sem criptografia, evite em redes
+  públicas. Se o firewall bloquear, libere a porta TCP 8765.
+- **Túnel SSH (`--local-only`).** Nada de serviço externo nem porta aberta:
+  você mesmo cria o túnel.
 
 ~~~bash
 sudo ./deploy/install.sh --direct       # VM na sua rede
-sudo ./deploy/install.sh --local-only   # depois, no seu computador:
+sudo ./deploy/install.sh --local-only   # e depois, no seu computador:
 ssh -L 8765:127.0.0.1:8765 usuario@seu-servidor
 ~~~
 
-Todo link leva um token de uso único; não o compartilhe. Abra no navegador do seu computador o link completo mostrado no terminal, incluindo o token. Deixe terminal e navegador abertos até a conclusão.
+Todo link leva um token que só vale uma vez, então não o compartilhe. Abra o
+link completo, com o token, no navegador do seu computador, e deixe o terminal
+e o navegador abertos até o fim.
 
 ## 4. Preencha as cinco telas
 
-1. **Site:** domínio ou IP e endereço usado pelos jogadores. Ligue HTTPS apenas com domínio DNS público e informe o e-mail do certificado.
-2. **Servidor:** nome, mundo, porta UDP, senha opcional do jogo, aparição na lista e crossplay. Abra **Modificadores de mundo** para escolher combate, morte, recursos, invasões e portais, ou mantenha os padrões do jogo. Os mesmos ajustes ficam depois no Jarl → Server Config.
-3. **Recursos:** marque BepInEx para servidor com mods ou deixe desmarcado para vanilla. O modpack Hexium preenche a lista do site. A opção separada de instalação no servidor baixa as dependências nas versões fixadas e pula pacotes marcados apenas para cliente. Escolha os dados ao vivo disponíveis nesse servidor.
-4. **Administrador:** escolha dois nomes separados: a conta Linux que executa o painel (padrão `heimdall`) e o login usado no navegador (padrão `jarl`). Depois defina a senha do painel, guardada como hash. O jogo continua numa conta Linux separada chamada `valheim`.
-5. **Revisão:** escolha se Valheim deve iniciar no fim e em cada boot. Vem desmarcado.
+1. **Site.** O domínio ou IP do site e o endereço que os jogadores usam para
+   entrar no servidor. Só ligue o HTTPS se tiver um domínio com DNS público, e
+   informe o e-mail que vai no certificado.
+2. **Servidor.** Nome, mundo, porta UDP, senha do jogo (opcional), se aparece
+   na lista pública e se aceita crossplay. Em **Modificadores de mundo** você
+   escolhe combate, morte, recursos, invasões e portais, ou mantém o padrão do
+   jogo. Tudo isso pode ser mudado depois em Jarl → Server Config.
+3. **Recursos.** Marque o BepInEx se o servidor vai ter mods; deixe desmarcado
+   para jogar vanilla. O modpack do Hexium preenche a lista de mods do site. Há
+   uma opção separada para também instalar o modpack no servidor: ela baixa as
+   dependências nas versões fixadas e pula os pacotes marcados como só de
+   cliente. Aqui você também escolhe quais dados ao vivo o site vai mostrar.
+4. **Administrador.** Você escolhe dois nomes diferentes: a conta Linux que
+   roda o painel (padrão `heimdall`) e o login que você usa no navegador
+   (padrão `jarl`). Depois define a senha do painel, que é guardada só como
+   hash. O jogo roda numa terceira conta, `valheim`, separada das outras.
+5. **Revisão.** Decide se o Valheim liga no fim da instalação e a cada boot da
+   máquina. Vem desmarcado, para você ligar quando estiver pronto.
 
-A tela de progresso mostra pacotes do sistema, SteamCMD, Valheim App 896660, BepInEx opcional, site/painel e HTTPS. Se uma etapa falhar, corrija a causa e tente novamente no mesmo assistente.
+A tela de progresso mostra cada etapa: pacotes do sistema, SteamCMD, o
+Valheim (App 896660), o BepInEx, o site e o painel, e o HTTPS. Se alguma
+falhar, corrija a causa e clique para tentar de novo no mesmo assistente. Não
+precisa recomeçar.
 
 ## 5. Comece a usar
 
-Abra os links para site e painel exibidos ao final. Entre no painel e use **Aparência → Layout Editor** para mudar layout e textos. Se deixou o jogo parado, ligue-o pelo painel quando estiver pronto.
+No fim, o assistente mostra os links do site e do painel. Entre no painel e
+abra **Aparência → Layout Editor** para trocar os textos e o layout do site.
+Se você deixou o jogo desligado, ligue pelo Console quando quiser.
 
-O cliente e a ponte Sagas são opcionais e separados da instalação básica. Siga o [guia Sagas](Sagas-PT) se quiser mapa, fatos compartilhados ou histórias com IA.
+A extensão Sagas (mapa, histórias, Armaria) é opcional e fica fora da
+instalação básica. Se quiser, siga o [guia das Sagas](Sagas-PT).
 
-Pastas: /opt/heimdall-nexus para o código instalado dos serviços; /srv/valheim/current para o jogo; /srv/valheim/saves para mundos; /var/lib/heimdall-nexus/site para páginas editáveis; /etc/heimdall-nexus/heimdall.env para dados do host; /etc/heimdall-panel/config.json para a conta do painel. Não apague a pasta de saves ao atualizar o jogo.
+Onde cada coisa fica:
+
+| Pasta | O que tem |
+|---|---|
+| `/opt/heimdall-nexus` | O código que os serviços usam. |
+| `/srv/valheim/current` | O jogo instalado. |
+| `/srv/valheim/saves` | Os mundos. **Nunca apague ao atualizar o jogo.** |
+| `/var/lib/heimdall-nexus/site` | As páginas editáveis do site. |
+| `/etc/heimdall-nexus/heimdall.env` | Os dados da máquina (site, painel, coletores). |
+| `/etc/heimdall-panel/config.json` | A conta do painel. |
 
 ## Problemas comuns
 
-- **Não abre o assistente:** confira se o instalador ainda está rodando. Se o link da Cloudflare falhar, o instalador tenta de novo e mostra outro; numa VM da sua rede, rode de novo com `--direct`. Senão, use `--local-only` com túnel SSH.
-- **Aparece a página padrão do Nginx ou `/jarl/entrar` dá 404 após instalar:** na VM, rode `sudo nginx -t && sudo systemctl reload nginx`. O Nginx pode estar usando a configuração carregada antes de o instalador criar o site. Confira o painel com `sudo systemctl status heimdall-panel --no-pager`. Nas próximas instalações, o assistente recarrega o Nginx e confere as duas rotas antes de mostrar sucesso.
-- **`/jarl/entrar` dá 502 e o painel registra `status=200/CHDIR`:** uma instalação antiga pode ter deixado o código sob uma pasta pessoal inacessível ao serviço. A instalação atual usa `/opt/heimdall-nexus` e evita isso. Para recuperar uma instalação antiga sem reinstalar, entre na pasta do repositório e execute `sudo apt install -y acl`, `sudo setfacl -m u:painel:--x "$HOME" "$PWD" "$PWD/servicos"` e `sudo systemctl restart heimdall-panel`. Isso libera apenas a travessia dessas pastas para `painel`, sem expor a listagem.
-- **HTTPS falhou:** confirme DNS e TCP 80. Corrija e tente novamente no mesmo assistente.
-- **Servidor não aparece:** confira as portas UDP e se o jogo foi iniciado. Veja os logs com sudo journalctl -u heimdall-valheim -n 100.
-- **Servidor continua vanilla:** marque BepInEx e a instalação do modpack no servidor. Veja no progresso os pacotes de cliente pulados e configure os mods necessários.
-- **Serviço de jogo já existente:** o assistente não substitui um serviço que não criou. Use uma máquina nova ou faça a migração manual primeiro.
+- **O assistente não abre.** Veja se o instalador ainda está rodando. Quando o
+  link da Cloudflare falha, ele tenta de novo e mostra outro. Numa VM da sua
+  rede, rode de novo com `--direct`; se nada der certo, use `--local-only` com
+  túnel SSH.
+- **Aparece a página padrão do Nginx, ou `/jarl/entrar` dá 404.** Provavelmente
+  o Nginx ainda está com a configuração de antes da instalação. Rode
+  `sudo nginx -t && sudo systemctl reload nginx` e confira o painel com
+  `sudo systemctl status heimdall-panel --no-pager`. As instalações atuais já
+  recarregam o Nginx e testam as duas rotas antes de dizer que deu certo.
+- **`/jarl/entrar` dá 502 e o log do painel mostra `status=200/CHDIR`.** Isso
+  acontece em instalações antigas, que deixavam o código numa pasta pessoal que
+  o serviço não conseguia abrir. As atuais usam `/opt/heimdall-nexus` e não têm
+  esse problema. Para consertar uma antiga sem reinstalar, entre na pasta do
+  repositório e rode `sudo apt install -y acl`,
+  `sudo setfacl -m u:painel:--x "$HOME" "$PWD" "$PWD/servicos"` e
+  `sudo systemctl restart heimdall-panel`. Isso só deixa o serviço atravessar
+  essas pastas, sem conseguir listar o que tem nelas.
+- **O HTTPS falhou.** Confirme o DNS e a porta TCP 80, corrija e tente de novo
+  no mesmo assistente.
+- **O servidor não aparece no jogo.** Confira as portas UDP e se o jogo foi
+  ligado. Os logs estão em `sudo journalctl -u heimdall-valheim -n 100`.
+- **O servidor continua vanilla.** Marque o BepInEx e a instalação do modpack
+  no servidor. O progresso lista os pacotes de cliente que foram pulados; veja
+  se algum mod precisa de configuração.
+- **Já existe um serviço de jogo.** O assistente não substitui um serviço que
+  ele não criou. Use uma máquina nova ou migre o antigo à mão antes.
 
-Os testes automáticos ainda não substituem uma instalação completa numa máquina nova. Eles verificam a lógica sem ligar o jogo em produção.
+Os testes automáticos conferem a lógica sem ligar um jogo de verdade, então
+ainda não substituem uma instalação completa numa máquina nova.
