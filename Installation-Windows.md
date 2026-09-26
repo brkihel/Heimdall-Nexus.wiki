@@ -69,6 +69,12 @@ of memory: the game and the server together go over 8 GB.
   `192.168.0.25`. On the internet, your home has another number, the **public IP**.
 - **Port:** a numbered "door" into the computer. Valheim uses ports **2456**
   and **2457**; the website uses **80**.
+- **CGNAT:** when your provider shares one public IP among many customers.
+  With CGNAT, opening router ports does nothing
+  ([step 9](#find-out-whether-your-internet-has-cgnat) shows how to check).
+- **Crossplay:** a Valheim mode where players meet through a Microsoft
+  service. It works without touching the router, even with CGNAT, but **only on
+  a server without mods** (vanilla).
 - **Router:** your home internet box. For friends outside to join, it
   sometimes needs setting up ([step 9](#step-9-let-friends-join-over-the-internet) explains).
 
@@ -198,6 +204,15 @@ ports 80 and 443 forwarded by the router. In that case, turn it on and enter
 your email: the certificate is requested and renewed by itself. With an IP or
 `localhost`, leave it off; the site works normally, just without the padlock.
 
+> [!IMPORTANT]
+> **What about friends far away?** This screen only decides where the
+> **website** opens. Whether your friends can **join the game** over the
+> internet does not depend on what you type here: it depends on your internet
+> and your router. You can safely install with your home IP (`192.168.…`) and
+> sort that out later, calmly, in [step 9](#step-9-let-friends-join-over-the-internet).
+> It explains how to tell whether your internet lets friends in directly, and
+> what to do if it does not.
+
 ### Screen 2: Server
 
 <img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-wizard-2-server.webp" alt="The Server screen of the setup wizard" width="100%">
@@ -209,7 +224,7 @@ your email: the certificate is requested and renewed by itself. With an IP or
 | **UDP port** | Keep `2456`, Valheim's default. It uses this one and the next (2457). |
 | **Game password** | What players type to join. **At least 5 characters**, and it cannot appear in the server name. |
 | **Appear in server listings** | On: the server shows in Valheim's public list. Off: only people who know the address can join. Off is fine to start. |
-| **Enable crossplay** | Lets Xbox and PC Game Pass players join, and lets people join **without touching the router** (see [step 9](#step-9-let-friends-join-over-the-internet)). |
+| **Enable crossplay** | The easiest way for friends to join over the internet: it works **without touching the router**, on any internet, and also lets Xbox and PC Game Pass players in. Friends join with a **six-digit code** that changes whenever the server restarts. **But it only works for a server without mods (vanilla).** Using mods? **Leave it off.** No mods? **Turn it on.** [Step 9](#step-9-let-friends-join-over-the-internet) explains the differences. |
 | **World modifiers** | The same as Valheim's "Host a server" screen: combat difficulty, death penalty, resources, raids, portals. Leave them alone for the default game. |
 
 ### Screen 3: Features
@@ -218,7 +233,7 @@ your email: the certificate is requested and renewed by itself. With an IP or
 
 | Field | What to enter |
 |---|---|
-| **BepInEx** | Valheim's "mod loader". Turn it **on** for a modded server; **off** for the original game (vanilla). |
+| **BepInEx** | Valheim's "mod loader". Turn it **on** for a modded server; **off** for the original game (vanilla). With mods, **crossplay on screen 2 must stay off**: the two do not work together. |
 | **Modpack** | Optional. A mod pack link from [Thunderstore](https://thunderstore.io/c/valheim/) or Hexium, or the path of a `.zip` on the computer, like `C:\Mods\MyPack.zip`. Unsure? Leave it blank: mods can be installed later from the panel. |
 | **Install the modpack on the server** | On: downloads and installs the pack's mods on the server. Off: the pack only shows in the website's mod list. |
 | **Live data in the editor** | Information the website shows by itself: whether the server is up, how many players, the in-game day. Leave them as they are. |
@@ -384,36 +399,142 @@ Turn it off from the app or the panel.
    - **on another computer at home:** `SERVER-IP:2456`, for example `192.168.0.25:2456`.
 5. Type the **game password** from screen 2.
 
+> [!IMPORTANT]
+> **With crossplay on, `127.0.0.1` and your home IPs (`192.168.…`) do not
+> work**, not even on the server's own PC. Join with the **six-digit code**
+> ([step 9](#way-a-crossplay-works-on-any-internet) shows where to find it), like
+> your friends. This is Valheim's own rule.
+
 Done, you are on your server. For friends outside your home, follow step 9.
 
 ---
 
 ## Step 9: let friends join over the internet
 
-Inside your home, everything already works. For people outside, the internet
-has to reach your PC. There are two ways. **Start with A**, the simpler one.
+Inside your home, everything already works. For people far away, the
+connection has to cross the internet to your PC, and this is where most people
+get stuck. Read calmly: this step explains **why** it sometimes does not work,
+and **every way out**.
 
-### Way A: crossplay (no router changes)
+### How it works
+
+When a friend tries to join, their connection first reaches **your router**.
+For safety, the router **blocks everything coming from outside** that nobody
+asked for. So a server at home only gets friends from outside in one of these ways:
+
+1. **Crossplay:** your server calls a Microsoft "meeting point" (the PlayFab
+   service Valheim uses), and friends meet it there. Since it is your server
+   calling out, the router lets it through. **It works on any internet.**
+2. **Opening ports on the router:** you tell the router that Valheim's
+   connections may come in and should go to your PC. Friends join through your
+   home's **public IP**. **It only works if your provider does not use CGNAT**
+   (explained below).
+3. **A tunnel or virtual network:** a program makes a path from outside, a bit
+   like crossplay, but run by another company. It is the way out for people with
+   CGNAT who **use mods**, or do not want crossplay.
+
+> [!NOTE]
+> **And when Valheim hosts from the game itself?** When you tick "Start server"
+> inside Valheim, the game also uses a meeting point (Steam's or crossplay's),
+> which is why friends can join without touching the router. The **dedicated
+> server**, which is what Heimdall installs, works the same way **with
+> crossplay on**. With crossplay off, it expects friends to arrive directly
+> through the ports, and then the router has to allow it.
+
+### Which way?
+
+| | Crossplay | Open ports | Tunnel or virtual network |
+|---|---|---|---|
+| Router changes | No | Yes | No |
+| Works with CGNAT | **Yes** | **No** | Yes |
+| How friends join | Six-digit code | `PUBLIC-IP:2456` | The address the service gives |
+| What changes by itself | The code, on every server restart | The public IP, when the provider changes it | Depends on the service |
+| **Modded server** | **Does not work** (vanilla only) | Works | Works |
+| Xbox players | Can join | Cannot | Cannot |
+| Cost | Free | Free | Free or paid, depending on the service |
+
+**Which one:**
+
+- **Server without mods (vanilla):** use **crossplay** (way A). It works on any
+  internet and asks nothing of the router.
+- **Modded server, internet without CGNAT:** **open the ports** (way B).
+- **Modded server, internet with CGNAT:** ask your provider for a **public IP**
+  (see the tip in the CGNAT section) and open the ports, or use a **tunnel or
+  virtual network** (way C), or rent a server.
+
+Not sure whether you have CGNAT? [Find out whether your internet has CGNAT](#find-out-whether-your-internet-has-cgnat)
+shows how to check in two minutes.
+
+### Way A: crossplay (works on any internet)
+
+> [!WARNING]
+> **Crossplay is for servers without mods.** With crossplay on, Valheim changes
+> how it connects players, and mods (BepInEx) stop working for them: at most, a
+> mod that runs only on the server and asks nothing of players survives. **If
+> your server has mods, skip to [way B](#way-b-open-the-ports-on-the-router) or
+> [way C](#way-c-a-tunnel-or-virtual-network-for-cgnat-and-mods).**
+
+If you turned **Enable crossplay** on in screen 2 of the wizard, skip to item 4.
 
 1. In the panel, open **Server Config**.
 2. Turn **Crossplay** on and click **Save**.
 3. The panel offers **Restart to apply**. Click it.
-4. On the **Console**, wait for the server to be ready and look in the log for a
-   line with **`join code`**. It has a six-digit code.
-5. Send the code to your friends. In Valheim, they go to **Join Game** and use
-   the join-by-code option.
+4. On the panel's **Console**, wait for the server to be ready and look in the
+   log for a line with **`join code`**. It has a **six-digit code**.
+5. Send the code to your friends. In Valheim, they go to **Join Game**, click
+   **Join IP** (or **Add server**) and type the code instead of an address.
 
-Crossplay passes the connection through a relay service, so no ports need
-opening. It also lets Xbox and PC Game Pass players in.
+> [!IMPORTANT]
+> **The code changes every time the server restarts**: when you turn it off and
+> on, after a Windows restart, a game update or a settings change. The old code
+> stops working. Whenever it restarts, get the new code from the Console and
+> send it to your friends again.
+
+**Crossplay's limits:**
+
+- the connection goes through Microsoft's meeting point, which may add a little
+  delay (ping) compared with a direct connection;
+- neither on your PC nor at home can you join with `127.0.0.1` or `192.168.…`:
+  everyone joins with the code;
+- **it does not work with a modded server** (see the warning above).
+
+### Find out whether your internet has CGNAT
+
+Many providers, especially fiber and mobile internet, **share one public IP
+among several customers**. That is called **CGNAT**. With CGNAT, the public IP
+is not yours alone, and **opening router ports does nothing**: your friends'
+connection stops at the provider before it reaches your home.
+
+To find out:
+
+1. **Check your public IP.** Search "what is my ip" in the browser and write the number down.
+2. **Check the IP your router gets from the provider.** Sign in to the router
+   (as in [way B](#way-b-open-the-ports-on-the-router), items 1 and 2) and look,
+   on the home page or under **Status**, for a field called **WAN IP**,
+   **Internet IP**, **External IP** or **WAN IPv4 Address**.
+3. **Compare:**
+
+| What you saw | What it means |
+|---|---|
+| Both numbers are **the same** | **No CGNAT.** Opening ports works (way B). |
+| The WAN IP starts with **`100.`** (from `100.64` to `100.127`) | **CGNAT.** No mods: crossplay (A). With mods: a public IP from your provider, or a tunnel (C). |
+| The numbers are **different** | Almost always **CGNAT**. No mods: crossplay (A). With mods: a public IP from your provider, or a tunnel (C). |
+| The WAN IP starts with `192.168.`, `10.` or `172.` | There are **two routers** in a row (the provider's and yours). See the tip in way B. |
+
+> [!TIP]
+> **You can get out of CGNAT**, and for a modded server that is usually the best way. Many providers give you a **public IP** if you
+> ask support, free or for a small fee. Ask: *"Is my connection behind CGNAT?
+> Can you give me a public IP?"*. Do not confuse it with a **static IP**, which
+> is something else and usually costs more; for gaming, a public IP is enough.
 
 ### Way B: open the ports on the router
 
-This way gives the most direct connection, but every router has a different
-menu. The general route is:
+This only works **without CGNAT**. It gives the most direct connection, but
+every router has a different menu. It is the standard way for a **modded server**. The general route is:
 
-1. **Find the router's address.** In the same **Details…** window from screen 1
-   (**Windows + R** → `ncpa.cpl` → double-click the connection → **Details…**),
-   look for **IPv4 Default Gateway**. It is usually `192.168.0.1` or `192.168.1.1`.
+1. **Find the router's address.** Press **Windows + R**, type `ncpa.cpl` and
+   press **Enter**. Double-click your connection, click **Details…** and look for
+   **IPv4 Default Gateway**. It is usually `192.168.0.1` or `192.168.1.1`.
 2. **Sign in to the router.** Type that number in the browser. The username and
    password are usually on a sticker under the device.
 3. **Find the ports section.** Its name changes by brand: **Port Forwarding**,
@@ -424,22 +545,71 @@ menu. The general route is:
    - destination IP: **your PC's IP** (the `192.168.0.25` from screen 1).
 5. **Save.**
 6. **Find your public IP:** search "what is my ip" in the browser.
-7. Friends join with **`PUBLIC-IP:2456`**, with the same button as step 8.
+7. Friends join with **`PUBLIC-IP:2456`**, with Valheim's **Join IP** button.
+
+The Windows firewall was already opened by the installation: only the router is left.
 
 > [!TIP]
-> **The PC's IP may change** when the router restarts, and then the rule points
+> **Your PC's IP may change** when the router restarts, and then the rule points
 > the wrong way. To avoid that, look in the router for **DHCP Reservation** (or
 > **Static IP**, **Address Reservation**) and pin your PC's IP.
 
-> [!NOTE]
-> **If nothing works even with the right rule**, your provider may use
-> **CGNAT**: the IP your router gets is not public. To check, compare your
-> public IP with the "WAN IP" the router shows. If they differ, it is CGNAT; in
-> that case, use **Way A (crossplay)**.
+> [!TIP]
+> **Your public IP may change too**, whenever the provider wants or when the
+> modem restarts. If friends suddenly cannot join, check the IP again and send
+> the new number. To avoid this, use a **dynamic DNS** (DDNS) service such as
+> DuckDNS or No-IP: it gives you a fixed name, like `myserver.duckdns.org`, that
+> always points at your current IP. Many routers have a ready **DDNS** option.
 
-**For the website to open over the internet**, do the same with **TCP ports 80
-and 443**. The Windows firewall was already opened by the installation: only the
-router is left.
+> [!NOTE]
+> **Two routers in a row** (the provider's modem and a router of yours): the
+> rule has to exist on both, or the provider's modem has to be in **bridge
+> mode**. If you cannot change the provider's modem, ask their support to put it
+> in bridge mode, or use crossplay (without mods only).
+
+### Way C: a tunnel or virtual network (for CGNAT and mods)
+
+Here a program from another company makes the path the router will not.
+There are two kinds:
+
+| Kind | How it works | Examples |
+|---|---|---|
+| **Game tunnel** | A program on your PC opens a public address at the tunnel company and passes connections on to your server. Friends install nothing. | playit.gg, Localtonet |
+| **Virtual network** | You and **each friend** install the same program, and everyone is "on the same network", as if you lived in the same house. | Tailscale, ZeroTier, Radmin VPN |
+
+Things to know before choosing:
+
+- Valheim uses **UDP**, and not every tunnel accepts UDP on its free plan.
+  Check before paying;
+- with a tunnel, friends use the address the service shows, instead of your
+  public IP; the server stays the same;
+- with a virtual network, friends join with the IP the program gives your PC
+  (for example `100.64.12.34:2456`), and only people on the network can join;
+- these services are not part of Heimdall: follow each one's own guide.
+
+> [!NOTE]
+> **Rather not depend on any of this?** A rented server (a VPS) has its own
+> public IP and stays on all the time. Heimdall runs there too, on Linux: see
+> [Installation on Linux](Installation-Linux).
+
+### What about the website, over the internet?
+
+The website and the panel use **TCP ports 80 and 443**. To open them from outside:
+
+- **without CGNAT:** create a router rule like way B's, with protocol **TCP**
+  and ports **80 and 443**;
+- **with CGNAT:** the website only opens from outside through a tunnel that
+  accepts websites (HTTP), such as Cloudflare Tunnel. At home, it works normally.
+
+Crossplay does **not** carry the website: it is only for the game.
+
+### The limits of a server at home
+
+For friends to join, your PC has to be **on, with the server on and online**.
+If the PC shuts down, goes to sleep or the internet drops, the server
+disappears for everyone. The game mostly uses your internet's **upload** speed:
+with many players, a low upload can cause lag for everyone. If that becomes a
+problem, the natural next step is a rented server.
 
 ---
 
@@ -634,8 +804,20 @@ turn BepInEx off in Server Config and start the server again.
 
 #### My friends cannot join
 
-Use crossplay (step 9, way A). If you prefer opening ports, check the router
-rule: protocol **UDP**, ports **2456-2457** and the right PC IP.
+- **With crossplay:** check that they are using the **current code**. It
+  changes on every server restart; get the new one from the panel's Console.
+- **With crossplay and mods:** the two do not work together. Turn crossplay off
+  in **Server Config** and use way B or C from step 9.
+- **With open ports:** check whether your internet
+  [has CGNAT](#find-out-whether-your-internet-has-cgnat). If it does, opening
+  ports does nothing; see the ways out in step 9. If not, check the router rule: protocol
+  **UDP**, ports **2456-2457** and the right PC IP. And check that your public
+  IP has not changed.
+
+#### I cannot join my own server with `127.0.0.1`
+
+With crossplay on, Valheim does not accept `127.0.0.1` or your home IPs. Join
+with the six-digit code, like your friends.
 
 #### I forgot the panel password
 

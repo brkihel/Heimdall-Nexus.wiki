@@ -69,6 +69,12 @@ memória: o jogo e o servidor juntos passam de 8 GB.
   `192.168.0.25`. Na internet, a sua casa tem outro número, o **IP público**.
 - **Porta:** uma "porta de entrada" numerada no computador. O Valheim usa as
   portas **2456** e **2457**; o site usa a **80**.
+- **CGNAT:** quando a operadora divide um mesmo IP público entre vários
+  clientes. Com CGNAT, abrir portas no roteador não adianta (o
+  [passo 9](#descubra-se-a-sua-internet-tem-cgnat) mostra como descobrir).
+- **Crossplay:** um modo do Valheim em que os jogadores se encontram num
+  serviço da Microsoft. Funciona sem mexer no roteador, até com CGNAT, mas
+  **só em servidor sem mods** (vanilla).
 - **Roteador:** o aparelho da internet da sua casa. Para amigos de fora
   entrarem, às vezes é preciso configurá-lo (o [passo 9](#passo-9-deixe-os-amigos-entrarem-pela-internet) explica).
 
@@ -198,6 +204,14 @@ com as portas 80 e 443 liberadas no roteador. Nesse caso, ligue a opção e
 informe seu e-mail: o certificado é pedido e renovado sozinho. Com um IP ou
 `localhost`, deixe desligado; o site funciona normalmente, só sem o cadeado.
 
+> [!IMPORTANT]
+> **E os amigos que moram longe?** Esta tela só decide onde o **site** abre. Se
+> os seus amigos vão conseguir **entrar no jogo** pela internet não depende do
+> que você escreve aqui: depende da sua internet e do seu roteador. Pode instalar
+> com o IP da sua casa (`192.168.…`) sem medo e resolver isso depois, com calma,
+> no [passo 9](#passo-9-deixe-os-amigos-entrarem-pela-internet). Lá está explicado
+> como saber se a sua internet deixa amigos entrarem direto e o que fazer se não deixar.
+
 ### Tela 2: Servidor
 
 <img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-assistente-2-servidor.webp" alt="Tela Servidor do assistente de instalação" width="100%">
@@ -209,7 +223,7 @@ informe seu e-mail: o certificado é pedido e renovado sozinho. Com um IP ou
 | **Porta UDP** | Deixe `2456`, a padrão do Valheim. Ele usa essa e a seguinte (2457). |
 | **Senha do jogo** | A senha que os jogadores digitam para entrar. **Pelo menos 5 caracteres**, e ela não pode estar dentro do nome do servidor. |
 | **Aparecer na lista de servidores** | Ligado: o servidor aparece na lista pública do Valheim. Desligado: só entra quem souber o endereço. Para começar, pode deixar desligado. |
-| **Ativar crossplay** | Deixa jogadores do Xbox e do PC Game Pass entrarem e permite entrar **sem mexer no roteador** (veja o [passo 9](#passo-9-deixe-os-amigos-entrarem-pela-internet)). |
+| **Ativar crossplay** | O jeito mais fácil de os amigos entrarem pela internet: funciona **sem mexer no roteador**, em qualquer internet, e ainda deixa entrar quem joga pelo Xbox e pelo PC Game Pass. Os amigos entram com um **código de seis números**, que muda sempre que o servidor reinicia. **Mas só serve para servidor sem mods (vanilla).** Vai usar mods? **Deixe desligado.** Sem mods? **Ligue.** O [passo 9](#passo-9-deixe-os-amigos-entrarem-pela-internet) explica as diferenças. |
 | **Modificadores de mundo** | Os mesmos da tela "Hospedar servidor" do Valheim: dificuldade de combate, penalidade de morte, recursos, invasões, portais. Não mexa para jogar no padrão. |
 
 ### Tela 3: Recursos
@@ -218,7 +232,7 @@ informe seu e-mail: o certificado é pedido e renovado sozinho. Com um IP ou
 
 | Campo | O que colocar |
 |---|---|
-| **BepInEx** | O "carregador de mods" do Valheim. **Ligue** se o servidor vai ter mods. **Desligue** para jogar o Valheim original (vanilla). |
+| **BepInEx** | O "carregador de mods" do Valheim. **Ligue** se o servidor vai ter mods. **Desligue** para jogar o Valheim original (vanilla). Com mods, o **crossplay da tela 2 precisa ficar desligado**: os dois não funcionam juntos. |
 | **Modpack** | Opcional. O link de um pacote de mods no [Thunderstore](https://thunderstore.io/c/valheim/) ou no Hexium, ou o caminho de um `.zip` no computador, como `C:\Mods\MeuPack.zip`. Na dúvida, deixe em branco: dá para instalar mods depois pelo painel. |
 | **Instalar o modpack no servidor** | Ligado: baixa e instala os mods do pacote no servidor. Desligado: o pacote só aparece na lista de mods do site. |
 | **Dados ao vivo no editor** | Informações que o site mostra sozinho: se o servidor está ligado, quantos jogadores, o dia no mundo. Deixe como estão. |
@@ -385,36 +399,145 @@ mundo. Desligue pelo aplicativo ou pelo painel.
    - **em outro computador da sua casa:** `IP-DO-SERVIDOR:2456`, por exemplo `192.168.0.25:2456`.
 5. Digite a **senha do jogo** da tela 2.
 
+> [!IMPORTANT]
+> **Com o crossplay ligado, o endereço `127.0.0.1` e os IPs da sua casa
+> (`192.168.…`) não funcionam**, nem no próprio PC. Entre com o **código de seis
+> números** (o [passo 9](#caminho-a-crossplay-funciona-em-qualquer-internet) mostra
+> onde achar), como os seus amigos. É uma regra do próprio Valheim.
+
 Pronto, você está no seu servidor. Para amigos de fora da sua casa, siga o passo 9.
 
 ---
 
 ## Passo 9: deixe os amigos entrarem pela internet
 
-Dentro da sua casa, tudo já funciona. Para quem está fora, a internet precisa
-chegar até o seu PC. Há dois caminhos. **Comece pelo A**, que é o mais simples.
+Dentro da sua casa, tudo já funciona. Para quem está longe, a conexão precisa
+atravessar a internet até o seu PC, e é aqui que a maioria das pessoas se
+enrola. Leia com calma: este passo explica **por que** às vezes não funciona e
+**todas as saídas**.
 
-### Caminho A: crossplay (sem mexer no roteador)
+### Como funciona
+
+Quando um amigo tenta entrar, a conexão dele chega primeiro no **seu roteador**.
+Por segurança, o roteador **barra tudo o que vem de fora** e não chamou ninguém.
+Por isso, um servidor em casa só recebe amigos de fora de um destes jeitos:
+
+1. **Crossplay:** o seu servidor liga para um "ponto de encontro" da Microsoft
+   (o serviço PlayFab, que o Valheim usa), e os amigos se encontram com ele lá.
+   Como é o seu servidor que liga para fora, o roteador deixa passar. **Funciona
+   em qualquer internet.**
+2. **Abrir portas no roteador:** você avisa o roteador que as conexões do
+   Valheim podem entrar e devem ir para o seu PC. Os amigos entram pelo **IP
+   público** da sua casa. **Só funciona se a sua operadora não usar CGNAT**
+   (explicado abaixo).
+3. **Túnel ou rede virtual:** um programa cria um caminho por fora, parecido com
+   o crossplay, mas feito por outra empresa. É a saída para quem tem CGNAT e
+   **usa mods**, ou não quer usar o crossplay.
+
+> [!NOTE]
+> **E quando o Valheim hospeda pelo próprio jogo?** Quando você marca "Iniciar
+> servidor" dentro do Valheim, o jogo também usa um ponto de encontro (o da Steam
+> ou o do crossplay), e por isso os amigos entram sem mexer no roteador. O
+> **servidor dedicado**, que é o que o Heimdall instala, funciona igual **com o
+> crossplay ligado**. Com o crossplay desligado, ele espera que os amigos
+> cheguem direto pelas portas, e aí o roteador precisa deixar.
+
+### Qual caminho usar?
+
+| | Crossplay | Abrir portas | Túnel ou rede virtual |
+|---|---|---|---|
+| Mexer no roteador | Não | Sim | Não |
+| Funciona com CGNAT | **Sim** | **Não** | Sim |
+| Como os amigos entram | Código de seis números | `IP-PÚBLICO:2456` | Endereço dado pelo serviço |
+| O que muda sozinho | O código, a cada reinício do servidor | O IP público, quando a operadora troca | Depende do serviço |
+| **Servidor com mods** | **Não funciona** (só vanilla) | Funciona | Funciona |
+| Jogadores de Xbox | Entram | Não entram | Não entram |
+| Custo | Grátis | Grátis | Grátis ou pago, conforme o serviço |
+
+**Qual escolher:**
+
+- **Servidor sem mods (vanilla):** use o **crossplay** (caminho A). Funciona em
+  qualquer internet e não exige nada do roteador.
+- **Servidor com mods, internet sem CGNAT:** **abra as portas** (caminho B).
+- **Servidor com mods, internet com CGNAT:** peça um **IP público** à operadora
+  (veja a dica na seção sobre CGNAT) e abra as portas, ou use um **túnel ou rede
+  virtual** (caminho C), ou alugue um servidor.
+
+Não sabe se tem CGNAT? A seção [Descubra se a sua internet tem CGNAT](#descubra-se-a-sua-internet-tem-cgnat)
+mostra como conferir em dois minutos.
+
+### Caminho A: crossplay (funciona em qualquer internet)
+
+> [!WARNING]
+> **Crossplay é para servidor sem mods.** Com o crossplay ligado, o Valheim
+> troca o jeito de conectar os jogadores, e os mods (BepInEx) param de
+> funcionar para eles: no máximo sobrevive algum mod que roda só no servidor e
+> não pede nada aos jogadores. **Se o seu servidor tem mods, pule para o
+> [caminho B](#caminho-b-abrir-as-portas-no-roteador) ou o
+> [caminho C](#caminho-c-túnel-ou-rede-virtual-para-quem-tem-cgnat-e-mods).**
+
+Se você ligou **Ativar crossplay** na tela 2 do assistente, pule para o item 4.
 
 1. No painel, abra **Server Config**.
 2. Ligue **Crossplay** e clique em **Salvar**.
 3. O painel oferece **Reiniciar para aplicar**. Clique.
-4. No **Console**, espere o servidor ficar pronto e procure no log uma linha com
-   **`join code`**. Ela traz um código de seis números.
-5. Mande o código aos amigos. No Valheim, eles vão em **Join Game** e usam a
-   opção de entrar por código.
+4. No **Console** do painel, espere o servidor ficar pronto e procure no log uma
+   linha com **`join code`**. Ela traz um **código de seis números**.
+5. Mande o código aos amigos. No Valheim, eles vão em **Join Game**, clicam em
+   **Join IP** (ou **Add server**) e digitam o código no lugar do endereço.
 
-O crossplay passa a conexão por um serviço de retransmissão, então não precisa
-abrir portas. Ele também libera a entrada de quem joga pelo Xbox ou pelo PC Game Pass.
+> [!IMPORTANT]
+> **O código muda toda vez que o servidor reinicia**: quando você desliga e liga,
+> depois de um reinício do Windows, de uma atualização do jogo ou de uma troca de
+> configuração. O código antigo para de funcionar. Sempre que reiniciar, pegue o
+> código novo no Console e mande de novo aos amigos.
+
+**Limitações do crossplay:**
+
+- a conexão passa pelo ponto de encontro da Microsoft, o que pode somar um pouco
+  de atraso (ping) em relação à conexão direta;
+- nem no seu PC nem na sua casa dá para entrar por `127.0.0.1` ou `192.168.…`:
+  todo mundo entra pelo código;
+- **não funciona com servidor com mods** (veja o aviso acima).
+
+### Descubra se a sua internet tem CGNAT
+
+Muitas operadoras, principalmente de fibra e de internet móvel, **dividem um
+mesmo IP público entre vários clientes**. Isso se chama **CGNAT**. Com CGNAT, o
+IP público não é só seu, e **abrir portas no roteador não adianta**: a conexão
+dos amigos para na operadora antes de chegar na sua casa.
+
+Para descobrir:
+
+1. **Veja o seu IP público.** Pesquise "qual é meu ip" no navegador e anote o número.
+2. **Veja o IP que o roteador recebe da operadora.** Entre no roteador (como no
+   [caminho B](#caminho-b-abrir-as-portas-no-roteador), itens 1 e 2) e procure,
+   na página inicial ou em **Status**, um campo chamado **IP WAN**, **IP da
+   Internet**, **IP externo** ou **Endereço IPv4 da WAN**.
+3. **Compare:**
+
+| O que você viu | O que significa |
+|---|---|
+| Os dois números são **iguais** | **Sem CGNAT.** Abrir portas funciona (caminho B). |
+| O IP WAN começa com **`100.`** (de `100.64` a `100.127`) | **CGNAT.** Sem mods: crossplay (A). Com mods: IP público da operadora ou túnel (C). |
+| Os números são **diferentes** | Quase sempre é **CGNAT**. Sem mods: crossplay (A). Com mods: IP público da operadora ou túnel (C). |
+| O IP WAN começa com `192.168.`, `10.` ou `172.` | Há **dois roteadores** em sequência (o da operadora e um seu). Veja a dica no caminho B. |
+
+> [!TIP]
+> **Dá para sair do CGNAT**, e para servidor com mods esse costuma ser o melhor caminho. Muitas operadoras entregam um **IP público** (às
+> vezes chamado de "IP válido" ou "IP real") se você pedir pelo atendimento,
+> de graça ou por uma pequena taxa. Pergunte: *"Minha conexão está atrás de
+> CGNAT? Vocês podem me dar um IP público?"*. Não confunda com **IP fixo**, que é
+> outra coisa e costuma ser mais caro; para jogar, o IP público basta.
 
 ### Caminho B: abrir as portas no roteador
 
-Esse caminho dá a conexão mais direta, mas cada roteador tem um menu diferente.
-O roteiro geral é este:
+Só funciona **sem CGNAT**. Dá a conexão mais direta, mas cada roteador tem um
+menu diferente. É o caminho padrão para **servidor com mods**. O roteiro geral é este:
 
-1. **Descubra o endereço do roteador.** Na mesma janela de **Detalhes…** da
-   tela 1 (tecla **Windows + R** → `ncpa.cpl` → dois cliques na conexão →
-   **Detalhes…**), procure **Gateway Padrão IPv4**. Geralmente é `192.168.0.1`
+1. **Descubra o endereço do roteador.** Aperte **Windows + R**, digite
+   `ncpa.cpl` e aperte **Enter**. Dê dois cliques na sua conexão, clique em
+   **Detalhes…** e procure **Gateway Padrão IPv4**. Geralmente é `192.168.0.1`
    ou `192.168.1.1`.
 2. **Entre no roteador.** Digite esse número no navegador. O usuário e a senha
    costumam estar numa etiqueta embaixo do aparelho.
@@ -427,21 +550,73 @@ O roteiro geral é este:
    - IP de destino: o **IP do seu PC** (o `192.168.0.25` da tela 1).
 5. **Salve.**
 6. **Descubra o seu IP público:** pesquise "qual é meu ip" no navegador.
-7. Os amigos entram com **`IP-PÚBLICO:2456`**, pelo mesmo botão do passo 8.
+7. Os amigos entram com **`IP-PÚBLICO:2456`**, pelo botão **Join IP** do Valheim.
+
+O firewall do Windows já foi liberado pela instalação: só falta o roteador.
 
 > [!TIP]
-> **O IP do PC pode mudar** quando o roteador reinicia, e aí a regra aponta para
-> o lugar errado. Para evitar isso, procure no roteador a opção **Reserva de
+> **O IP do seu PC pode mudar** quando o roteador reinicia, e aí a regra aponta
+> para o lugar errado. Para evitar isso, procure no roteador a opção **Reserva de
 > DHCP** (ou **IP fixo**, **Address Reservation**) e fixe o IP do seu PC.
 
-> [!NOTE]
-> **Se nada funcionar mesmo com a regra certa**, sua operadora pode usar
-> **CGNAT**: o IP que o roteador recebe não é público. Para conferir, compare o
-> seu IP público com o "IP WAN" mostrado no roteador. Se forem diferentes, é
-> CGNAT; nesse caso, use o **Caminho A (crossplay)**.
+> [!TIP]
+> **O seu IP público também pode mudar**, quando a operadora quiser ou quando o
+> modem reinicia. Se os amigos pararem de conseguir entrar, confira o IP de novo
+> e mande o número novo. Para não precisar disso, use um serviço de **DNS
+> dinâmico** (DDNS), como o DuckDNS ou o No-IP: ele dá um nome fixo, como
+> `meuservidor.duckdns.org`, que sempre aponta para o IP atual. Muitos roteadores
+> têm a opção **DDNS** pronta no menu.
 
-**Para o site abrir pela internet**, faça o mesmo com as portas **TCP 80 e
-443**. O firewall do Windows já foi liberado pela instalação: só falta o roteador.
+> [!NOTE]
+> **Dois roteadores em sequência** (o modem da operadora e um roteador seu): a
+> regra precisa existir nos dois, ou o modem da operadora precisa estar em **modo
+> bridge**. Se não souber mexer no modem da operadora, peça ao atendimento para
+> colocá-lo em modo bridge, ou use o crossplay (só sem mods).
+
+### Caminho C: túnel ou rede virtual (para quem tem CGNAT e mods)
+
+Aqui um programa de outra empresa cria o caminho que o roteador não deixa.
+Existem dois tipos:
+
+| Tipo | Como funciona | Exemplos |
+|---|---|---|
+| **Túnel de jogo** | Um programa no seu PC abre um endereço público na empresa do túnel e repassa as conexões para o seu servidor. Os amigos não instalam nada. | playit.gg, Localtonet |
+| **Rede virtual** | Você e **cada amigo** instalam o mesmo programa, e todos passam a estar "na mesma rede", como se morassem na mesma casa. | Tailscale, ZeroTier, Radmin VPN |
+
+Coisas para saber antes de escolher:
+
+- o Valheim usa **UDP**, e nem todo túnel aceita UDP no plano grátis. Confira
+  antes de assinar;
+- num túnel, o endereço que os amigos usam é o que o serviço mostrar, no lugar
+  do seu IP público; o servidor continua sendo o mesmo;
+- numa rede virtual, os amigos entram com o IP que o programa der ao seu PC
+  (por exemplo `100.64.12.34:2456`), e só entra quem estiver na rede;
+- esses serviços não fazem parte do Heimdall: siga o passo a passo de cada um.
+
+> [!NOTE]
+> **Não quer depender de nada disso?** Um servidor alugado (uma VPS) tem IP
+> público próprio e fica ligado o tempo todo. O Heimdall também roda nele, em
+> Linux: veja [Instalação no Linux](Instalacao-Linux).
+
+### E o site, pela internet?
+
+O site e o painel usam as portas **TCP 80 e 443**. Para abrir de fora:
+
+- **sem CGNAT:** crie no roteador uma regra como a do caminho B, com protocolo
+  **TCP** e portas **80 e 443**;
+- **com CGNAT:** o site só abre de fora por um túnel que aceite sites (HTTP),
+  como o Cloudflare Tunnel. Dentro da sua casa, ele funciona normalmente.
+
+O crossplay **não** leva o site junto: ele só serve para o jogo.
+
+### Limitações de ter o servidor em casa
+
+Para os amigos entrarem, o seu PC precisa estar **ligado, com o servidor
+ligado e com internet**. Se o PC desligar, entrar em suspensão ou a internet
+cair, o servidor some para todo mundo. O jogo usa principalmente a **velocidade
+de upload** (envio) da sua internet: com muitos jogadores, uma internet com
+upload baixo pode causar atraso para todos. Se isso virar problema, o próximo
+passo natural é um servidor alugado.
 
 ---
 
@@ -639,8 +814,20 @@ desligue o BepInEx em Server Config e ligue o servidor de novo.
 
 #### Meus amigos não conseguem entrar
 
-Use o crossplay (passo 9, caminho A). Se preferir abrir as portas, confira a
-regra do roteador: protocolo **UDP**, portas **2456-2457** e o IP certo do PC.
+- **Com crossplay:** confira se eles estão usando o **código atual**. Ele muda a
+  cada reinício do servidor; pegue o novo no Console do painel.
+- **Com crossplay e mods:** os dois não funcionam juntos. Desligue o crossplay
+  em **Server Config** e use o caminho B ou C do passo 9.
+- **Com portas abertas:** veja se a sua internet
+  [tem CGNAT](#descubra-se-a-sua-internet-tem-cgnat). Se tiver, abrir portas não
+  adianta; veja as saídas no passo 9. Se não tiver, confira a regra do roteador: protocolo
+  **UDP**, portas **2456-2457** e o IP certo do PC. E confira se o seu IP
+  público não mudou.
+
+#### Não consigo entrar no meu próprio servidor com `127.0.0.1`
+
+Com o crossplay ligado, o Valheim não aceita `127.0.0.1` nem os IPs da sua casa.
+Entre pelo código de seis números, como os seus amigos.
 
 #### Esqueci a senha do painel
 
