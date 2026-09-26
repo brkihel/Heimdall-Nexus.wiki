@@ -3,7 +3,7 @@
 <p align="center"><b>Your Valheim server, its admin panel and its website — installed from the browser.</b><br>
 <a href="Inicio">Leia em português</a> · <a href="https://github.com/brkihel/Heimdall-Nexus">Repository</a></p>
 
-<p align="center"><b>Current release: 1.0.0</b> · <a href="https://github.com/brkihel/Heimdall-Nexus/releases/tag/v1.0.0">Release notes</a></p>
+<p align="center"><b>Current release: 1.1.0</b> · <a href="https://github.com/brkihel/Heimdall-Nexus/releases/tag/v1.1.0">Release notes</a></p>
 
 ---
 

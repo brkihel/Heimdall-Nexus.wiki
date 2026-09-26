@@ -1,6 +1,6 @@
 # Instalação
 
-O Heimdall Nexus instala a mesma coisa nos dois sistemas: o servidor dedicado
+Linux e Windows têm **suporte completo**. O Heimdall Nexus instala a mesma coisa nos dois: o servidor dedicado
 de Valheim, o painel (Jarl) e o site, com o mesmo assistente visual de cinco
 telas. O que muda é como a máquina é preparada e como os serviços rodam por
 baixo.
@@ -15,7 +15,6 @@ baixo.
 | Como abre o assistente | Link temporário pela Cloudflare, link direto na rede ou túnel SSH | No navegador do próprio PC, ou link direto na rede |
 | Serviços | systemd | Serviços do Windows |
 | Site | Nginx + Certbot | Caddy, com HTTPS automático |
-| Estado | Estável | Em teste no branch `dev/windows` |
 
 Não sabe qual? Se o servidor vai ficar numa VPS alugada, prefira o **Linux**:
 é mais leve e mais barato. Se você quer rodar no seu próprio computador com
@@ -28,4 +27,4 @@ algum comando muda, as páginas mostram as duas versões.
 ## Os guias
 
 - **[Instalação no Linux](Instalacao-Linux)**: preparar a máquina, abrir o assistente, problemas comuns.
-- **[Instalação no Windows](Instalacao-Windows)**: passo a passo para quem está começando e uma referência rápida para veteranos.
+- **[Instalação no Windows](Instalacao-Windows)**: passo a passo detalhado, com as telas do assistente, para quem nunca montou um servidor, e uma referência rápida para veteranos.

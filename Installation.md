@@ -1,6 +1,6 @@
 # Installation
 
-Heimdall Nexus installs the same thing on both systems: the Valheim dedicated
+Linux and Windows are both **fully supported**. Heimdall Nexus installs the same thing on either: the Valheim dedicated
 server, the panel (Jarl) and the website, through the same five-screen visual
 wizard. What changes is how the machine is prepared and how the services run
 underneath.
@@ -15,7 +15,6 @@ underneath.
 | How the wizard opens | Temporary Cloudflare link, direct LAN link or SSH tunnel | In the PC's own browser, or a direct LAN link |
 | Services | systemd | Windows services |
 | Website | Nginx + Certbot | Caddy, with automatic HTTPS |
-| Status | Stable | Being tested on the `dev/windows` branch |
 
 Not sure? If the server will live on a rented VPS, prefer **Linux**: it is
 lighter and cheaper. If you want to run it on your own Windows computer, use
@@ -28,4 +27,4 @@ differs, the pages show both versions.
 ## The guides
 
 - **[Installation on Linux](Installation-Linux)**: prepare the machine, open the wizard, common problems.
-- **[Installation on Windows](Installation-Windows)**: a step-by-step for newcomers and a quick reference for veterans.
+- **[Installation on Windows](Installation-Windows)**: a detailed step-by-step, with the wizard's screens, for people who never set up a server, and a quick reference for veterans.
