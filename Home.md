@@ -3,7 +3,7 @@
 <p align="center"><b>Your Valheim server, its admin panel and its website — installed from the browser.</b><br>
 <a href="Inicio">Leia em português</a> · <a href="https://github.com/brkihel/Heimdall-Nexus">Repository</a></p>
 
-<p align="center"><b>Current release: 1.1.0</b> · <a href="https://github.com/brkihel/Heimdall-Nexus/releases/tag/v1.1.0">Release notes</a></p>
+<p align="center"><b>Current release: 1.2.0</b> · <a href="https://github.com/brkihel/Heimdall-Nexus/releases/tag/v1.2.0">Release notes</a></p>
 
 ---
 
@@ -27,7 +27,7 @@
 Screenshots show illustrative data, not a real server.
 
 > [!TIP]
-> Testing on a Linux VM in your own network? Run `sudo ./deploy/install.sh --direct` and open the link it prints — no tunnel or SSH needed. On Windows, the wizard opens by itself in the PC's own browser.
+> Testing on a Linux VM in your own network? Run `sudo ./deploy/install.sh --direct` and open the link it prints — no tunnel or SSH needed. On Windows, download the `HeimdallNexus-Windows-1.0.exe` app and follow the [Windows guide](Installation-Windows): it is all clicks, no commands.
 
 ## Need help?
 

@@ -1,37 +1,39 @@
 # Installation on Windows
 
-This guide takes you from nothing to a running Valheim server, with an admin
-panel and a website, on a Windows computer. It is written for people who have
-**never set up a server**: each step says what to do, what you will see on
+This guide takes you from zero to a Valheim server online, with an admin panel
+and a website, on your Windows computer. It is written for people who have
+**never set up a server**: each step says what to click, what will show on
 screen and what to do if something looks different.
 
+**You will not need to type any commands.** Everything is done by an app,
+**Heimdall Nexus**, and by your web browser.
+
 > [!TIP]
-> **Already comfortable with Valheim servers and PowerShell?** Jump to the
-> [quick reference for veterans](#quick-reference-for-veterans) at the end.
+> **Already know Valheim servers and the inside of Windows?** Skip to the
+> [quick reference for veterans](#quick-reference-for-veterans) at the end of the page.
 
 **At the end you will have:**
 
-- the **Valheim dedicated server** running on your PC, started and stopped with a button;
-- the **panel (Jarl)**, a page in your browser to run the server: start, stop, mods, backups, settings;
-- the **server's website**, with live status and the mod list, to show your friends.
+- the **Valheim dedicated server** running on your PC, turned on and off with a button;
+- the **panel (Jarl)**, a page in your browser to run the server: mods, backups, settings;
+- the **server website**, with live status and the mod list, to show your friends;
+- the **Heimdall Nexus app**, a window that turns everything on and off.
 
-**How long it takes:** 20 to 40 minutes, mostly waiting for Valheim to download
-(about 2 GB).
-
-**Do I need to know how to code?** No. You will copy and paste a few commands.
-The rest is clicking.
+**How long it takes:** 20 to 40 minutes. Almost all of it is downloading Valheim
+(about 2 GB), and you only have to wait.
 
 **The path, in short:**
 
-1. [Install Git](#step-1-install-git)
-2. [Open PowerShell as administrator](#step-2-open-powershell-as-administrator)
-3. [Download Heimdall Nexus](#step-3-download-heimdall-nexus)
-4. [Open the installer](#step-4-open-the-installer)
-5. [Fill in the wizard](#step-5-fill-in-the-wizard)
-6. [Sign in to the panel and start the server](#step-6-sign-in-to-the-panel-and-start-the-server)
-7. [Join the server from Valheim](#step-7-join-the-server-from-valheim)
-8. [Let friends join over the internet](#step-8-let-friends-join-over-the-internet)
-9. [Get the PC ready to be a server](#step-9-get-the-pc-ready-to-be-a-server)
+1. [Download the app](#step-1-download-the-app)
+2. [Open the app](#step-2-open-the-app)
+3. [Start the installation](#step-3-start-the-installation)
+4. [Fill in the wizard in the browser](#step-4-fill-in-the-wizard-in-the-browser)
+5. [Wait for the installation to finish](#step-5-wait-for-the-installation-to-finish)
+6. [Meet the Heimdall control center](#step-6-meet-the-heimdall-control-center)
+7. [Start the server and sign in to the panel](#step-7-start-the-server-and-sign-in-to-the-panel)
+8. [Join the server from Valheim](#step-8-join-the-server-from-valheim)
+9. [Let friends join over the internet](#step-9-let-friends-join-over-the-internet)
+10. [Get the PC ready to be a server](#step-10-get-the-pc-ready-to-be-a-server)
 
 ---
 
@@ -41,163 +43,132 @@ The rest is clicking.
 
 | | Minimum | How to check |
 |---|---|---|
-| Windows | Windows 10 (version 1809 or newer), Windows 11 or Windows Server 2019/2022, **64-bit** | Windows key + R → type `winver` → Enter |
-| Memory | 8 GB. The server alone uses 2 to 4 GB | Ctrl + Shift + Esc → **Performance** tab → **Memory** |
-| Disk | 10 GB free on drive C: | File Explorer → **This PC** |
-| Account | A Windows **administrator** account | If you install programs yourself, you probably have one |
+| Windows | Windows 10 (version 1809 or newer), Windows 11 or Windows Server 2019/2022, **64-bit** | Press **Windows + R**, type `winver` and press **Enter** |
+| Memory | 8 GB. The server alone uses 2 to 4 GB | Press **Ctrl + Shift + Esc**, open the **Performance** tab and click **Memory** |
+| Disk space | 10 GB free on drive C: | Open **File Explorer** and click **This PC** |
+| Account | A Windows **administrator** account | If you install programs on the PC yourself, you probably have one |
 | Internet | To download the game; later, for friends to connect | |
 
-If you will also play on the computer that runs the server, plan for **16 GB**
-of memory: the game and the server together go past 8 GB.
+If you will also play on the computer that runs the server, plan on **16 GB**
+of memory: the game and the server together go over 8 GB.
 
 ### Words used in this guide
 
-- **Dedicated server:** an official Iron Gate program that keeps a Valheim world
-  running without anyone playing on it. Players join it like a friend's world.
-- **PowerShell:** Windows' command window. It is where you paste this guide's commands.
-- **Administrator:** the mode that lets PowerShell install things on Windows.
-  Without it, the installation cannot create the services.
-- **Git:** a program that downloads Heimdall Nexus from GitHub and later fetches updates.
-- **Windows service:** a program that runs in the background, with no window,
-  and starts by itself with the computer. The server, the panel and the website become services.
+- **Dedicated server:** Iron Gate's official program that keeps a Valheim world
+  running without anyone having to play on it. Players join as if it were a
+  friend's world.
+- **Heimdall Nexus app:** the window that installs everything and then turns
+  Heimdall and the server on and off.
+- **Wizard:** the five screens that open in the browser during installation,
+  where you choose the server name, the world and the passwords.
+- **Panel (Jarl):** Heimdall's admin page, opened in the browser.
+- **Windows service:** a program that runs in the background, with no window.
+  The server, the panel and the website become services. That is why they keep
+  working with the app closed.
 - **IP:** a computer's "address" on the network. At home it looks like
-  `192.168.0.25`. On the internet your router has another number, the **public IP**.
-- **Port:** a numbered "door" on the computer. Valheim uses ports **2456** and
-  **2457**; the website uses **80**.
-- **Router:** your home internet box. For friends outside your home to join, it
-  sometimes needs setting up ([step 8](#step-8-let-friends-join-over-the-internet) explains).
-- **Panel (Jarl):** Heimdall's admin page, opened in your browser.
+  `192.168.0.25`. On the internet, your home has another number, the **public IP**.
+- **Port:** a numbered "door" into the computer. Valheim uses ports **2456**
+  and **2457**; the website uses **80**.
+- **Router:** your home internet box. For friends outside to join, it
+  sometimes needs setting up ([step 9](#step-9-let-friends-join-over-the-internet) explains).
 
 ---
 
-## Step 1: install Git
+## Step 1: download the app
 
-Git downloads Heimdall Nexus and later lets the panel update itself. If you
-already have Git, skip to step 2.
+1. Open the latest release page:
+   **[github.com/brkihel/Heimdall-Nexus/releases/latest](https://github.com/brkihel/Heimdall-Nexus/releases/latest)**.
+2. Scroll down to **Assets**, at the bottom of the page.
+3. Click **`HeimdallNexus-Windows-1.0.exe`**. It is a small download, about 1.5 MB.
 
-**Easiest way (Windows 10 and 11):** open the Start menu, type **PowerShell**,
-open **Windows PowerShell** and paste:
+The same list has a file ending in `-source.zip`. **You do not need it**: the
+app downloads it by itself at the right time.
 
-```powershell
-winget install --id Git.Git -e
-```
+> [!NOTE]
+> **Your browser may be wary of the file.** New programs that few people have
+> downloaded yet sometimes get a warning. This is normal, and the file is the
+> one published on the project's GitHub.
+>
+> - **Microsoft Edge:** if it says the file *"isn't commonly downloaded"*, hover
+>   over the warning, click the **three dots (…)** and then **Keep**. If it asks
+>   again, click **Show more** and **Keep anyway**.
+> - **Google Chrome:** if a warning shows in the downloads list, click it and
+>   choose **Keep** (or **Download anyway**).
 
-Accept the terms if asked (type `Y` and Enter) and confirm the Windows prompt.
-When it says **"Successfully installed"**, close that window.
+---
 
-**If `winget` does not exist** (Windows Server or an older Windows):
+## Step 2: open the app
 
-1. Open [git-scm.com/download/win](https://git-scm.com/download/win) in your browser.
-2. Download the 64-bit installer (**Click here to download**).
-3. Open the downloaded file and click **Yes** when Windows asks.
-4. Click **Next** on every screen, **without changing anything**, then **Install**.
-5. At the end, uncheck **View Release Notes** and click **Finish**.
+1. Open your **Downloads** folder (in File Explorer or from the browser's
+   download list).
+2. **Double-click** `HeimdallNexus-Windows-1.0.exe`.
 
 > [!IMPORTANT]
-> After installing Git, **close every open PowerShell window**. They only see
-> Git once they are opened again.
+> **The first time, Windows may show a blue screen saying "Windows protected
+> your PC".** That is SmartScreen, and it does this with every new program that
+> does not have a paid digital signature yet. To go on:
+>
+> 1. Click **More info** (the small link below the text).
+> 2. A **Run anyway** button appears. Click it.
+
+This window opens:
+
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-en-1-welcome.webp" alt="The Heimdall Nexus app's welcome screen, with the Start installation button" width="100%">
+
+On the left is what will be installed. On the right, the three steps of the
+installation, how long it takes and how much space it needs.
+
+> [!NOTE]
+> **If a message about "WebView2" appears**, click **Yes**. WebView2 is a free
+> Microsoft component the app uses to show its window. It comes with Windows 11
+> and most of Windows 10; if yours lacks it, the app downloads it straight from
+> Microsoft in a minute or two and then opens.
 
 ---
 
-## Step 2: open PowerShell as administrator
+## Step 3: start the installation
 
-1. Click the **Start** menu (or press the Windows key).
-2. Type **PowerShell**.
-3. On the **Windows PowerShell** result, **right-click** and choose
-   **Run as administrator**.
-4. Windows asks whether to allow the app to make changes: click **Yes**.
+1. Choose whether you want a **desktop shortcut** (the switch just above the
+   button). On, the app is easier to find later. It is also in the **Start
+   menu** either way.
+2. Click **Start installation**.
+3. Windows asks: *"Do you want to allow this app to make changes to your
+   device?"*. Click **Yes**.
 
-**How to tell it worked:** the window title starts with
-**Administrator: Windows PowerShell**, and the prompt shows something like
-`PS C:\WINDOWS\system32>`.
+That question comes **only once**. It is needed because Heimdall creates Windows
+services and opens the game's ports in the firewall, and only an administrator
+can do that.
 
-**How to paste commands:** copy the command from this page, click inside the
-PowerShell window and press **Ctrl + V** (or right-click). Then press **Enter**.
+The window now shows the progress:
 
-To check Git, paste:
+- **Check the computer:** makes sure Windows and the free space are enough.
+- **Download Heimdall Nexus:** downloads the package and checks that it arrived whole.
+- **Prepare Heimdall's Python:** installs a Python just for Heimdall. It stays
+  out of sight and does not disturb other programs. The app first checks that
+  the installer is the official one.
+- **Open the assistant in the browser:** your browser opens by itself.
 
-```powershell
-git --version
-```
-
-You should see something like `git version 2.51.0.windows.1`. If it says
-**"The term 'git' is not recognized"**, close PowerShell and open it again as
-administrator. If it keeps happening, redo step 1.
-
----
-
-## Step 3: download Heimdall Nexus
-
-In the same administrator window, paste these two commands, one at a time:
-
-```powershell
-git clone https://github.com/brkihel/Heimdall-Nexus.git C:\HeimdallNexus-src
-cd C:\HeimdallNexus-src
-```
-
-**What they do:** the first downloads Heimdall Nexus into
-`C:\HeimdallNexus-src`; the second moves into that folder. You see
-`Cloning into 'C:\HeimdallNexus-src'...` and, a few seconds later, the prompt
-comes back as `PS C:\HeimdallNexus-src>`.
-
-> [!IMPORTANT]
-> **Do not delete `C:\HeimdallNexus-src`.** Updates and uninstalling run from
-> it later. The program itself is installed somewhere else.
-
-Now check whether the computer meets the requirements:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\deploy\windows\install.ps1 -Check
-```
-
-The expected result looks like:
-
-```
-Windows build 26200, 350 GB free on the data drive.
-This machine can run the Heimdall Nexus installer.
-```
-
-If a red message appears, see [Common problems](#common-problems).
+This takes one to three minutes. When the browser opens, go to step 4.
 
 ---
 
-## Step 4: open the installer
+## Step 4: fill in the wizard in the browser
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\deploy\windows\install.ps1
-```
+While you fill in the wizard, the app window looks like this:
 
-**What happens, in order:**
-
-1. **The script checks Windows** and the free space again.
-2. **It installs a Python just for Heimdall** in
-   `C:\Program Files\HeimdallNexus\python`. It takes a minute or two and shows
-   no window. This Python stays hidden: it never replaces or disturbs another
-   Python you have. Before installing, the script checks that the installer is
-   really signed by the Python Software Foundation.
-3. **It opens the setup wizard in your browser.** PowerShell shows:
-
-```
-Heimdall Nexus setup is listening on 127.0.0.1, port 8765.
-Open this link on this computer: http://127.0.0.1:8765/claim?token=...
-Keep this terminal open until the installation finishes.
-```
-
-If the browser does not open by itself, copy the whole link starting with
-`http://127.0.0.1:8765/claim?token=` into your browser's address bar.
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-en-2-browser.webp" alt="The Heimdall Nexus app showing Continue in the browser" width="100%">
 
 > [!WARNING]
-> **Do not close the PowerShell window** until the installation finishes. It
-> does the work; the browser only shows it. If you close it by accident, run
-> the same command again and pick up where you left off.
+> **Do not close the app window** until the installation ends. It is the one
+> following the work. If you close it by mistake, it first asks whether you
+> really want to stop.
 
----
+**The browser did not open?** Click **The browser did not open? Click here.**
+in the app window.
 
-## Step 5: fill in the wizard
-
-The wizard has five screens. Fields come with an example, and you can go back
-to fix things before installing. Everything you choose here can be changed
-later in the panel.
+The wizard has five screens. The fields come with an example, and you can go
+back and fix things before installing. **Everything you choose here can be
+changed later from the panel.**
 
 ### Screen 1: Site
 
@@ -213,8 +184,12 @@ later in the panel.
 
 - **Just to test on this PC:** `localhost`.
 - **To open it from other devices at home** (phone, another PC): the computer's
-  IP on your network. To find it, open another PowerShell window, type
-  `ipconfig` and look for **IPv4 Address**, something like `192.168.0.25`. Use that number.
+  IP on your network. To find it:
+  1. Press **Windows + R**, type `ncpa.cpl` and press **Enter**. The
+     **Network Connections** window opens.
+  2. Double-click the connection you use (**Wi-Fi** or **Ethernet**) and click
+     **Details…**.
+  3. Look for **IPv4 Address**, something like `192.168.0.25`. Use that number.
 - **For a public website on the internet:** a domain of yours (for example
   `myserver.com`) already pointing at your internet's public IP.
 
@@ -234,7 +209,7 @@ your email: the certificate is requested and renewed by itself. With an IP or
 | **UDP port** | Keep `2456`, Valheim's default. It uses this one and the next (2457). |
 | **Game password** | What players type to join. **At least 5 characters**, and it cannot appear in the server name. |
 | **Appear in server listings** | On: the server shows in Valheim's public list. Off: only people who know the address can join. Off is fine to start. |
-| **Enable crossplay** | Lets Xbox and PC Game Pass players join, and lets people join **without opening router ports** (see [step 8](#step-8-let-friends-join-over-the-internet)). |
+| **Enable crossplay** | Lets Xbox and PC Game Pass players join, and lets people join **without touching the router** (see [step 9](#step-9-let-friends-join-over-the-internet)). |
 | **World modifiers** | The same as Valheim's "Host a server" screen: combat difficulty, death penalty, resources, raids, portals. Leave them alone for the default game. |
 
 ### Screen 3: Features
@@ -246,7 +221,7 @@ your email: the certificate is requested and renewed by itself. With an IP or
 | **BepInEx** | Valheim's "mod loader". Turn it **on** for a modded server; **off** for the original game (vanilla). |
 | **Modpack** | Optional. A mod pack link from [Thunderstore](https://thunderstore.io/c/valheim/) or Hexium, or the path of a `.zip` on the computer, like `C:\Mods\MyPack.zip`. Unsure? Leave it blank: mods can be installed later from the panel. |
 | **Install the modpack on the server** | On: downloads and installs the pack's mods on the server. Off: the pack only shows in the website's mod list. |
-| **Live data in the editor** | Information the website shows by itself: whether the server is up, how many players, the in-game day. The first three work on any server; leave them as they are. |
+| **Live data in the editor** | Information the website shows by itself: whether the server is up, how many players, the in-game day. Leave them as they are. |
 
 > [!NOTE]
 > On a modded server, each player also needs the same mods on their own
@@ -264,186 +239,258 @@ your email: the certificate is requested and renewed by itself. With an IP or
 | **Repeat password** | The same password again. |
 
 > [!TIP]
-> Keep this password in a password manager or write it down somewhere safe. If
-> you forget it, you can reset it from PowerShell (see [Common problems](#common-problems)).
+> **Write this password down somewhere safe**, or keep it in a password manager.
+> You will need it to sign in to the panel.
 
 ### Screen 5: Review
 
 <img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-wizard-5-review.webp" alt="The Review screen of the setup wizard" width="100%">
 
-Check the summary. If something is wrong, click **Back**.
+Check the summary. If something is wrong, click **Back**. If all is right,
+click **Install everything**.
 
-**Start Valheim after installation and at boot** decides whether the server
-starts by itself:
+---
 
-- **On:** Valheim starts when the installation ends and whenever Windows starts.
-  Good for a PC that stays on just to be a server.
-- **Off:** you start it from the panel when you want. Good for a PC you also use every day.
+## Step 5: wait for the installation to finish
 
-Click **Install everything**.
+Now you just wait. The browser shows each step as it happens:
 
-### During the installation
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-wizard-6-progress.webp" alt="The installation progress screen in the browser" width="100%">
 
-<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-wizard-6-progress.webp" alt="The installation progress screen" width="100%">
+And the app window follows along, with the percentage in the ring:
 
-The screen shows each step as it happens:
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-en-3-valheim.webp" alt="The Heimdall Nexus app downloading the Valheim server" width="100%">
 
-| Step | What is happening | Time |
+| What shows | What is happening | Time |
 |---|---|---|
 | `folders`, `runtime`, `python` | Creates the folders, copies Heimdall and prepares its libraries | 1 to 3 min |
-| `steamcmd` | Downloads SteamCMD, Valve's official tool to download servers | seconds |
+| `steamcmd` | Downloads SteamCMD, Valve's official tool for downloading servers | seconds |
 | `valheim` | Downloads the Valheim server (about 2 GB) | **5 to 20 min** |
 | `bepinex`, `modpack` | Installs the mod loader and the modpack, if you chose them | 1 to 5 min |
 | `website` | Prepares and publishes the website | seconds |
-| `services`, `permissions`, `firewall` | Creates the Windows services, gives each only the folders it needs and opens the firewall ports | seconds |
+| `services`, `firewall` | Creates the Windows services and opens the game's ports in the firewall | seconds |
 
-While Valheim downloads, the `Update state ... progress: 43.18` line shows the
-percentage. It is normal for it to sit still for a while.
+While Valheim downloads, the percentage may sit still for a while. That is
+normal: keep waiting.
 
 > [!NOTE]
-> If a step fails, the message appears in red with a button to try again. Fix
-> the cause (usually internet or disk space) and click it: what was already
-> done is not redone.
+> **If a step fails**, the message shows in red in the browser and in the app,
+> with a **Retry** button in the browser. The cause is usually the internet or
+> disk space. Fix it and click the button: what was already done is not redone.
 
-### Installation complete
+When the browser shows **Heimdall Nexus is ready**, the installation is over:
 
-<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-wizard-7-done.webp" alt="The installation complete screen" width="100%">
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-wizard-7-done.webp" alt="The installation complete screen in the browser" width="100%">
 
-When **Heimdall Nexus is ready** appears, the installation is over. You can now
-close the PowerShell window.
+A few seconds later, the app says so too, with a green ring:
+
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-en-4-done.webp" alt="The Heimdall Nexus app with the installation complete" width="100%">
+
+Click **Open Heimdall Nexus**. The installation window closes and the control
+center opens, explained in the next step.
+
+> [!TIP]
+> The `HeimdallNexus-Windows-1.0.exe` file in Downloads **can now be deleted**.
+> The app is installed on the computer and lives in the **Start menu** (and on
+> the desktop, if you asked for the shortcut) as **Heimdall Nexus**.
 
 ---
 
-## Step 6: sign in to the panel and start the server
+## Step 6: meet the Heimdall control center
 
-1. Click **Open panel**, or type `http://YOUR-ADDRESS/jarl/entrar` in the
-   browser (for example `http://localhost/jarl/entrar`).
-2. Enter the **panel password** from screen 4.
-3. You land on **Console**. Click **Ligar** (start).
-4. Watch the **live log** below. The first time, Valheim generates the world,
-   which takes 1 to 3 minutes. The server is ready when the line
+From now on, whenever you open **Heimdall Nexus** from the Start menu or the
+shortcut, this is the window you get:
+
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-en-5-center.webp" alt="The Heimdall Nexus control center with Heimdall on and the server off" width="100%">
+
+### The two round buttons
+
+| Button | What it turns on and off |
+|---|---|
+| **Heimdall · panel and website** | The admin panel and the server's website. With it on, the **Open the panel** and **Open the website** buttons work. |
+| **Valheim server** | The game server. On, players can join. |
+
+To turn something on or off, **click its round button**. It shows the state:
+
+- **dark:** off;
+- **with a turning ring:** starting, stopping or saving the world. Wait;
+- **lit, golden:** on.
+
+Before turning something off, the app asks if you are sure. When the server
+stops, **the world is saved first**.
+
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-en-10-turn-off.webp" alt="The confirmation before turning Heimdall off" width="100%">
+
+> [!IMPORTANT]
+> **Closing the window turns nothing off.** The server, the panel and the
+> website keep running by themselves, with no window open. To turn them off,
+> use the round buttons.
+
+### The three "When to turn on" switches
+
+Here you choose whether anything starts by itself. **All of them start off**:
+nothing from Heimdall runs until you say so.
+
+| Switch | When it is on |
+|---|---|
+| **Turn Heimdall on when I open this app** | Opening the app turns the panel and the website on. |
+| **Turn Heimdall on with Windows** | The panel and the website start when the computer starts, even if nobody opens the app or signs in to Windows. |
+| **Start the Valheim server whenever Heimdall turns on** | Whenever Heimdall turns on (with the button, when opening the app or with Windows), the server starts too. |
+
+**Which combination?**
+
+- **It is the PC you use every day** (games, work): leave **all of them off**
+  and use the buttons only when you want to play. The PC spends nothing on the
+  server when you do not want it to.
+- **It is a PC that stays on just to be a server:** turn on **"with Windows"**
+  and **"server whenever Heimdall turns on"**. After a power cut or a Windows
+  update, everything comes back by itself.
+
+---
+
+## Step 7: start the server and sign in to the panel
+
+1. In the control center, click the round **Valheim server** button.
+2. Wait for the ring to stop turning and the text to change to **On**. The
+   first time, Valheim creates the world, which takes 1 to 3 minutes.
+3. Click **Open the panel**. The browser opens the panel's sign-in page.
+4. Type the **panel password** you chose on screen 4 and sign in.
+5. You land on the **Console**, which shows the **live log**, the list of what
+   the server is doing. It is ready for players when the line
    **`Game server connected`** appears.
-5. With BepInEx, you also see **`Chainloader startup complete`**, with the number of mods loaded.
 
-To stop, click **Desligar** (stop). The server **saves the world before it
-stops**, and the log shows it. Never end the server from Task Manager: then it
-does not save.
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-en-6-center-on.webp" alt="The Heimdall Nexus control center with Heimdall and the server on" width="100%">
 
-> [!NOTE]
-> The panel itself is in Portuguese for now. Button names in this guide come
-> with their meaning in parentheses.
+With the server on, the control center shows the world's name and how many
+vikings are playing.
+
+> [!TIP]
+> The panel's Console also has **Start** and **Stop** buttons. Use whichever you
+> like: the app and the panel always show the same state.
+
+Never end the server from Task Manager: that way it does not save the world.
+Turn it off from the app or the panel.
 
 ---
 
-## Step 7: join the server from Valheim
+## Step 8: join the server from Valheim
 
 1. Open Valheim and click **Start Game**.
 2. Pick your character and click **Start**.
-3. Go to the **Join Game** tab, the one for joining other people's games.
+3. Go to the **Join Game** tab, for joining other people's games.
 4. Use the join-by-address button (**Join IP** or **Add server**, depending on
    the game version) and type:
    - **on the server's own PC:** `127.0.0.1:2456`;
-   - **from another computer at home:** `SERVER-IP:2456`, for example `192.168.0.25:2456`.
-5. Enter the **game password** from screen 2.
+   - **on another computer at home:** `SERVER-IP:2456`, for example `192.168.0.25:2456`.
+5. Type the **game password** from screen 2.
 
-That's it, you are on your server. For friends outside your home, follow step 8.
+Done, you are on your server. For friends outside your home, follow step 9.
 
 ---
 
-## Step 8: let friends join over the internet
+## Step 9: let friends join over the internet
 
-At home, everything already works. For people outside, the internet has to
-reach your PC. There are two ways. **Start with A**, the simplest.
+Inside your home, everything already works. For people outside, the internet
+has to reach your PC. There are two ways. **Start with A**, the simpler one.
 
 ### Way A: crossplay (no router changes)
 
 1. In the panel, open **Server Config**.
-2. Turn on **Crossplay** and click **Salvar** (save).
-3. The panel offers **Reiniciar para aplicar** (restart to apply). Click it.
-4. In **Console**, wait for the server to be ready and look in the log for a line
-   with **`join code`**. It carries a six-digit code.
+2. Turn **Crossplay** on and click **Save**.
+3. The panel offers **Restart to apply**. Click it.
+4. On the **Console**, wait for the server to be ready and look in the log for a
+   line with **`join code`**. It has a six-digit code.
 5. Send the code to your friends. In Valheim, they go to **Join Game** and use
    the join-by-code option.
 
-Crossplay routes the connection through a relay service, so no ports need to be
-opened. It also lets Xbox and PC Game Pass players in.
+Crossplay passes the connection through a relay service, so no ports need
+opening. It also lets Xbox and PC Game Pass players in.
 
 ### Way B: open the ports on the router
 
-This gives the most direct connection, but every router has a different menu.
-The general route:
+This way gives the most direct connection, but every router has a different
+menu. The general route is:
 
-1. **Find the router's address.** In PowerShell, type `ipconfig` and note the
-   **Default Gateway**, usually `192.168.0.1` or `192.168.1.1`.
-2. **Sign in to the router.** Type that number in the browser. The user and
-   password are often on a sticker under the device.
-3. **Find the ports section.** The name varies by brand: **Port Forwarding**,
-   **Virtual Server**, **NAT** or **Applications**.
+1. **Find the router's address.** In the same **Details…** window from screen 1
+   (**Windows + R** → `ncpa.cpl` → double-click the connection → **Details…**),
+   look for **IPv4 Default Gateway**. It is usually `192.168.0.1` or `192.168.1.1`.
+2. **Sign in to the router.** Type that number in the browser. The username and
+   password are usually on a sticker under the device.
+3. **Find the ports section.** Its name changes by brand: **Port Forwarding**,
+   **Virtual Server** or **NAT**.
 4. **Create a rule** with:
    - protocol **UDP**;
    - ports **2456 to 2457**;
-   - destination IP: **your PC's IP** (the `192.168.0.25` from step 5).
+   - destination IP: **your PC's IP** (the `192.168.0.25` from screen 1).
 5. **Save.**
 6. **Find your public IP:** search "what is my ip" in the browser.
-7. Friends join with **`PUBLIC-IP:2456`**, with the same button as in step 7.
+7. Friends join with **`PUBLIC-IP:2456`**, with the same button as step 8.
 
 > [!TIP]
-> **The PC's IP can change** when the router restarts, and then the rule points
-> to the wrong place. To avoid it, look for **DHCP Reservation** (or
-> **Address Reservation**, **static IP**) in the router and pin your PC's IP.
+> **The PC's IP may change** when the router restarts, and then the rule points
+> the wrong way. To avoid that, look in the router for **DHCP Reservation** (or
+> **Static IP**, **Address Reservation**) and pin your PC's IP.
 
 > [!NOTE]
 > **If nothing works even with the right rule**, your provider may use
 > **CGNAT**: the IP your router gets is not public. To check, compare your
-> public IP with the "WAN IP" shown in the router. If they differ, it is CGNAT;
-> use **Way A (crossplay)**.
+> public IP with the "WAN IP" the router shows. If they differ, it is CGNAT; in
+> that case, use **Way A (crossplay)**.
 
-**For the website to open from the internet**, do the same with **TCP ports 80
-and 443**. The installer already opened the Windows firewall: only the router is left.
+**For the website to open over the internet**, do the same with **TCP ports 80
+and 443**. The Windows firewall was already opened by the installation: only the
+router is left.
 
 ---
 
-## Step 9: get the PC ready to be a server
+## Step 10: get the PC ready to be a server
 
-### Do not let the PC go to sleep
+This step only matters if the server will stay on for a long time, for example
+while friends play without you.
 
-If the computer sleeps, the server stops with it. In **PowerShell as administrator**:
+### Do not let the PC sleep
 
-```powershell
-powercfg /change standby-timeout-ac 0
-powercfg /change hibernate-timeout-ac 0
-```
+If the computer goes to sleep, the server stops with it.
 
-This prevents sleep **while the PC is plugged in**. The screen can still turn
-off as usual, which does not affect the server.
+**On Windows 11:**
+
+1. Open **Settings** (**Windows + I**).
+2. Go to **System → Power** (or **Power & battery**).
+3. Open **Screen, sleep & hibernate timeouts** (or **Screen and sleep**).
+4. In **When plugged in, put my device to sleep after**, choose **Never**.
+
+**On Windows 10:**
+
+1. Open **Settings** (**Windows + I**).
+2. Go to **System → Power & sleep**.
+3. Under **Sleep**, in **When plugged in, PC goes to sleep after**, choose **Never**.
+
+The screen can still turn off by itself: that does not affect the server.
 
 ### Windows Update restarts
 
-After a restart, **the panel and the website start by themselves**. **Valheim**
-only starts by itself if you checked **Start Valheim after installation and at
-boot** on screen 5. To change that later, in PowerShell as administrator:
+After Windows restarts, Heimdall **only comes back by itself if you turned on
+the switches** from [step 6](#the-three-when-to-turn-on-switches). Without them,
+open the app and use the buttons.
 
-```powershell
-Set-Service heimdall-valheim -StartupType Automatic   # starts with Windows
-Set-Service heimdall-valheim -StartupType Manual      # only starts from the panel
-```
-
-So that Windows Update does not restart in the middle of a game, set your
-**Active hours** in Settings → Windows Update → Advanced options.
+So Windows Update does not restart in the middle of a game, set your **Active
+hours** in **Settings → Windows Update → Advanced options**.
 
 ---
 
 ## Day to day
 
-- **Start and stop:** panel → **Console**.
-- **Install and update mods:** panel → **Mod Manager**.
-- **Backups:** panel → **Backups** → **Criar backup agora** (create backup now).
-  They can also be scheduled in **Tarefas**.
-- **Change the name, password or port:** panel → **Server Config**.
-- **Edit the website:** panel → **Aparência** → **Layout Editor**.
+| I want to... | Where |
+|---|---|
+| Turn the server on or off | The **Heimdall Nexus** app (Start menu), or panel → **Console** |
+| Open the panel or the website | App → **Open the panel** / **Open the website** |
+| Install and update mods | Panel → **Mod Manager** |
+| Back up the world | Panel → **Backups** → **Create backup now**. You can also schedule it in **Tarefas** (tasks) |
+| Change the server's name, password or port | Panel → **Server Config** |
+| Edit the website | Panel → **Aparência** (appearance) → **Layout Editor** |
 
-Every screen is explained in [Operations](Operations). Where the files are, if
-you need them:
+Every panel screen is explained in [Operations](Operations). Where the files
+live, if you ever need them:
 
 | What | Where |
 |---|---|
@@ -452,188 +499,216 @@ you need them:
 | Server log | `C:\ProgramData\HeimdallNexus\valheim\logs` |
 | Server mods | `C:\ProgramData\HeimdallNexus\valheim\current\BepInEx\plugins` |
 
-`C:\ProgramData` is hidden in File Explorer. To open it, paste the path in
-File Explorer's address bar and press Enter.
+`C:\ProgramData` is hidden in File Explorer. To open it, copy the path, paste it
+into File Explorer's address bar and press **Enter**.
 
 ---
 
 ## Updating Heimdall Nexus
 
-**From the panel (the usual way):**
-
-1. Panel → **Sobre e atualizações** (about and updates).
+1. In the panel, open **Sobre e atualizações** (about and updates).
 2. Click **Procurar atualizações** (check for updates).
 3. Read the list of changes and click **Atualizar** (update).
 
-The panel disappears for a few seconds and comes back by itself. Valheim is
-**not** restarted: whoever is playing does not notice.
-
-**From PowerShell as administrator**, if the panel does not open:
-
-```powershell
-cd C:\HeimdallNexus-src
-git pull --ff-only
-& "$env:ProgramFiles\HeimdallNexus\venv\Scripts\python.exe" deploy\windows\update.py
-```
+The panel disappears for a few seconds and comes back by itself. The Valheim
+server is **not** restarted: whoever is playing will not even notice.
 
 ---
 
 ## Uninstalling or reinstalling from scratch
 
-In **PowerShell as administrator**:
+There are two ways to start, and both lead to the same place:
 
-```powershell
-cd C:\HeimdallNexus-src
-powershell -ExecutionPolicy Bypass -File .\deploy\windows\uninstall.ps1
-```
+- **From the app:** open Heimdall Nexus and click
+  **Uninstall Heimdall Nexus…**, at the bottom.
+- **From Windows:** **Settings → Apps → Installed apps**, find
+  **Heimdall Nexus**, click the **three dots (…)** and **Uninstall**.
 
-It asks you to type `REMOVE`. Without options, it removes the services, the
-firewall rules and the program, but **keeps your worlds, backups, website and
-settings** in `C:\ProgramData\HeimdallNexus`, so a reinstall picks up where you left off.
+The app asks two things. First, whether you really want to uninstall:
 
-| Option | What it also does |
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-en-7-uninstall.webp" alt="The uninstall confirmation" width="100%">
+
+Then, **what to do with your worlds**:
+
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-en-8-keep.webp" alt="The question whether worlds are kept or erased" width="100%">
+
+| Choice | What happens |
 |---|---|
-| `-RemoveData` | Erases worlds, backups, the website and settings too. The **full reset**. |
-| `-RemovePython` | Uninstalls Heimdall's Python too. |
-| `-Yes` | Asks nothing. |
+| **Keep my worlds** | Removes Heimdall but keeps worlds, backups, the website and settings in `C:\ProgramData\HeimdallNexus`. If you install again, everything comes back as it was. |
+| **Erase everything** | Removes everything, **worlds included**. There is no undo. |
 
 > [!CAUTION]
-> With `-RemoveData`, your worlds are gone for good. First download a backup
-> from the panel or copy `C:\ProgramData\HeimdallNexus\valheim\saves`.
+> Before choosing **Erase everything**, keep a copy of the world: download a
+> backup from the panel or copy the `C:\ProgramData\HeimdallNexus\valheim\saves`
+> folder somewhere else.
 
-**To reinstall from scratch:**
+Windows asks for permission (click **Yes**) and, within a minute or two, the
+farewell appears:
 
-```powershell
-cd C:\HeimdallNexus-src
-powershell -ExecutionPolicy Bypass -File .\deploy\windows\uninstall.ps1 -RemoveData
-git pull --ff-only
-powershell -ExecutionPolicy Bypass -File .\deploy\windows\install.ps1
-```
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-en-9-removed.webp" alt="Heimdall Nexus removed from the computer" width="100%">
+
+**To reinstall from scratch:** uninstall choosing **Erase everything**, download
+the app again ([step 1](#step-1-download-the-app)) and follow the guide from the start.
 
 ---
 
-## Sagas extension (optional)
+## Sagas extension (optional, advanced)
 
-Sagas adds the map, stories, the Armory and rankings to the website (see the
-[Sagas guide](Sagas)). It needs BepInEx. With **Valheim stopped** in the panel,
-in PowerShell as administrator:
+The Sagas add the map, the stories, the Armory and the rankings to the website
+(see the [Sagas guide](Sagas)). They need **BepInEx** on.
+
+Installing the server part is the **only time you need a command**:
+
+1. In the app, **turn the Valheim server off** (Heimdall can stay on).
+2. Open the **Start** menu, type **PowerShell**, **right-click**
+   **Windows PowerShell** and choose **Run as administrator**. Click **Yes** when
+   Windows asks.
+3. Copy the two commands below, paste them into the window (right-click inside
+   it) and press **Enter**:
 
 ```powershell
-cd C:\HeimdallNexus-src
-& "$env:ProgramFiles\HeimdallNexus\venv\Scripts\python.exe" deploy\windows\install-sagas.py dist\sagas\HeimdallSagas.Bridge.dll
+$app = "$env:ProgramFiles\HeimdallNexus\app"
+& "$env:ProgramFiles\HeimdallNexus\venv\Scripts\python.exe" "$app\deploy\windows\install-sagas.py" "$app\dist\sagas\HeimdallSagas.Bridge.dll"
 ```
 
-Then start Valheim from the panel and follow the [Sagas guide](Sagas) from
-"Set it up", step 4 (the program each player installs).
+4. When it finishes, close PowerShell and start the server from the app.
+5. Follow the [Sagas guide](Sagas) from step 4 of the Installation section (the
+   program each player installs).
 
 ---
 
 ## Common problems
 
-#### "The term 'git' is not recognized"
+#### "Windows protected your PC" and there is no button to open it
 
-PowerShell was opened before Git was installed. Close every window and open it
-again as administrator. If it keeps happening, reinstall Git (step 1).
+Click **More info**, the small link below the text. Only then does the
+**Run anyway** button appear.
 
-#### "Open PowerShell as administrator and run this script again."
+#### I clicked "No" when Windows asked for permission
 
-The window is not in administrator mode. Close it and open it again with
-right-click → **Run as administrator** (step 2).
+No harm done: nothing was installed. Click **Start installation** again and,
+this time, choose **Yes**.
 
-#### "...running scripts is disabled on this system..."
+#### Windows asked for an administrator password
 
-Run the commands exactly as written here, starting with
-`powershell -ExecutionPolicy Bypass -File`. That allows only that script,
-without changing anything in Windows.
+Your Windows account is not an administrator. Ask whoever runs the computer to
+type the password, or sign in with an administrator account and install from it.
 
 #### The browser did not open the wizard
 
-Copy the `http://127.0.0.1:8765/claim?token=...` link from PowerShell into the
-browser. It only works on that computer and while PowerShell stays open.
+In the app window, click **The browser did not open? Click here.** The wizard
+only opens on this computer and while the app window is open.
+
+#### I closed the app window in the middle of the installation
+
+Open `HeimdallNexus-Windows-1.0.exe` again and click **Start installation**.
+What was already downloaded is reused.
 
 #### The installation stopped at "Checking the site and panel through Caddy"
 
-Another program is using port 80: IIS, Apache, XAMPP, WAMP or some older
-program. To find out which, run in PowerShell:
+Another program is using port 80, the website's port. The usual suspects are
+**IIS**, **XAMPP**, **WAMP**, **Apache** and old versions of **Skype**. Close or
+uninstall that program and click **Retry** in the wizard.
 
-```powershell
-Get-Process -Id (Get-NetTCPConnection -LocalPort 80 -State Listen).OwningProcess
-```
-
-Close or uninstall that program and click to try again in the wizard.
+If you do not know which one it is, a veteran finds out like this, in
+PowerShell: `Get-Process -Id (Get-NetTCPConnection -LocalPort 80 -State Listen).OwningProcess`.
 
 #### A step failed and I do not know why
 
-The message on screen says why. For details, logs are in
+The message on screen says why. For the details, the logs are in
 `C:\ProgramData\HeimdallNexus\logs`, one folder per service. If you need help,
 open an [issue](https://github.com/brkihel/Heimdall-Nexus/issues) with the
 message, without passwords and without links containing `token=`.
 
-#### The server never gets ready (no "Game server connected")
+#### The app says the account "may not turn Heimdall Nexus on or off"
 
-The first time, wait up to 3 minutes. If it does not come, read the last lines
-of the log in Console: mod errors show there. To test without mods, turn off
-BepInEx in Server Config and start the server again.
+Only the Windows account that did the installation turns Heimdall on and off
+without a password. Sign in with it, or right-click the app and choose **Run as
+administrator**.
+
+#### The server never gets ready ("Game server connected" never appears)
+
+The first time, wait up to 3 minutes. If it does not come, check the last lines
+of the log on the panel's Console: mod errors show there. To test without mods,
+turn BepInEx off in Server Config and start the server again.
 
 #### My friends cannot join
 
-Use crossplay (step 8, way A). If you prefer opening ports, check the router
+Use crossplay (step 9, way A). If you prefer opening ports, check the router
 rule: protocol **UDP**, ports **2456-2457** and the right PC IP.
 
 #### I forgot the panel password
 
-In PowerShell as administrator:
+This is one of the few cases that needs a command. Open **PowerShell as
+administrator** (as in step 2 of the [Sagas extension](#sagas-extension-optional-advanced)),
+paste both commands and press **Enter**:
 
 ```powershell
 $app = "$env:ProgramFiles\HeimdallNexus\app"
 & "$env:ProgramFiles\HeimdallNexus\venv\Scripts\python.exe" -X utf8 "$app\deploy\windows\run.py" "$app\servicos\painel\definir-senha.py"
 ```
 
-Type the new password twice. It does not show while you type, which is normal.
+Type the new password twice. It does not show while you type, and that is normal.
 
 #### The antivirus blocked something
 
-Heimdall uses Valve's official server, Caddy (the website server) and WinSW
+Heimdall uses Valve's official server, Caddy (the website's server) and WinSW
 (which turns programs into services). All of them are downloaded from their
-official sources and checked before they run. If the antivirus complains,
-allow the `C:\Program Files\HeimdallNexus` folder.
+official sources and checked before running. If the antivirus complains, allow
+the `C:\Program Files\HeimdallNexus` folder.
 
 ---
 
 ## Frequently asked questions
 
+#### Do I need to keep the app open?
+
+No. The app only turns things on and off and shows their state. The server, the
+panel and the website run by themselves, with the window closed.
+
+#### Does Heimdall weigh on my PC when I am not using it?
+
+With the buttons off, nothing from Heimdall runs. It only uses memory and
+processor while it is on.
+
 #### Can I play on the same computer that runs the server?
 
-Yes. Join with `127.0.0.1:2456`. Just mind the memory: 16 GB is comfortable for both.
+Yes. Join with `127.0.0.1:2456`. Just check the memory: 16 GB is comfortable
+for both together.
 
-#### Do I need to keep PowerShell open after installing?
-
-No. It is only needed during the installation. The server, the panel and the
-website are services and run on their own.
-
-#### I already have a world in my Valheim. Can I use it?
+#### I already have a world made in my Valheim. Can I use it?
 
 Yes. The game's worlds are in
 `%USERPROFILE%\AppData\LocalLow\IronGate\Valheim\worlds_local`. In the panel,
-open **Mundo** → **Usar um mundo gerado no jogo** (use a world made in the game)
-and follow the instructions on screen.
+open **Mundo** (world) → **Usar um mundo gerado no jogo** (use a world made in
+the game) and follow the instructions on screen.
 
 #### Can I change the server name or password later?
 
-Yes, in **Server Config**. The change applies on the server's next restart.
+Yes, in **Server Config**, in the panel. The change applies on the server's next restart.
 
 #### Does Heimdall make my PC more vulnerable?
 
 Each part runs with its own Windows account, with no password and no
-administrator rights, and only sees its own folders. The only privileged part
-serves a fixed list of actions, and the panel asks for a password. Still, only
-open router ports if you want friends from outside to join.
+administrator power, and only sees its own folders. The one privileged part
+answers a closed list of actions, and the panel asks for a password. The app
+window never runs as administrator and loads nothing from the internet. Even
+so, only open router ports if you want friends from outside to join.
 
 ---
 
 ## Quick reference for veterans
 
-The whole installation, in PowerShell as administrator:
+**Installation:** `HeimdallNexus-Windows-1.0.exe` (C# .NET Framework 4.8 +
+WebView2, `asInvoker`). The window runs unelevated; installing and removing run
+in an elevated process with no window (`--install-worker`, `--uninstall-worker`)
+that talks to the window over a named pipe. The app downloads the tag's
+`-source.zip` and checks it against the embedded SHA-256, installs the official
+Python 3.12 (signature checked) into `C:\Program Files\HeimdallNexus\python`
+and starts `setup_server.py --no-browser`, opening the wizard in the user's browser.
+
+**Without the app** (Windows Server, remote install, automation), with Git and
+PowerShell as administrator:
 
 ```powershell
 git clone https://github.com/brkihel/Heimdall-Nexus.git C:\HeimdallNexus-src
@@ -641,34 +716,43 @@ cd C:\HeimdallNexus-src
 powershell -ExecutionPolicy Bypass -File .\deploy\windows\install.ps1   # -Direct: wizard over the network (HTTP)
 ```
 
-`install.ps1 -Direct` is for installing on a Windows Server from another
-computer: the wizard listens on the network and prints a link with the
-server's IP. It is plain HTTP; use it only on a network you trust and allow TCP port 8765.
+`install.ps1 -Direct` makes the wizard listen on the network and prints a link
+with the server's IP. It is plain HTTP; use it only on a trusted network and
+open TCP port 8765. This route does not install the app; update with
+`deploy\windows\update.py` and remove with `deploy\windows\uninstall.ps1 [-RemoveData] [-RemovePython] [-Yes]`.
 
-**Where things live**
+**Where everything lives**
 
 | Path | Contents |
 |---|---|
-| `C:\Program Files\HeimdallNexus\app` | Service code (administrators only can write) |
-| `C:\Program Files\HeimdallNexus\python`, `\venv` | Private Python and libraries |
-| `C:\Program Files\HeimdallNexus\services` | WinSW and each service definition (`.xml`) |
+| `C:\Program Files\HeimdallNexus\HeimdallNexus.exe` | The app; `desktop.json` next to it says where the panel, site and status are |
+| `C:\Program Files\HeimdallNexus\app` | The services' code (only administrators can write) |
+| `C:\Program Files\HeimdallNexus\python`, `\venv`, `\git` | Private Python, libraries and the MinGit used by updates |
+| `C:\Program Files\HeimdallNexus\services` | WinSW and each service's definition (`.xml`) |
 | `C:\Program Files\HeimdallNexus\tools` | Caddy |
 | `C:\ProgramData\HeimdallNexus\valheim\current` | The game (SteamCMD), BepInEx and mods |
-| `C:\ProgramData\HeimdallNexus\valheim\saves` | Worlds |
-| `C:\ProgramData\HeimdallNexus\valheim\server.env` | Launch settings (Jarl → Server Config) |
+| `C:\ProgramData\HeimdallNexus\valheim\saves` | The worlds |
+| `C:\ProgramData\HeimdallNexus\valheim\server.env` | Launch options (Jarl → Server Config) |
 | `C:\ProgramData\HeimdallNexus\etc\heimdall.env` | Installation settings (Linux's `/etc/heimdall-nexus/heimdall.env`) |
-| `C:\ProgramData\HeimdallNexus\state\site` | Editable website pages |
+| `C:\ProgramData\HeimdallNexus\state\site` | The website's editable pages |
 | `C:\ProgramData\HeimdallNexus\web` | The published website, served by Caddy |
 | `C:\ProgramData\HeimdallNexus\logs\<service>` | Each service's logs |
+| `%APPDATA%\HeimdallNexus\desktop-app.json` | The app's preferences, per Windows account |
 
-`C:\ProgramData\HeimdallNexus` does not inherit Windows permissions: by default
-only SYSTEM and administrators get in, and each service gets only the folders it needs.
+`C:\ProgramData\HeimdallNexus` does not inherit Windows' permissions: by
+default only SYSTEM and administrators get in, and each service gets only the
+folders it needs.
 
 **Services**
 
+All are installed as **Manual**. The "Turn Heimdall on with Windows" switch sets
+them to Automatic (the game only with the third switch). The installing account
+gets, through SDDL, the right to start, stop and change the start type of each
+service without being an administrator.
+
 | Service | Account | Role |
 |---|---|---|
-| `heimdall-executor` | LocalSystem | The only privileged part; serves a fixed list of actions |
+| `heimdall-executor` | LocalSystem | The only privileged part; answers a fixed list of actions |
 | `heimdall-panel` | `NT SERVICE\heimdall-panel` | The panel (Jarl) on 127.0.0.1:8791 |
 | `heimdall-valheim` | `NT SERVICE\heimdall-valheim` | The Valheim server |
 | `heimdall-web` | `NT SERVICE\heimdall-web` | Caddy: website, panel proxy and HTTPS |
@@ -676,9 +760,9 @@ only SYSTEM and administrators get in, and each service gets only the folders it
 | `heimdall-sagas-jobs` | `NT SERVICE\heimdall-sagas-jobs` | Sagas import, stories and map |
 
 ```powershell
-Get-Service heimdall-*                  # state of all services
-Restart-Service heimdall-panel          # restart the panel without touching the game
-Stop-Service heimdall-valheim           # stop the game (it saves the world first)
+Get-Service heimdall-*                  # state of all of them
+Restart-Service heimdall-panel          # restarts the panel without touching the game
+Stop-Service heimdall-valheim           # stops the game (it saves the world first)
 Get-Content C:\ProgramData\HeimdallNexus\valheim\logs\heimdall-valheim.log -Tail 50 -Wait
 ```
 
@@ -686,17 +770,18 @@ Get-Content C:\ProgramData\HeimdallNexus\valheim\logs\heimdall-valheim.log -Tail
 
 | On Linux | On Windows |
 |---|---|
-| systemd and timers | Windows services (WinSW) and two job services |
-| journald | Per-service log files; the game's starts fresh on each start and keeps the 3 previous runs |
+| `install.sh` in a terminal | The app (or `install.ps1`) |
+| systemd and timers | Windows services (WinSW) and two jobs services |
+| journald | Log files per service; the game's restarts on each start and keeps the 3 previous runs |
 | Nginx and Certbot | Caddy, with automatic HTTPS |
-| `valheim` and panel users | `NT SERVICE\...` virtual accounts |
-| Executor unix socket | 127.0.0.1:8792 with mutual shared-secret authentication |
-| `deploy/update.sh` | `deploy\windows\update.py` |
-| `deploy/reset-vm.sh` | `deploy\windows\uninstall.ps1 -RemoveData` |
+| `valheim` and panel users | Virtual accounts `NT SERVICE\...` |
+| The executor's unix socket | 127.0.0.1:8792 with mutual shared-secret authentication |
+| `deploy/update.sh` | `deploy\windows\update.py` (Jarl runs it for you) |
+| `deploy/reset-vm.sh` | Uninstall from the app with **Erase everything** |
 | `deploy/install-sagas-extension.sh` | `deploy\windows\install-sagas.py` |
 
-On stop, Windows sends Ctrl+C to Valheim, which saves the world and exits; the
-service waits up to 150 seconds before forcing it. BepInEx is loaded by
-`winhttp.dll` (Doorstop); with it unchecked, the launcher turns it off even if
-the file is in the folder. The full design is in
+On shutdown, Windows sends Ctrl+C to Valheim, which saves the world and exits;
+the service waits up to 150 seconds before forcing it. BepInEx is loaded
+through `winhttp.dll` (Doorstop); with it unchecked, the launcher disables it
+even if the file is in the folder. The full design is in
 [`docs/WINDOWS.md`](https://github.com/brkihel/Heimdall-Nexus/blob/main/docs/WINDOWS.md).

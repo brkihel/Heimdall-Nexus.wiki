@@ -3,7 +3,7 @@
 <p align="center"><b>Seu servidor de Valheim, o painel e o site — instalados pelo navegador.</b><br>
 <a href="Home">Read in English</a> · <a href="https://github.com/brkihel/Heimdall-Nexus">Repositório</a></p>
 
-<p align="center"><b>Versão atual: 1.1.0</b> · <a href="https://github.com/brkihel/Heimdall-Nexus/releases/tag/v1.1.0">Notas da versão</a></p>
+<p align="center"><b>Versão atual: 1.2.0</b> · <a href="https://github.com/brkihel/Heimdall-Nexus/releases/tag/v1.2.0">Notas da versão</a></p>
 
 ---
 
@@ -36,8 +36,9 @@ A página [Capturas de tela](Capturas-de-Tela) mostra cada parte com calma.
 
 > [!TIP]
 > Vai testar numa VM Linux da sua rede? Rode `sudo ./deploy/install.sh --direct`
-> e abra o link que aparecer, sem túnel nem SSH. No Windows, o assistente já
-> abre sozinho no navegador do próprio PC.
+> e abra o link que aparecer, sem túnel nem SSH. No Windows, baixe o aplicativo
+> `HeimdallNexus-Windows-1.0.exe` e siga o [guia do Windows](Instalacao-Windows):
+> é tudo clicando, sem comandos.
 
 ## Precisa de ajuda?
 
