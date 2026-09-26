@@ -53,6 +53,35 @@ ligado, o painel oferece **Reiniciar para aplicar**. Cuidado com o nome do
 mundo: trocar esse campo faz o servidor criar (ou abrir) outro mundo no
 próximo início.
 
+### Endereço
+
+Versão 1.3.0 ou mais nova. O cartão **Endereço** muda o endereço do site e do
+painel e o **endereço de conexão** que o site mostra aos jogadores para entrarem
+no Valheim (em branco, é o mesmo do site). Salvar atualiza tudo o que depende
+deles: a configuração do servidor do site, o link do site e, no Windows, os
+botões do aplicativo. Antes, o próprio servidor do site testa o nome novo e, se
+recusar, nada muda. O jogo não reinicia, e o endereço de conexão aparece no site
+na próxima atualização do status, em alguns minutos.
+
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/painel-endereco-linux.webp" alt="Cartão Endereço do Server Config numa instalação Linux" width="100%">
+
+A chave **HTTPS** mostra `http://` ou `https://` antes do endereço:
+
+- **No Windows**, ela liga e desliga o HTTPS de verdade. Ligada, o endereço
+  precisa ser um domínio que aponte para o computador, com as portas TCP 80 e
+  443 liberadas no roteador, e o cartão pede o e-mail do certificado, que o Caddy
+  pede e renova sozinho. O painel reinicia uma vez para trocar os cookies.
+- **No Linux**, ela mostra como o site foi instalado e fica travada: ligar ou
+  desligar o HTTPS pelo painel ainda não é possível. Um site com HTTPS também
+  mantém o domínio, porque o certificado vale só para ele.
+
+> [!CAUTION]
+> Um endereço errado deixa o site e o painel fora do ar, e o cartão avisa disso
+> em vermelho. Para voltar, entre no painel direto, sem passar pelo servidor do
+> site: no Windows, abra `http://localhost:8791/jarl/` no próprio computador; no
+> Linux, abra um túnel com `ssh -L 8791:127.0.0.1:8791 usuario@servidor` e entre
+> em `http://localhost:8791/jarl/`. Depois, volte a configuração anterior.
+
 **Reinstalar servidor** pede a senha do painel, desliga o jogo se estiver
 ligado e verifica os arquivos oficiais pelo SteamCMD. Mundos, configurações e
 mods ficam em pastas separadas e não são tocados, mas faça um backup antes

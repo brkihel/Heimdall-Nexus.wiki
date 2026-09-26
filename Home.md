@@ -27,7 +27,7 @@
 Screenshots show illustrative data, not a real server.
 
 > [!TIP]
-> Testing on a Linux VM in your own network? Run `sudo ./deploy/install.sh --direct` and open the link it prints — no tunnel or SSH needed. On Windows, download the `HeimdallNexus-Windows-1.0.exe` app and follow the [Windows guide](Installation-Windows): it is all clicks, no commands.
+> Testing on a Linux VM in your own network? Run `sudo ./deploy/install.sh --direct` and open the link it prints — no tunnel or SSH needed. On Windows, download the `HeimdallNexus-Windows-….exe` app and follow the [Windows guide](Installation-Windows): it is all clicks, no commands.
 
 ## Need help?
 

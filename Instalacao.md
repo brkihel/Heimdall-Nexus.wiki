@@ -11,7 +11,7 @@ baixo.
 |---|---|---|
 | Sistema | Ubuntu ou Debian, x86-64 | Windows 10 (1809+), 11 ou Server 2019/2022, 64 bits |
 | Melhor para | Uma VPS ou máquina dedicada ao servidor | Um PC que já é Windows, ou uma VPS Windows |
-| Como começa | `sudo ./deploy/install.sh` no terminal | Baixar e abrir o aplicativo `HeimdallNexus-Windows-1.0.exe`, sem comandos |
+| Como começa | `sudo ./deploy/install.sh` no terminal | Baixar e abrir o aplicativo `HeimdallNexus-Windows-….exe`, sem comandos |
 | Como abre o assistente | Link temporário pela Cloudflare, link direto na rede ou túnel SSH | No navegador do próprio PC, ou link direto na rede |
 | Serviços | systemd | Serviços do Windows |
 | Site | Nginx + Certbot | Caddy, com HTTPS automático |

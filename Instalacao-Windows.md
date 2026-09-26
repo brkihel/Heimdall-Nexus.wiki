@@ -85,7 +85,9 @@ memória: o jogo e o servidor juntos passam de 8 GB.
 1. Abra a página da versão mais recente:
    **[github.com/brkihel/Heimdall-Nexus/releases/latest](https://github.com/brkihel/Heimdall-Nexus/releases/latest)**.
 2. Role até a parte **Assets** (arquivos), no fim da página.
-3. Clique em **`HeimdallNexus-Windows-1.0.exe`**. O download é pequeno, cerca de 1,5 MB.
+3. Clique no arquivo que começa com **`HeimdallNexus-Windows-`** e termina em **`.exe`**,
+   como `HeimdallNexus-Windows-1.1.exe` (o número muda a cada versão). O download
+   é pequeno, cerca de 1,5 MB.
 
 Na mesma lista aparece um arquivo terminado em `-source.zip`. **Não precisa
 baixá-lo**: o aplicativo baixa sozinho na hora certa.
@@ -107,7 +109,7 @@ baixá-lo**: o aplicativo baixa sozinho na hora certa.
 
 1. Abra a pasta **Downloads** (no Explorador de Arquivos ou pela lista de
    downloads do navegador).
-2. Dê **dois cliques** em `HeimdallNexus-Windows-1.0.exe`.
+2. Dê **dois cliques** no `HeimdallNexus-Windows-….exe` que você baixou.
 
 > [!IMPORTANT]
 > **Na primeira vez, o Windows pode mostrar uma tela azul dizendo "O Windows
@@ -134,11 +136,13 @@ instalação, quanto tempo ela leva e quanto espaço ocupa.
 
 ## Passo 3: comece a instalação
 
-1. Escolha se quer um **atalho na área de trabalho** (a chave logo acima do
+1. **Escolha onde instalar**, na caixa **Onde instalar** ([explicada logo abaixo](#onde-instalar)).
+   Se não quiser mudar nada, deixe como está: o Heimdall vai para o disco C:.
+2. Escolha se quer um **atalho na área de trabalho** (a chave logo acima do
    botão). Ligada, você acha o aplicativo mais fácil depois. Ele também fica no
    **menu Iniciar** de qualquer jeito.
-2. Clique em **Iniciar instalação**.
-3. O Windows pergunta: *"Deseja permitir que este aplicativo faça alterações no
+3. Clique em **Iniciar instalação**.
+4. O Windows pergunta: *"Deseja permitir que este aplicativo faça alterações no
    seu dispositivo?"*. Clique em **Sim**.
 
 Essa pergunta aparece **uma única vez**. Ela é necessária porque o Heimdall cria
@@ -155,6 +159,47 @@ A janela passa a mostrar o andamento:
 - **Abrir o assistente no navegador:** o seu navegador abre sozinho.
 
 Isso leva de um a três minutos. Quando o navegador abrir, siga para o passo 4.
+
+### Onde instalar
+
+A caixa **Onde instalar** mostra onde o Heimdall vai ficar. Para mudar, clique em
+**Alterar**:
+
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-11-onde-instalar.webp" alt="Lista de discos para escolher onde instalar o Heimdall" width="100%">
+
+| Opção | O que acontece |
+|---|---|
+| **Padrão do Windows (C:)** | Como qualquer programa: o programa vai para `C:\Program Files\HeimdallNexus` e os dados para `C:\ProgramData\HeimdallNexus`. |
+| **Outro disco** (por exemplo `D:`) | **Tudo** fica numa pasta só, `D:\HeimdallNexus`: o programa, o jogo, os mundos e os backups. Bom para quem deixa o C: só para o Windows. |
+| **Outra pasta…** | Abre a janela do Windows para escolher uma pasta; o Heimdall cria a `HeimdallNexus` dentro dela. |
+
+Cada disco mostra quanto espaço tem livre. Um disco com menos de 10 GB aparece
+apagado, com o motivo em vermelho.
+
+Num outro disco, a pasta fica assim:
+
+```
+D:\HeimdallNexus\
+  LEIA-ME.txt        o que é cada pasta
+  program\           o programa: painel, site, Python (não mexa)
+  data\              os seus dados
+    valheim\saves\       os mundos
+    valheim\backups\     os backups dos mundos
+    valheim\current\     o servidor de Valheim e os mods
+    logs\                os registros de cada serviço
+```
+
+> [!NOTE]
+> **Por que o aplicativo pode recusar uma pasta.** Algumas partes do Heimdall
+> rodam com o poder máximo do Windows e executam o que está na pasta `program`.
+> Se qualquer usuário pudesse mexer ali (ou trocar a pasta inteira por outra), um
+> vírus comum conseguiria se aproveitar disso para controlar o computador. Por
+> isso a pasta é criada **trancada**, e o aplicativo só aceita um lugar que
+> nenhum usuário comum consiga alterar, renomear ou trocar. Na prática:
+>
+> - **a raiz de um disco** (como `D:\`) funciona: o Heimdall cria `D:\HeimdallNexus` lá;
+> - **uma pasta criada pela sua conta** (como `D:\Jogos`) é recusada, com a explicação;
+> - **pen drives, discos externos e discos que não são NTFS** também são recusados.
 
 ---
 
@@ -187,11 +232,11 @@ está avisada lá.
 | **Endereço de conexão do jogo** | O endereço que o site mostra aos amigos, para eles digitarem no Valheim. Em branco, usa o mesmo de cima. |
 | **Configurar HTTPS automaticamente** | Deixe **desligado**, a não ser que você tenha um domínio (explicado abaixo). |
 
-> [!WARNING]
-> **Escolha com cuidado: nesta versão, esses dois endereços não mudam depois
-> pelo painel.** Para trocar, é preciso desinstalar **guardando os mundos** e
-> instalar de novo com o endereço novo (os mundos, o site e as configurações
-> continuam). Uma opção para mudar o endereço pelo painel está a caminho.
+> [!TIP]
+> **Dá para mudar depois**, em **Server Config → Endereço**, no painel (versão
+> 1.3.0 ou mais nova; veja [Mudar o endereço depois](#mudar-o-endereço-depois)).
+> Mesmo assim, vale acertar agora: é o endereço que os botões do aplicativo e os
+> links do site usam desde o primeiro minuto.
 
 **O que colocar em "Domínio ou IP do site":**
 
@@ -325,7 +370,7 @@ Clique em **Abrir o Heimdall Nexus**. A janela de instalação fecha e abre a
 central, explicada no próximo passo.
 
 > [!TIP]
-> O arquivo `HeimdallNexus-Windows-1.0.exe` da pasta Downloads **já pode ser
+> O arquivo `HeimdallNexus-Windows-….exe` da pasta Downloads **já pode ser
 > apagado**. O aplicativo foi instalado no computador e fica no **menu Iniciar**
 > (e na área de trabalho, se você pediu o atalho) com o nome **Heimdall Nexus**.
 
@@ -684,6 +729,7 @@ ativo** em **Configurações → Windows Update → Opções avançadas**.
 | Instalar e atualizar mods | Painel → **Mod Manager** |
 | Fazer um backup do mundo | Painel → **Backups** → **Criar backup agora**. Também dá para agendar em **Tarefas** |
 | Mudar nome, senha ou porta do servidor | Painel → **Server Config** |
+| Mudar o endereço do site ou do jogo, ligar ou desligar o HTTPS | Painel → **Server Config** → **Endereço** ([como](#mudar-o-endereço-depois)) |
 | Editar o site | Painel → **Aparência** → **Layout Editor** |
 
 Cada tela do painel está explicada em [Operação](Operacao). Onde ficam os
@@ -698,6 +744,46 @@ arquivos, se você precisar deles:
 
 A pasta `C:\ProgramData` fica escondida no Explorador de Arquivos. Para abrir,
 copie o caminho, cole na barra de endereço do Explorador e aperte **Enter**.
+
+**Instalou em outro disco?** Troque `C:\ProgramData\HeimdallNexus` por
+`<disco>:\HeimdallNexus\data`. Por exemplo, os mundos ficam em
+`D:\HeimdallNexus\data\valheim\saves`. O arquivo `LEIA-ME.txt` da pasta explica
+cada parte.
+
+---
+
+## Mudar o endereço depois
+
+Versão 1.3.0 ou mais nova. No painel, abra **Server Config**. O cartão **Endereço**
+muda o endereço do site e do painel, o endereço de conexão que o site mostra aos
+jogadores e o HTTPS:
+
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/painel-endereco-windows.webp" alt="Cartão Endereço do Server Config, com o aviso em vermelho e a chave HTTPS" width="100%">
+
+1. **Leia o aviso vermelho.** Um endereço errado deixa o site e o painel fora do
+   ar. Ele também diz como voltar (veja abaixo).
+2. **Escolha HTTP ou HTTPS** na chave. Ela mostra `http://` ou `https://` antes
+   do endereço.
+   - **Desligada (HTTP):** serve para um IP, como `192.168.0.25`, ou um domínio.
+   - **Ligada (HTTPS):** só para um **domínio seu** que já aponte para este PC, com
+     as portas **TCP 80 e 443** liberadas no roteador. Aparece o campo **E-mail
+     para o certificado**: o certificado é pedido e renovado sozinho, em nome dele.
+3. **Digite o endereço do site**, sem `http://` (se colar com ele, a chave se
+   ajusta sozinha).
+4. **Endereço de conexão do jogo:** o que os amigos digitam no Valheim. Em
+   branco, usa o mesmo do site (veja a [tabela da tela 1](#tela-1-site)).
+5. Clique em **Salvar endereço** e confirme.
+
+O Heimdall atualiza tudo o que depende do endereço: o site, os links, os botões
+**Abrir o painel** e **Abrir o site** do aplicativo e o que aparece para os
+amigos. **O jogo não reinicia.** Ao ligar ou desligar o HTTPS, o painel reinicia
+sozinho uma vez, e a página abre o endereço novo.
+
+> [!IMPORTANT]
+> **O site saiu do ar depois de mudar?** Neste mesmo computador, abra
+> **`http://localhost:8791/jarl/`** no navegador. Esse endereço entra no painel
+> direto, sem passar pelo servidor do site. Volte a configuração anterior em
+> **Server Config → Endereço** e salve.
 
 ---
 
@@ -733,6 +819,9 @@ Depois, **o que fazer com os seus mundos**:
 |---|---|
 | **Guardar meus mundos** | Remove o Heimdall, mas guarda mundos, backups, o site e as configurações em `C:\ProgramData\HeimdallNexus`. Se você instalar de novo, tudo volta como estava. |
 | **Apagar tudo** | Remove tudo, **inclusive os mundos**. Não tem volta. |
+
+Se você guardou os mundos e instalar de novo, o aplicativo já sugere o mesmo
+lugar em **Onde instalar**, para continuar de onde parou.
 
 > [!CAUTION]
 > Antes de escolher **Apagar tudo**, guarde uma cópia do mundo: baixe um backup
@@ -800,7 +889,7 @@ assistente só abre neste computador e enquanto a janela do aplicativo estiver a
 
 #### Fechei a janela do aplicativo no meio da instalação
 
-Abra o `HeimdallNexus-Windows-1.0.exe` de novo e clique em **Iniciar
+Abra o `HeimdallNexus-Windows-….exe` de novo e clique em **Iniciar
 instalação**. O que já tinha sido baixado é aproveitado.
 
 #### A instalação parou em "Checking the site and panel through Caddy"
@@ -812,6 +901,20 @@ assistente.
 
 Se não souber qual é, um veterano descobre assim, no PowerShell:
 `Get-Process -Id (Get-NetTCPConnection -LocalPort 80 -State Listen).OwningProcess`.
+
+#### O aplicativo recusou a pasta que eu escolhi
+
+Leia a mensagem: ela diz o motivo. O mais comum é escolher uma pasta criada pela
+sua conta, como `D:\Jogos`. Escolha **o disco** na lista (como `Jogos (D:)`), e o
+Heimdall cria a pasta `D:\HeimdallNexus` na raiz dele. O
+[motivo dessa trava](#onde-instalar) está explicado no passo 3.
+
+#### O site saiu do ar depois que mudei o endereço
+
+Abra `http://localhost:8791/jarl/` neste mesmo computador, entre no painel e
+volte a configuração em **Server Config → Endereço**. Se ligou o HTTPS, confira
+se o domínio aponta para o IP público da sua internet e se as portas TCP 80 e
+443 estão liberadas no roteador.
 
 #### Uma etapa falhou e eu não sei por quê
 
@@ -910,7 +1013,7 @@ abra portas no roteador se quiser que amigos de fora entrem.
 
 ## Referência rápida para veteranos
 
-**Instalação:** `HeimdallNexus-Windows-1.0.exe` (C# .NET Framework 4.8 +
+**Instalação:** `HeimdallNexus-Windows-<versão>.exe` (C# .NET Framework 4.8 +
 WebView2, `asInvoker`). A janela roda sem elevação; a instalação e a remoção
 rodam num processo elevado sem janela (`--install-worker`, `--uninstall-worker`),
 que fala com a janela por named pipe. O app baixa o `-source.zip` da tag e confere
@@ -933,6 +1036,16 @@ Por esse caminho o aplicativo não é instalado; atualize com
 `deploy\windows\update.py` e remova com `deploy\windows\uninstall.ps1 [-RemoveData] [-RemovePython] [-Yes]`.
 
 **Onde fica cada coisa**
+
+Com o padrão do Windows, como na tabela. Instalado em outro disco, tudo fica em
+`<disco>:\HeimdallNexus`: troque `C:\Program Files\HeimdallNexus` por
+`…\HeimdallNexus\program` e `C:\ProgramData\HeimdallNexus` por
+`…\HeimdallNexus\data`. Os dois caminhos ficam gravados em
+`HKLM\SOFTWARE\HeimdallNexus` (`AppBase`, `DataDir` e `Root`), que só
+administradores alteram; os serviços, os scripts, o aplicativo e a desinstalação
+leem de lá. A pasta é criada com dono Administradores e sem herdar as
+permissões do disco, e o aplicativo recusa um lugar em que um usuário comum possa
+renomear ou trocar alguma pasta do caminho.
 
 | Caminho | Conteúdo |
 |---|---|

@@ -85,7 +85,9 @@ of memory: the game and the server together go over 8 GB.
 1. Open the latest release page:
    **[github.com/brkihel/Heimdall-Nexus/releases/latest](https://github.com/brkihel/Heimdall-Nexus/releases/latest)**.
 2. Scroll down to **Assets**, at the bottom of the page.
-3. Click **`HeimdallNexus-Windows-1.0.exe`**. It is a small download, about 1.5 MB.
+3. Click the file that starts with **`HeimdallNexus-Windows-`** and ends in **`.exe`**,
+   like `HeimdallNexus-Windows-1.1.exe` (the number changes with each version). It
+   is a small download, about 1.5 MB.
 
 The same list has a file ending in `-source.zip`. **You do not need it**: the
 app downloads it by itself at the right time.
@@ -107,7 +109,7 @@ app downloads it by itself at the right time.
 
 1. Open your **Downloads** folder (in File Explorer or from the browser's
    download list).
-2. **Double-click** `HeimdallNexus-Windows-1.0.exe`.
+2. **Double-click** the `HeimdallNexus-Windows-….exe` you downloaded.
 
 > [!IMPORTANT]
 > **The first time, Windows may show a blue screen saying "Windows protected
@@ -134,11 +136,14 @@ installation, how long it takes and how much space it needs.
 
 ## Step 3: start the installation
 
-1. Choose whether you want a **desktop shortcut** (the switch just above the
+1. **Choose where to install**, in the **Where to install** box ([explained just
+   below](#where-to-install)). If you do not want to change anything, leave it:
+   Heimdall goes to drive C:.
+2. Choose whether you want a **desktop shortcut** (the switch just above the
    button). On, the app is easier to find later. It is also in the **Start
    menu** either way.
-2. Click **Start installation**.
-3. Windows asks: *"Do you want to allow this app to make changes to your
+3. Click **Start installation**.
+4. Windows asks: *"Do you want to allow this app to make changes to your
    device?"*. Click **Yes**.
 
 That question comes **only once**. It is needed because Heimdall creates Windows
@@ -155,6 +160,47 @@ The window now shows the progress:
 - **Open the assistant in the browser:** your browser opens by itself.
 
 This takes one to three minutes. When the browser opens, go to step 4.
+
+### Where to install
+
+The **Where to install** box shows where Heimdall will live. To change it, click
+**Change**:
+
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/windows-app-en-11-where.webp" alt="The list of disks to choose where to install Heimdall" width="100%">
+
+| Option | What happens |
+|---|---|
+| **Windows default (C:)** | Like any program: the program goes to `C:\Program Files\HeimdallNexus` and the data to `C:\ProgramData\HeimdallNexus`. |
+| **Another disk** (for example `D:`) | **Everything** goes in one folder, `D:\HeimdallNexus`: the program, the game, the worlds and the backups. Good for keeping C: for Windows alone. |
+| **Another folder…** | Opens Windows' folder picker; Heimdall creates `HeimdallNexus` inside the folder you pick. |
+
+Each disk shows its free space. A disk with less than 10 GB free is greyed out,
+with the reason in red.
+
+On another disk, the folder looks like this:
+
+```
+D:\HeimdallNexus\
+  README.txt         what each folder is
+  program\           the program: panel, website, Python (leave it alone)
+  data\              your data
+    valheim\saves\       the worlds
+    valheim\backups\     the world backups
+    valheim\current\     the Valheim server and the mods
+    logs\                each service's logs
+```
+
+> [!NOTE]
+> **Why the app may refuse a folder.** Some parts of Heimdall run with Windows'
+> highest power and run what is in the `program` folder. If any user could
+> change it (or swap the whole folder for another), ordinary malware could use
+> that to take over the computer. So the folder is created **locked**, and the
+> app only accepts a place no ordinary user can change, rename or replace. In
+> practice:
+>
+> - **the root of a disk** (like `D:\`) works: Heimdall creates `D:\HeimdallNexus` there;
+> - **a folder your account created** (like `D:\Games`) is refused, with the explanation;
+> - **USB drives, external disks and disks that are not NTFS** are refused too.
 
 ---
 
@@ -187,11 +233,11 @@ and it is flagged there.
 | **Game connection address** | The address the website shows to friends, for them to type in Valheim. Blank uses the same as above. |
 | **Configure HTTPS automatically** | Leave it **off** unless you have a domain (explained below). |
 
-> [!WARNING]
-> **Choose carefully: in this version, these two addresses cannot be changed
-> later from the panel.** To change them, uninstall **keeping your worlds** and
-> install again with the new address (worlds, website and settings stay). An
-> option to change the address from the panel is on its way.
+> [!TIP]
+> **You can change them later**, in the panel's **Server Config → Endereço**
+> (version 1.3.0 or newer; see [Changing the address later](#changing-the-address-later)).
+> Still, get them right now: they are what the app's buttons and the website's
+> links use from the first minute.
 
 **What to put in "Site domain or IP":**
 
@@ -324,7 +370,7 @@ Click **Open Heimdall Nexus**. The installation window closes and the control
 center opens, explained in the next step.
 
 > [!TIP]
-> The `HeimdallNexus-Windows-1.0.exe` file in Downloads **can now be deleted**.
+> The `HeimdallNexus-Windows-….exe` file in Downloads **can now be deleted**.
 > The app is installed on the computer and lives in the **Start menu** (and on
 > the desktop, if you asked for the shortcut) as **Heimdall Nexus**.
 
@@ -676,6 +722,7 @@ hours** in **Settings → Windows Update → Advanced options**.
 | Install and update mods | Panel → **Mod Manager** |
 | Back up the world | Panel → **Backups** → **Create backup now**. You can also schedule it in **Tarefas** (tasks) |
 | Change the server's name, password or port | Panel → **Server Config** |
+| Change the website or game address, turn HTTPS on or off | Panel → **Server Config** → **Endereço** ([how](#changing-the-address-later)) |
 | Edit the website | Panel → **Aparência** (appearance) → **Layout Editor** |
 
 Every panel screen is explained in [Operations](Operations). Where the files
@@ -690,6 +737,46 @@ live, if you ever need them:
 
 `C:\ProgramData` is hidden in File Explorer. To open it, copy the path, paste it
 into File Explorer's address bar and press **Enter**.
+
+**Installed on another disk?** Replace `C:\ProgramData\HeimdallNexus` with
+`<disk>:\HeimdallNexus\data`. For example, the worlds are in
+`D:\HeimdallNexus\data\valheim\saves`. The folder's `README.txt` explains each part.
+
+---
+
+## Changing the address later
+
+Version 1.3.0 or newer. In the panel, open **Server Config**. The **Endereço**
+(address) card changes the website and panel address, the connection address the
+website shows players, and HTTPS:
+
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/painel-endereco-windows.webp" alt="Server Config's Endereço card, with the red warning and the HTTPS switch" width="100%">
+
+1. **Read the red warning.** A wrong address takes the website and the panel
+   offline. It also says how to get back in (see below).
+2. **Choose HTTP or HTTPS** with the switch. It shows `http://` or `https://` in
+   front of the address.
+   - **Off (HTTP):** for an IP, like `192.168.0.25`, or a domain.
+   - **On (HTTPS):** only for **a domain of yours** already pointing at this PC,
+     with **TCP ports 80 and 443** forwarded by the router. An **e-mail for the
+     certificate** field appears: the certificate is requested and renewed by
+     itself, in its name.
+3. **Type the website address**, without `http://` (paste it with it and the
+   switch follows).
+4. **Game connection address:** what friends type in Valheim. Blank uses the
+   website's (see the [table on screen 1](#screen-1-site)).
+5. Click **Salvar endereço** (save address) and confirm.
+
+Heimdall updates everything that depends on the address: the website, its
+links, the app's **Open the panel** and **Open the website** buttons and what
+friends see. **The game does not restart.** Turning HTTPS on or off restarts the
+panel once by itself, and the page opens the new address.
+
+> [!IMPORTANT]
+> **Did the website go offline after the change?** On this same computer, open
+> **`http://localhost:8791/jarl/`** in the browser. That address reaches the
+> panel directly, without the website server. Put the previous settings back in
+> **Server Config → Endereço** and save.
 
 ---
 
@@ -725,6 +812,9 @@ Then, **what to do with your worlds**:
 |---|---|
 | **Keep my worlds** | Removes Heimdall but keeps worlds, backups, the website and settings in `C:\ProgramData\HeimdallNexus`. If you install again, everything comes back as it was. |
 | **Erase everything** | Removes everything, **worlds included**. There is no undo. |
+
+If you kept the worlds and install again, the app already suggests the same
+place in **Where to install**, to pick up where you left off.
 
 > [!CAUTION]
 > Before choosing **Erase everything**, keep a copy of the world: download a
@@ -790,7 +880,7 @@ only opens on this computer and while the app window is open.
 
 #### I closed the app window in the middle of the installation
 
-Open `HeimdallNexus-Windows-1.0.exe` again and click **Start installation**.
+Open the `HeimdallNexus-Windows-….exe` again and click **Start installation**.
 What was already downloaded is reused.
 
 #### The installation stopped at "Checking the site and panel through Caddy"
@@ -801,6 +891,20 @@ uninstall that program and click **Retry** in the wizard.
 
 If you do not know which one it is, a veteran finds out like this, in
 PowerShell: `Get-Process -Id (Get-NetTCPConnection -LocalPort 80 -State Listen).OwningProcess`.
+
+#### The app refused the folder I picked
+
+Read the message: it says why. The most common case is a folder your account
+created, like `D:\Games`. Pick **the disk** from the list (like `Games (D:)`), and
+Heimdall creates `D:\HeimdallNexus` at its root. The
+[reason for this lock](#where-to-install) is explained in step 3.
+
+#### The website went offline after I changed the address
+
+Open `http://localhost:8791/jarl/` on this same computer, sign in to the panel
+and put the settings back in **Server Config → Endereço**. If you turned HTTPS
+on, check that the domain points at your internet's public IP and that TCP
+ports 80 and 443 are forwarded by the router.
 
 #### A step failed and I do not know why
 
@@ -900,7 +1004,7 @@ so, only open router ports if you want friends from outside to join.
 
 ## Quick reference for veterans
 
-**Installation:** `HeimdallNexus-Windows-1.0.exe` (C# .NET Framework 4.8 +
+**Installation:** `HeimdallNexus-Windows-<version>.exe` (C# .NET Framework 4.8 +
 WebView2, `asInvoker`). The window runs unelevated; installing and removing run
 in an elevated process with no window (`--install-worker`, `--uninstall-worker`)
 that talks to the window over a named pipe. The app downloads the tag's
@@ -923,6 +1027,16 @@ open TCP port 8765. This route does not install the app; update with
 `deploy\windows\update.py` and remove with `deploy\windows\uninstall.ps1 [-RemoveData] [-RemovePython] [-Yes]`.
 
 **Where everything lives**
+
+With the Windows default, as in the table. Installed on another disk,
+everything is under `<disk>:\HeimdallNexus`: replace `C:\Program Files\HeimdallNexus`
+with `…\HeimdallNexus\program` and `C:\ProgramData\HeimdallNexus` with
+`…\HeimdallNexus\data`. Both paths are recorded in `HKLM\SOFTWARE\HeimdallNexus`
+(`AppBase`, `DataDir` and `Root`), which only administrators change; the
+services, the scripts, the app and the uninstaller read them from there. The
+folder is created owned by Administrators without inheriting the disk's
+permissions, and the app refuses a place where an ordinary user could rename or
+replace any folder on the path.
 
 | Path | Contents |
 |---|---|

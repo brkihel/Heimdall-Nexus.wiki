@@ -15,6 +15,35 @@ read-only, with the password hidden.
 
 Changes to game arguments require a game restart. The panel offers **Restart to apply** when the game is running. Changing the world name can create a new world at next startup. **Reinstall server** requires the panel administrator password, stops the game if it is running, then verifies official files through SteamCMD. Saves, configurations and mods live separately. Make a backup first. The game remains stopped after reinstalling.
 
+### Endereço (address)
+
+Version 1.3.0 or newer. The **Endereço** card changes the website and panel
+address and the **connection address** the website shows players to join
+Valheim (blank uses the website's). Saving updates everything that depends on
+them: the website server's configuration, the website's own link and, on
+Windows, the app's buttons. The website server tests the new name first; if it
+refuses, nothing changes. The game does not restart, and the connection address
+shows on the website at the next status update, within a few minutes.
+
+<img src="https://raw.githubusercontent.com/wiki/brkihel/Heimdall-Nexus/images/painel-endereco-linux.webp" alt="Server Config's Endereço card on a Linux installation" width="100%">
+
+The **HTTPS** switch shows `http://` or `https://` in front of the address:
+
+- **On Windows**, it really turns HTTPS on and off. On, the address must be a
+  domain pointing at the computer, with TCP ports 80 and 443 forwarded by the
+  router, and the card asks for the certificate's e-mail; Caddy requests and
+  renews it by itself. The panel restarts once to switch its cookies.
+- **On Linux**, it shows how the website was installed and stays locked:
+  turning HTTPS on or off from the panel is not possible yet. A website with
+  HTTPS also keeps its domain, since its certificate belongs to that name.
+
+> [!CAUTION]
+> A wrong address takes the website and the panel offline, and the card warns
+> about it in red. To get back in, reach the panel directly, without the website
+> server: on Windows, open `http://localhost:8791/jarl/` on the computer itself;
+> on Linux, open a tunnel with `ssh -L 8791:127.0.0.1:8791 user@server` and go to
+> `http://localhost:8791/jarl/`. Then put the previous settings back.
+
 ## World and wipe
 
 **Mundo** replaces the world. **Wipe** can reset the world, the characters or

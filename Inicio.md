@@ -37,7 +37,7 @@ A página [Capturas de tela](Capturas-de-Tela) mostra cada parte com calma.
 > [!TIP]
 > Vai testar numa VM Linux da sua rede? Rode `sudo ./deploy/install.sh --direct`
 > e abra o link que aparecer, sem túnel nem SSH. No Windows, baixe o aplicativo
-> `HeimdallNexus-Windows-1.0.exe` e siga o [guia do Windows](Instalacao-Windows):
+> `HeimdallNexus-Windows-….exe` e siga o [guia do Windows](Instalacao-Windows):
 > é tudo clicando, sem comandos.
 
 ## Precisa de ajuda?
