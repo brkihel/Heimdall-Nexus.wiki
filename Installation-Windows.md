@@ -173,8 +173,9 @@ While you fill in the wizard, the app window looks like this:
 in the app window.
 
 The wizard has five screens. The fields come with an example, and you can go
-back and fix things before installing. **Everything you choose here can be
-changed later from the panel.**
+back and fix things before installing. **Almost everything you choose here can be
+changed later from the panel.** The exception is the addresses on screen 1,
+and it is flagged there.
 
 ### Screen 1: Site
 
@@ -182,36 +183,54 @@ changed later from the panel.**
 
 | Field | What to enter |
 |---|---|
-| **Site domain or IP** | Where the website and panel will open. See below which to pick. |
-| **Game connection address** | The address players use in Valheim. Leave it blank to use the same as above. |
+| **Site domain or IP** | The address of the website and the panel. The app's **Open the panel** and **Open the website** buttons use it. |
+| **Game connection address** | The address the website shows to friends, for them to type in Valheim. Blank uses the same as above. |
 | **Configure HTTPS automatically** | Leave it **off** unless you have a domain (explained below). |
 
-**Which address?**
+> [!WARNING]
+> **Choose carefully: in this version, these two addresses cannot be changed
+> later from the panel.** To change them, uninstall **keeping your worlds** and
+> install again with the new address (worlds, website and settings stay). An
+> option to change the address from the panel is on its way.
 
-- **Just to test on this PC:** `localhost`.
-- **To open it from other devices at home** (phone, another PC): the computer's
-  IP on your network. To find it:
-  1. Press **Windows + R**, type `ncpa.cpl` and press **Enter**. The
-     **Network Connections** window opens.
-  2. Double-click the connection you use (**Wi-Fi** or **Ethernet**) and click
-     **Details…**.
-  3. Look for **IPv4 Address**, something like `192.168.0.25`. Use that number.
-- **For a public website on the internet:** a domain of yours (for example
-  `myserver.com`) already pointing at your internet's public IP.
+**What to put in "Site domain or IP":**
+
+| Your situation | What to put |
+|---|---|
+| You have a domain (for example `myserver.com`) pointing at your internet | The **domain** |
+| No domain | The **PC's IP on your network**, something like `192.168.0.25` (see below how to find it) |
+
+To find the PC's IP:
+
+1. Press **Windows + R**, type `ncpa.cpl` and press **Enter**. The **Network
+   Connections** window opens.
+2. Double-click the connection you use (**Wi-Fi** or **Ethernet**) and click
+   **Details…**.
+3. Look for **IPv4 Address**, something like `192.168.0.25`. Use that number.
+
+> [!TIP]
+> **Pin that IP on the router before installing.** The router may give the PC
+> another IP after a restart, and then the app's buttons point at the old
+> address. To avoid that, sign in to the router
+> ([way B in step 9](#way-b-open-the-ports-on-the-router) shows how) and look for
+> **DHCP Reservation**, **Static IP** or **Address Reservation**. Without HTTPS,
+> the website itself keeps opening at any of the PC's addresses, even the new IP.
+
+**What to put in "Game connection address":** what friends will type in
+Valheim. It depends on how they will join, explained in
+[step 9](#step-9-let-friends-join-over-the-internet). If you have not read it yet, read it before filling this in:
+
+| How friends will join | What to put |
+|---|---|
+| Only people in your home | Leave it **blank** (uses the PC's IP) |
+| Through ports opened on the router | Your **public IP**, or a dynamic DNS name like `myserver.duckdns.org` |
+| Through crossplay (server without mods) | Leave it **blank**: friends join with the six-digit code, and the address is only informative |
+| Through a tunnel or virtual network | The address the service gives |
 
 **HTTPS** is the padlock in the browser. It only works with a real domain and
 ports 80 and 443 forwarded by the router. In that case, turn it on and enter
-your email: the certificate is requested and renewed by itself. With an IP or
-`localhost`, leave it off; the site works normally, just without the padlock.
-
-> [!IMPORTANT]
-> **What about friends far away?** This screen only decides where the
-> **website** opens. Whether your friends can **join the game** over the
-> internet does not depend on what you type here: it depends on your internet
-> and your router. You can safely install with your home IP (`192.168.…`) and
-> sort that out later, calmly, in [step 9](#step-9-let-friends-join-over-the-internet).
-> It explains how to tell whether your internet lets friends in directly, and
-> what to do if it does not.
+your email: the certificate is requested and renewed by itself. With an IP,
+leave it off; the site works normally, just without the padlock.
 
 ### Screen 2: Server
 

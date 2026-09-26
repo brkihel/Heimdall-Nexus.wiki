@@ -173,8 +173,9 @@ Enquanto você preenche o assistente, a janela do aplicativo fica assim:
 janela do aplicativo.
 
 O assistente tem cinco telas. Os campos já vêm com um exemplo, e você pode
-voltar para corrigir antes de instalar. **Tudo o que você escolher aqui pode ser
-mudado depois pelo painel.**
+voltar para corrigir antes de instalar. **Quase tudo o que você escolher aqui pode
+ser mudado depois pelo painel.** A exceção são os endereços da tela 1, e ela
+está avisada lá.
 
 ### Tela 1: Site
 
@@ -182,35 +183,54 @@ mudado depois pelo painel.**
 
 | Campo | O que colocar |
 |---|---|
-| **Domínio ou IP do site** | Onde o site e o painel vão abrir. Veja abaixo qual escolher. |
-| **Endereço de conexão do jogo** | O endereço que os jogadores usam no Valheim. Deixe em branco para usar o mesmo de cima. |
+| **Domínio ou IP do site** | O endereço do site e do painel. É ele que os botões **Abrir o painel** e **Abrir o site** do aplicativo usam. |
+| **Endereço de conexão do jogo** | O endereço que o site mostra aos amigos, para eles digitarem no Valheim. Em branco, usa o mesmo de cima. |
 | **Configurar HTTPS automaticamente** | Deixe **desligado**, a não ser que você tenha um domínio (explicado abaixo). |
 
-**Qual endereço usar?**
+> [!WARNING]
+> **Escolha com cuidado: nesta versão, esses dois endereços não mudam depois
+> pelo painel.** Para trocar, é preciso desinstalar **guardando os mundos** e
+> instalar de novo com o endereço novo (os mundos, o site e as configurações
+> continuam). Uma opção para mudar o endereço pelo painel está a caminho.
 
-- **Só para testar neste PC:** `localhost`.
-- **Para abrir de outros aparelhos da sua casa** (celular, outro PC): o IP do
-  computador na rede. Para descobrir:
-  1. Aperte a tecla **Windows + R**, digite `ncpa.cpl` e aperte **Enter**. Abre
-     a janela **Conexões de Rede**.
-  2. Dê dois cliques na conexão que você usa (**Wi-Fi** ou **Ethernet**) e
-     clique em **Detalhes…**.
-  3. Procure **Endereço IPv4**, algo como `192.168.0.25`. Use esse número.
-- **Para um site público na internet:** um domínio seu (por exemplo
-  `meuservidor.com.br`) já apontando para o IP público da sua internet.
+**O que colocar em "Domínio ou IP do site":**
+
+| A sua situação | O que colocar |
+|---|---|
+| Você tem um domínio (por exemplo `meuservidor.com.br`) apontando para a sua internet | O **domínio** |
+| Não tem domínio | O **IP do PC na sua rede**, algo como `192.168.0.25` (veja abaixo como descobrir) |
+
+Para descobrir o IP do PC:
+
+1. Aperte a tecla **Windows + R**, digite `ncpa.cpl` e aperte **Enter**. Abre a
+   janela **Conexões de Rede**.
+2. Dê dois cliques na conexão que você usa (**Wi-Fi** ou **Ethernet**) e clique
+   em **Detalhes…**.
+3. Procure **Endereço IPv4**, algo como `192.168.0.25`. Use esse número.
+
+> [!TIP]
+> **Fixe esse IP no roteador antes de instalar.** O roteador pode dar outro IP ao
+> PC depois de reiniciar, e aí os botões do aplicativo apontam para o endereço
+> velho. Para evitar isso, entre no roteador (o
+> [caminho B do passo 9](#caminho-b-abrir-as-portas-no-roteador) mostra como) e
+> procure **Reserva de DHCP**, **IP fixo** ou **Address Reservation**. Sem HTTPS,
+> o site em si continua abrindo por qualquer endereço do PC, até pelo novo IP.
+
+**O que colocar em "Endereço de conexão do jogo":** o que os amigos vão digitar
+no Valheim. Ele depende de como eles vão entrar, explicado no
+[passo 9](#passo-9-deixe-os-amigos-entrarem-pela-internet). Se ainda não leu, leia antes de preencher:
+
+| Como os amigos vão entrar | O que colocar |
+|---|---|
+| Só gente da sua casa | Deixe **em branco** (usa o IP do PC) |
+| Pelas portas abertas no roteador | O seu **IP público**, ou um nome de DNS dinâmico, como `meuservidor.duckdns.org` |
+| Por crossplay (servidor sem mods) | Deixe **em branco**: os amigos entram pelo código de seis números, e o endereço fica só informativo |
+| Por túnel ou rede virtual | O endereço que o serviço der |
 
 **HTTPS** é o cadeado do navegador. Ele só funciona com um domínio de verdade e
 com as portas 80 e 443 liberadas no roteador. Nesse caso, ligue a opção e
-informe seu e-mail: o certificado é pedido e renovado sozinho. Com um IP ou
-`localhost`, deixe desligado; o site funciona normalmente, só sem o cadeado.
-
-> [!IMPORTANT]
-> **E os amigos que moram longe?** Esta tela só decide onde o **site** abre. Se
-> os seus amigos vão conseguir **entrar no jogo** pela internet não depende do
-> que você escreve aqui: depende da sua internet e do seu roteador. Pode instalar
-> com o IP da sua casa (`192.168.…`) sem medo e resolver isso depois, com calma,
-> no [passo 9](#passo-9-deixe-os-amigos-entrarem-pela-internet). Lá está explicado
-> como saber se a sua internet deixa amigos entrarem direto e o que fazer se não deixar.
+informe seu e-mail: o certificado é pedido e renovado sozinho. Com um IP, deixe
+desligado; o site funciona normalmente, só sem o cadeado.
 
 ### Tela 2: Servidor
 
